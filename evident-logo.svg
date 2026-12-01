@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Evident R&amp;D">
+  <!-- Vector redraw of the Evident R&D app icon, for portfolio use. -->
+  <rect width="512" height="512" rx="112" fill="#3DBE8B"/>
+  <g fill="#0F2A26">
+    <rect x="140" y="128" width="58" height="256" rx="10"/>
+    <rect x="140" y="128" width="196" height="56" rx="10"/>
+    <rect x="140" y="228" width="160" height="56" rx="10"/>
+    <rect x="140" y="328" width="196" height="56" rx="10"/>
+    <circle cx="364" cy="256" r="34"/>
+  </g>
+</svg>

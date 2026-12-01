@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GovForge">
+  <!-- GovForge mark: an audit ledger with a verified entry. Brand palette: moss, paper, ink. -->
+  <rect width="512" height="512" fill="#2f5d4a"/>
+  <rect x="128" y="140" width="256" height="40" fill="#f3efe6"/>
+  <rect x="128" y="236" width="256" height="40" fill="#f3efe6"/>
+  <rect x="128" y="332" width="148" height="40" fill="#f3efe6"/>
+  <rect x="312" y="320" width="64" height="64" fill="#16201c" stroke="#f3efe6" stroke-width="12"/>
+  <path d="M327 352 l12 12 l22 -24" fill="none" stroke="#f3efe6" stroke-width="10" stroke-linecap="square"/>
+</svg>

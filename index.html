@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angela Du — Technical Product Manager</title>
+<meta name="description" content="Angela Du, technical product manager. The Ground Truth Method, applied across disability care, R&D tax and AI governance.">
+<meta property="og:title" content="Angela Du — Technical Product Manager">
+<meta property="og:description" content="Truth first. Then less. Then show it. HakeaCare, Evident R&D and GovForge.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#FAFAF8;--ink:#0E0E0E;--blue:#1D3BD1;--soft:#6B6B6B;--line:#E4E3DF;--frame:#F0EFEB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--wall);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+.label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.ul{background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 1px no-repeat;transition:background-size .3s,color .2s}
+.ul:hover{color:var(--blue);background-size:100% 1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(250,250,248,.9);backdrop-filter:blur(8px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+header .me{font-weight:600;letter-spacing:-.01em}
+header nav{display:flex;gap:30px;font-size:15px}
+
+/* hero */
+.hero{padding:120px 0 140px}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center}
+h1{font-weight:600;font-size:clamp(64px,11vw,156px);line-height:.88;letter-spacing:-.055em}
+.hero p{font-size:clamp(20px,2vw,25px);line-height:1.35;letter-spacing:-.015em;max-width:30ch;margin-top:36px}
+.hero p b{font-weight:500;color:var(--blue)}
+.hero .avail{margin-top:28px}
+.portrait{position:relative;width:clamp(260px,26vw,360px);margin:0 18px 18px 0}
+.portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid var(--blue);transition:transform .5s ease;z-index:0}
+.portrait::after{content:"";position:absolute;left:-10px;top:-10px;width:44px;height:44px;border-left:3px solid var(--ink);border-top:3px solid var(--ink);z-index:2}
+.portrait:hover::before{transform:translate(-8px,-8px)}
+.portrait .pmat{position:relative;z-index:1;padding:16px;background:#fff;box-shadow:0 18px 40px -24px rgba(14,14,14,.35)}
+.portrait .pimg{aspect-ratio:4/5;overflow:hidden}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.2s ease}
+.portrait:hover img{transform:scale(1.03)}
+.portrait figcaption{position:absolute;right:-18px;bottom:-46px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.portrait figcaption b{color:var(--blue);font-weight:500}
+/* section heads */
+section.block{padding:110px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:60px}
+h2{font-weight:600;font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.04em;max-width:16ch}
+.head .sub{font-size:19px;color:var(--soft);max-width:44ch;margin-top:18px;letter-spacing:-.01em}
+
+/* method */
+.moves{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.move{padding:28px 28px 0 0}
+.move+.move{padding-left:28px;border-left:1px solid var(--line)}
+.move .n{font-size:13px;color:var(--blue);font-weight:500}
+.move h3{font-weight:600;font-size:24px;letter-spacing:-.025em;margin:14px 0 10px}
+.move p{color:var(--soft);font-size:15.5px}
+
+/* gallery wall */
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.piece .frame{aspect-ratio:16/10;background:var(--frame);position:relative;overflow:hidden;cursor:pointer}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 6s ease}
+.slide a{display:block;height:100%;cursor:zoom-in}
+.piece:hover .slide.on img{transform:scale(1.03)}
+.ph{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ph i{display:block;height:10px;background:#E2E1DC;width:var(--w,70%)}
+.ph i.b{background:var(--blue);opacity:.85;height:10px}
+.ph span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A3A29D;margin-top:6px}
+.dots{display:flex;gap:6px;margin-top:14px}
+.dots b{width:16px;height:2px;background:var(--line);transition:background .3s}
+.dots b.on{background:var(--ink)}
+.caption{display:grid;grid-template-columns:auto 1fr;gap:14px;margin-top:16px;align-items:start}
+.logo{width:40px;height:40px;border:1px solid var(--ink);display:grid;place-items:center;font-size:12px;font-weight:600;letter-spacing:.02em;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.caption h3{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.caption .ind{font-size:14px;color:var(--soft)}
+.caption .role{font-size:13px;margin-top:6px}
+.more{margin-top:16px;font-size:15px;font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.more span{transition:transform .25s}
+.more:hover{color:var(--blue)}
+.more[aria-expanded=true] span{transform:rotate(180deg)}
+
+/* panel */
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s ease}
+.panel.open{grid-template-rows:1fr}
+.panel>div{overflow:hidden}
+.story{display:none;padding:70px 0 10px;scroll-margin-top:20px}
+.story.on{display:block}
+.story .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--ink);padding-top:22px;margin-bottom:40px}
+.story h3{font-weight:600;font-size:clamp(30px,3.6vw,46px);letter-spacing:-.04em;line-height:1}
+.story .pitch{font-size:21px;line-height:1.4;letter-spacing:-.015em;max-width:40ch;margin:18px 0 0}
+.close{font-size:15px;font-weight:500}.close:hover{color:var(--blue)}
+.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;margin-top:46px}
+.viewer .frame{aspect-ratio:16/10;background:var(--frame);position:relative;overflow:hidden}
+.viewer .ctl{gap:12px;display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--soft)}
+.viewer .ctl button:hover{color:var(--blue)}
+.steps{list-style:none;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.steps li b{font-weight:500;font-size:14px}
+.steps li b em{font-style:normal;color:var(--blue);margin-right:6px}
+.turn{margin-top:46px;display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.turn p{font-size:15.5px;color:var(--soft);margin-top:8px;max-width:32ch}
+.cells{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cells i{width:46px;height:46px;border:1px solid var(--line);display:block}
+.cells i.k{background:var(--blue);border-color:var(--blue)}
+.cells .arrow{margin:0 10px;color:var(--soft)}
+.chain{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.chain span{border:1px solid var(--ink);padding:10px 14px}
+.chain span.k{background:var(--blue);border-color:var(--blue);color:#fff}
+.chain em{font-style:normal;color:var(--soft)}
+.floor{display:grid;gap:10px;max-width:460px;font-size:14px}
+.floor div{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:14px}
+.floor s{display:block;height:12px;background:var(--line);text-decoration:none}
+.floor s.k{background:var(--blue)}
+.foot{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;margin-top:34px;font-size:15.5px}
+.foot .label{display:block;margin-bottom:8px}
+.links{display:flex;gap:26px;margin-top:14px;font-weight:500}
+.add{border-bottom:1px dashed var(--blue);color:var(--blue)}
+
+/* about + contact */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:70px}
+.about p{font-size:19px;line-height:1.55;letter-spacing:-.01em;margin-bottom:18px;max-width:46ch}
+.facts{list-style:none;border-top:1px solid var(--line);font-size:15.5px}
+.facts li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.facts li span:last-child{color:var(--soft);text-align:right}
+.contact h2{max-width:none}
+.mail{display:inline-block;font-weight:600;font-size:clamp(28px,4vw,52px);letter-spacing:-.04em;margin-top:30px}
+.contact .row{display:flex;gap:30px;margin-top:30px;font-weight:500}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+
+@media(max-width:900px){
+  .wrap{padding:0 22px}
+  header nav{gap:18px;font-size:14px}
+  .hero{padding:70px 0 90px}
+  .hero .wrap,.head,.about,.grid2,.foot,.turn{grid-template-columns:1fr}
+  .portrait{width:72%;max-width:300px;order:-1;margin-bottom:60px}
+  .moves,.wall{grid-template-columns:1fr}
+  .move+.move{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .move{padding-bottom:24px}
+  .steps li{grid-template-columns:1fr;gap:4px}
+}
+
+/* A spotlight */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--x,50%) var(--y,30%),rgba(29,59,209,.07),transparent 60%);transition:opacity .4s}
+main,section,header,footer{position:relative;z-index:1}
+header{z-index:10}
+/* B reveal */
+h1.reveal span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+h1.reveal i{display:block;font-style:normal;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1.reveal span+span i{animation-delay:.15s}
+@keyframes up{to{transform:none}}
+.hl b{background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 2px no-repeat;animation:draw 1s .9s ease forwards}
+@keyframes draw{to{background-size:100% 2px}}
+/* D proof */
+.proof{border-top:1px solid var(--line);padding:46px 0}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.proof b{display:block;font-weight:600;font-size:clamp(40px,5vw,64px);letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.proof span{font-size:14px;color:var(--soft)}
+.proof div:first-child b{color:var(--blue)}
+/* E method line */
+.moves{border-top:0;position:relative}
+.moves::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.moves.in::before{transform:scaleX(1)}
+.moves .move{opacity:.15;transition:opacity .6s}
+.moves.in .move{opacity:1}
+.moves.in .move:nth-child(2){transition-delay:.4s}.moves.in .move:nth-child(3){transition-delay:.8s}.moves.in .move:nth-child(4){transition-delay:1.2s}
+/* C turning points */
+.cells.anim i{transition:all .7s ease}
+.play .cells.anim i:not(.k):not(.out){opacity:.15;transform:scale(.6)}
+.cells.anim i.out{opacity:0;transform:translateX(-30px)}
+.play .cells.anim i.out{opacity:1;transform:none;transition-delay:.7s}
+.play .cells.anim i.out+i.out{transition-delay:.85s}
+.chain.anim .k{opacity:0;transform:translateX(-10px);transition:all .7s .6s}
+.chain.anim .was{transition:all .6s}
+.play .chain.anim .k{opacity:1;transform:none}
+.play .chain.anim .was{opacity:.45;text-decoration:line-through}
+.floor .fin{width:35%;transition:width .9s cubic-bezier(.3,1.4,.5,1) .7s}
+.play .floor .fin{width:60%}
+/* GovForge build */
+.tlinks{display:flex;gap:16px;margin-top:6px;font-size:13px;font-weight:500}
+.build{margin-top:46px}
+.bhead{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:baseline;margin-bottom:22px}
+.bhead p{font-size:17px}
+.build .cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.card{position:relative;padding:20px 40px 22px 0;border-bottom:1px solid var(--line);display:block;transition:background .3s,padding .3s}
+.card:nth-child(3n+2),.card:nth-child(3n){padding-left:20px;border-left:1px solid var(--line)}
+.card b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.card span{font-size:14px;color:var(--soft)}
+.card em{position:absolute;right:16px;top:20px;font-style:normal;color:var(--soft);transition:transform .25s,color .25s}
+.card:hover{background:rgba(29,59,209,.04)}
+.card:hover b,.card:hover em{color:var(--blue)}
+.card:hover em{transform:translate(3px,-3px)}
+/* About */
+.path{margin-top:80px}
+.path ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:22px;position:relative}
+.path ol::before{content:"";position:absolute;left:0;right:0;top:6px;height:1px;background:var(--line)}
+.path li{position:relative;padding:30px 24px 0 0;font-size:15px}
+.path li::before{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--wall);border:1.5px solid var(--ink)}
+.path li.now::before{background:var(--blue);border-color:var(--blue)}
+.path b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em}
+.path i{display:block;font-style:normal;color:var(--blue);font-size:13px;margin:2px 0 8px}
+.path span{color:var(--soft)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:80px}
+.skills ul{list-style:none;margin-top:14px;border-top:1px solid var(--line)}
+.skills li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.quote{margin-top:80px;border-left:2px solid var(--blue);padding:6px 0 6px 28px;max-width:760px}
+.quote p{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.3}
+.quote cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.proof .wrap,.path ol,.build .cards,.skills,.bhead{grid-template-columns:1fr 1fr}.skills,.bhead{grid-template-columns:1fr}.path li{padding-bottom:20px}.card:nth-child(n){padding-left:0;border-left:0}}
+@media(prefers-reduced-motion:reduce){h1.reveal i{transform:none;animation:none}.hl b{background-size:100% 2px}.moves .move{opacity:1}.floor .fin{width:60%}.spot{display:none}}
+.creed{align-self:center;border-left:2px solid var(--blue);padding:8px 0 8px 32px}
+.creed blockquote{font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.035em;margin:14px 0 18px}
+.creed figcaption{font-size:14px;color:var(--soft)}
+.creed figcaption::before{content:"— "}
+.about2{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:start}
+.about2 .intro p+p{margin-top:16px}
+.about2 .intro p{font-size:clamp(20px,1.9vw,24px);line-height:1.4;letter-spacing:-.015em;max-width:34ch}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:10px;margin-top:44px;position:relative;padding-bottom:40px}
+.flow .node{border:1px solid var(--ink);padding:14px 14px 16px;background:var(--wall)}
+.flow .node.me{background:var(--blue);border-color:var(--blue);color:#fff}
+.flow .node.me .label,.flow .node.me i{color:rgba(255,255,255,.75)}
+.flow b{display:block;font-weight:600;font-size:16px;letter-spacing:-.015em;margin:6px 0 4px}
+.flow i{font-style:normal;font-size:12px;color:var(--soft);font-family:"IBM Plex Mono",monospace}
+.flow .arr{align-self:center;color:var(--soft)}
+.flow .loop{position:absolute;left:0;right:0;bottom:0;text-align:center;font:12px "IBM Plex Mono",monospace;color:var(--blue);border-top:1px dashed var(--blue);padding-top:8px}
+.yaml{font:14px/1.9 "IBM Plex Mono",monospace;background:#0E0E0E;color:#EDEDEA;padding:26px 28px;overflow-x:auto;position:relative}
+.yaml::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--blue)}
+.yaml .c{color:#7C7C78}.yaml .k{color:#9AA8FF}.yaml .b{color:#fff;background:rgba(29,59,209,.55);padding:1px 4px}
+@media(max-width:900px){.about2{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}}
+.own{font-size:13px;color:var(--soft);margin-top:12px}
+.tabs{display:flex;gap:28px;margin-top:36px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:12px 0;font-size:15px;font-weight:500;color:var(--soft);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s,border-color .2s}
+.tab:hover{color:var(--ink)}.tab.on{color:var(--ink);border-color:var(--blue)}
+.tp{display:none;animation:tin .45s ease}.tp.on{display:block}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tp>.grid2{margin-top:36px}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border-top:1px solid var(--ink)}
+.cg div{padding:20px 24px 24px 0;border-bottom:1px solid var(--line)}
+.cg div:not(:nth-child(3n+1)){padding-left:24px;border-left:1px solid var(--line)}
+.cg .label{color:var(--blue)}.cg p{margin-top:8px;font-size:15.5px}
+.rq{list-style:none;margin-top:30px;border-top:1px solid var(--ink)}
+.rq li{display:grid;grid-template-columns:minmax(220px,34%) 1fr;gap:28px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.rq b{font-weight:600}.rq span{color:var(--soft)}
+.mx{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;margin-top:30px}
+.mx .ns p{font-weight:600;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;line-height:1.15;margin-top:10px;color:var(--blue)}
+.mx ul{list-style:none;margin-top:10px;border-top:1px solid var(--line)}
+.mx li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.arch{display:flex;align-items:stretch;gap:12px;margin-top:30px;flex-wrap:wrap}
+.arch div{flex:1;min-width:170px;border:1px solid var(--ink);padding:14px}
+.arch div.k{background:var(--blue);border-color:var(--blue);color:#fff}
+.arch div.k .label,.arch div.k i{color:rgba(255,255,255,.75)}
+.arch b{display:block;font-weight:600;margin:6px 0 3px}
+.arch i{font:12px "IBM Plex Mono",monospace;color:var(--soft)}
+.arch em{font-style:normal;align-self:center;color:var(--soft)}
+.gate{width:100%;max-width:720px;border-collapse:collapse;margin-top:30px;font-size:15.5px}
+.gate th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:400;padding:10px 0;border-bottom:1px solid var(--ink)}
+.gate td{padding:13px 0;border-bottom:1px solid var(--line)}
+.gate td:last-child{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--gate,#2F6B4F)}
+.gate td:last-child::before{content:"✓ ";color:var(--blue)}
+.road{margin-top:40px}.road ul{list-style:none;margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.road li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.road li::before{content:"→ ";color:var(--blue)}
+@media(max-width:900px){.cg,.mx,.road ul{grid-template-columns:1fr}.cg div:not(:nth-child(3n+1)){padding-left:0;border-left:0}.rq li{grid-template-columns:1fr;gap:4px}}
+.intro3{display:grid;grid-template-columns:1.6fr 1fr;gap:56px;margin-top:26px}
+.intro3 p{font-size:18px;line-height:1.55;margin-top:8px;letter-spacing:-.005em}
+.intro3>div:first-child p{font-size:19px}
+.result{margin-top:28px;font-size:16px}.result .label{display:block;margin-bottom:6px}
+.what{font-size:14px;color:var(--ink);margin-top:8px;line-height:1.45;max-width:34ch}
+.mstrip{list-style:none;display:flex;flex-wrap:wrap;gap:10px 30px;align-items:baseline;margin:-26px 0 56px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;font-weight:500}
+.mstrip em{font-style:normal;color:var(--blue);margin-right:8px;font-size:13px}
+.mstrip .mname{margin-left:auto;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:400}
+.cards.c4{grid-template-columns:repeat(4,1fr)}
+.cards.c4 .card:nth-child(n){padding-left:20px;border-left:1px solid var(--line)}
+.cards.c4 .card:first-child{padding-left:0;border-left:0}
+.build .links{margin-top:18px}
+@media(max-width:900px){.intro3{grid-template-columns:1fr;gap:20px}.cards.c4{grid-template-columns:1fr 1fr}.mstrip .mname{margin-left:0}}
+.msent{margin:-28px 0 54px;font-size:17px;color:var(--soft);max-width:70ch}
+.msent b{color:var(--blue);font-weight:500}
+.piece{cursor:pointer}
+.piece .frame{transition:transform .4s ease,box-shadow .4s ease}
+.piece:hover .frame{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(14,14,14,.45)}
+.piece .more{color:var(--soft);transition:color .2s}
+.piece:hover .more{color:var(--blue)}
+.piece:hover .more span{transform:translateX(4px)}
+.more[aria-expanded=true] span{transform:none}
+.depth{margin-top:46px;padding-top:24px;border-top:1px solid var(--line)}
+.depth>.label{display:block}
+.depth .rq{margin-top:16px}
+.nextcase{display:inline-flex;gap:8px;margin-top:46px;font-size:18px;font-weight:600;letter-spacing:-.015em}
+.nextcase:hover{color:var(--blue)}.nextcase span{transition:transform .25s}.nextcase:hover span{transform:translateX(5px)}
+.nextcase[data-close]:hover span{transform:translateY(-4px)}
+.viewer .ctl{justify-content:space-between}
+.vd{display:flex;gap:8px}.vd button{width:9px;height:9px;border-radius:50%;background:var(--line);padding:0;transition:background .2s,transform .2s}
+.vd button:hover{transform:scale(1.25)}.vd button.on{background:var(--ink)}
+/* diagrams read as diagrams, not buttons */
+.flow .node,.arch div{border:0;border-top:1px solid var(--ink);background:none;padding:12px 2px 4px}
+.flow .node.me,.arch div.k{background:none;color:var(--ink);border-top:3px solid var(--blue)}
+.flow .node.me .label,.arch div.k .label{color:var(--blue)}
+.flow .node.me i,.arch div.k i{color:var(--soft)}
+/* one alignment rule + one type scale */
+.head{display:block;margin-bottom:30px}
+.head .label{display:block;margin-bottom:14px}
+h2{font-size:clamp(32px,3.5vw,44px);max-width:none}
+.head .sub{font-size:17px;margin-top:14px;max-width:62ch}
+.msent{margin:0 0 54px;font-size:17px}
+.about3{max-width:66ch}
+.about3 p{font-size:17px;line-height:1.7;margin-bottom:18px}
+.contact .label{display:block}
+.mail{font-size:clamp(24px,3vw,36px)}
+.bridge{display:flex;align-items:center;gap:16px;max-width:560px;margin:-6px 0 40px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.track{flex:1;position:relative;height:12px;display:flex;align-items:center}
+.track .d{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none;font-style:normal}
+.track i{flex:1;height:1.5px;background:var(--blue);transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.track i.l{transform-origin:left}.track i.r{transform-origin:right}
+.track b{width:12px;height:12px;border-radius:50%;background:var(--blue);flex:none;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) 1s}
+.bridge.in .track i{transform:scaleX(1)}
+.bridge.in .track b{transform:scale(1);animation:pulse2 2.4s ease-out 1.6s infinite}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(29,59,209,.45)}70%{box-shadow:0 0 0 12px rgba(29,59,209,0)}100%{box-shadow:0 0 0 0 rgba(29,59,209,0)}}
+.about3 mark{color:inherit;background:linear-gradient(rgba(29,59,209,.16),rgba(29,59,209,.16)) 0 85%/0 55% no-repeat;transition:background-size 1s ease;padding:0 1px}
+.about3.in mark{background-size:100% 55%}
+.about3.in p:nth-child(1) mark{transition-delay:.5s}.about3.in p:nth-child(3) mark{transition-delay:.9s}.about3.in p:nth-child(4) mark{transition-delay:1.3s}
+.talk{display:inline-flex;gap:8px;font-weight:600;font-size:17px;color:var(--blue);margin-top:6px}
+.talk span{transition:transform .25s}.talk:hover span{transform:translateX(5px)}
+@media(prefers-reduced-motion:reduce){.track i{transform:none}.track b{transform:none;animation:none}.about3 mark{background-size:100% 55%}}
+</style>
+</head>
+<body>
+<div class="spot" aria-hidden="true"></div>
+
+<header><div class="wrap">
+  <a class="me" href="#top">Angela Du</a>
+  <nav><a class="ul" href="#work">Work</a><a class="ul" href="#about">About</a><a class="ul" href="#contact">Contact</a></nav>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
+    <p class="rv hl">Technical product manager. I translate between engineers and the business, and make sure what we build is <b>needed and true</b>.</p>
+    <div class="avail label rv">Summer 2027 · Los Angeles or remote</div>
+  </div>
+  <!-- Save your photo as angela.jpg next to this file -->
+  <figure class="portrait rv"><div class="pmat"><div class="pimg"><img src="angela.jpg" alt="Portrait of Angela Du"></div></div></figure>
+</div></section>
+
+<section class="proof"><div class="wrap">
+  <div><b data-n="3">0</b><span>industries</span></div>
+  <div><b data-n="11">0</b><span>documented decisions</span></div>
+  <div><b data-n="4">0</b><span>database migrations</span></div>
+  <div><b data-n="60" data-suf="/60">0</b><span>tests passing</span></div>
+</div></section>
+
+<section class="block" id="work"><div class="wrap">
+  <div class="head rv"><span class="label">Selected work</span><div><h2>Three industries. One method.</h2><p class="sub">I help products in regulated industries ship safely: disability care, R&amp;D tax and AI governance.</p></div></div>
+  <p class="msent rv">Each project follows the <b>Ground Truth Method</b>: read the system, ask before judging, cut to what's proven, show it working.</p>
+
+  <div class="wall">
+    <!-- To add screenshots: save as hakeacare-1.png, hakeacare-2.png, hakeacare-3.png (same for evident-, govforge-) -->
+    <article class="piece rv" tabindex="-1" data-p="hakeacare">
+      <div class="frame" data-open="hakeacare"></div>
+      <div class="dots"></div>
+      <div class="caption">
+        <div class="logo" style="border:0"><img src="hakeacare-logo.png" alt="HakeaCare"></div>
+        <div><h3>HakeaCare</h3><div class="ind">Disability care · NDIS</div><p class="what">Helps NDIS support coordinators collect progress notes and file their reports.</p><div class="role">Technical product management · KOTAI</div></div>
+      </div>
+      <button class="more" data-open="hakeacare" aria-expanded="false">View case <span>→</span></button>
+    </article>
+    <article class="piece rv" tabindex="-1" data-p="evident">
+      <div class="frame" data-open="evident"></div>
+      <div class="dots"></div>
+      <div class="caption">
+        <div class="logo" style="border:0"><img src="evident-logo.svg" alt="Evident R&amp;D"></div>
+        <div><h3>Evident R&amp;D</h3><div class="ind">R&amp;D tax incentives</div><p class="what">Captures R&amp;D evidence while the work happens, so tax claims hold up.</p><div class="role">Validation lead · KOTAI</div></div>
+      </div>
+      <button class="more" data-open="evident" aria-expanded="false">View case <span>→</span></button>
+    </article>
+    <article class="piece rv" tabindex="-1" data-p="govforge">
+      <div class="frame" data-open="govforge"></div>
+      <div class="dots"></div>
+      <div class="caption">
+        <div class="logo" style="border:0"><img src="govforge-logo.svg" alt="GovForge"></div>
+        <div><h3>GovForge</h3><div class="ind">AI risk governance</div><p class="what">A register of the AI tools a team uses, each with a risk assessment.</p><div class="role">Designed, built &amp; shipped end to end</div></div>
+      </div>
+      <button class="more" data-open="govforge" aria-expanded="false">View case <span>→</span></button>
+    </article>
+  </div>
+
+  <div class="panel" id="panel"><div>
+    <div class="story" id="s-hakeacare">
+      <div class="top"><span class="label">Disability care · NDIS · A KOTAI product</span><button class="close">Close ↑</button></div>
+      <h3>HakeaCare</h3>
+      <div class="intro3">
+        <div><span class="label">What it is</span><p>Support coordinators organize NDIS care for people with disability. Every month they chase progress notes from therapists and support workers, then write the reports the NDIS requires. HakeaCare requests the missing notes, flags incidents and drafts each report for the coordinator to check and sign. It comes in two versions: a standalone app, and a white-label version that platforms like AbleFinder can build into their own product.</p></div>
+        <div><span class="label">My role</span><p>Technical product intern, working with KOTAI's engineering team in India from the first feature list to the pre-launch review.</p></div>
+      </div>
+      
+      <div class="tp-story">
+        <div class="grid2">
+          <div class="viewer" data-v="hakeacare"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
+          <ol class="steps"><li><b><em>01</em>Read the system</b><span>I reviewed the integration code alongside the demo and caught a pricing tier where adding a customer made the bill go down.</span></li><li><b><em>02</em>Ask, don't accuse</b><span>I brought it to leadership as a question with options, not as a bug report.</span></li><li><b><em>03</em>Cut to the proven</b><span>The first plan had eight features. I argued for two, tested them with coordinators, and those are the two that got built.</span></li><li><b><em>04</em>Show it working</b><span>The prototype went through five versions and became the spec engineering built from.</span></li></ol>
+        </div>
+        <div class="turn"><div><span class="label">Turning point</span><p>Eight candidate features, two kept.</p></div><div class="cells anim"><i></i><i></i><i class="k"></i><i></i><i></i><i class="k"></i><i></i><i></i><span class="arrow">→</span><i class="k out"></i><i class="k out"></i></div></div>
+        <p class="result"><span class="label">Result</span>Leadership approved splitting HakeaCare into two sites, one for coordinators and one for platforms.</p>
+        
+      </div>
+      <div class="depth"><span class="label">Requirements I set</span><ul class="rq"><li><b>Check what a user may see, not just who they are</b><span>Every request is authorized, not only signed in. Participant data is sensitive.</span></li><li><b>Least-privilege team roles</b><span>Each person reaches only what their job needs.</span></li><li><b>Editable AI drafts, with history</b><span>The coordinator owns what they sign, and the participant can see every change.</span></li><li><b>Times stored in UTC, zone labeled</b><span>NDIS incident deadlines are strict. An hour off can make a report look late.</span></li><li><b>Two-step sign-in before go-live</b><span>A release gate, not a nice-to-have.</span></li></ul></div>
+      <button class="nextcase" data-open="evident">Next case: Evident R&amp;D <span>→</span></button>
+    </div>
+
+    <div class="story" id="s-evident">
+      <div class="top"><span class="label">R&amp;D tax incentives · A KOTAI product</span><button class="close">Close ↑</button></div>
+      <h3>Evident R&amp;D</h3>
+      <div class="intro3">
+        <div><span class="label">What it is</span><p>Australia's R&amp;D Tax Incentive refunds part of what companies spend on genuine experiments, but only if they can prove the work with records. Most teams write that evidence months later, from memory. Evident R&amp;D pulls it from the tools they already use, like Jira, GitHub and Slack, while the work is happening, and hands their tax adviser a claim ready to review.</p></div>
+        <div><span class="label">My role</span><p>KOTAI's engineering team built the first prototype. I lead the research that decides what goes into v2.</p></div>
+      </div>
+      
+      <div class="tp-story">
+        <div class="grid2">
+          <div class="viewer" data-v="evident"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
+          <ol class="steps"><li><b><em>01</em>Read the system</b><span>I turned the program's evidence rules into a seven-part model, so we could see exactly what a claim needs.</span></li><li><b><em>02</em>Ask, don't accuse</b><span>I wrote six hypotheses and decided in advance what answer would prove each one wrong.</span></li><li><b><em>03</em>Cut to the proven</b><span>A feature makes v2 only if three advisers ask for it, or if it prevents a compliance error.</span></li><li><b><em>04</em>Show it working</b><span>I demo the prototype in every interview. Advisers react to a real screen, not a description.</span></li></ol>
+        </div>
+        <div class="turn"><div><span class="label">Turning point</span><p>The first interview reframed the problem.</p></div><div class="chain anim"><span class="was">"Where's the evidence?"</span><em>→</em><span class="k">"Which sources count as evidence?"</span></div></div>
+        <p class="result"><span class="label">Status</span>First adviser interview done. More are booked, including larger companies.</p>
+        
+      </div>
+      <div class="depth"><span class="label">How I prioritize</span><ul class="rq"><li><b>Must</b><span>3+ advisers ask for it, or it prevents a compliance error.</span></li><li><b>Should</b><span>2 advisers ask for it.</span></li><li><b>Could</b><span>1 adviser asks for it.</span></li><li><b>Cut</b><span>3+ advisers say they would never use it.</span></li></ul><p class="note">Set before the first interview, so the roadmap follows evidence, not opinions.</p></div>
+      <button class="nextcase" data-open="govforge">Next case: GovForge <span>→</span></button>
+    </div>
+
+    <div class="story" id="s-govforge">
+      <div class="top"><span class="label">AI risk governance · My own product</span><button class="close">Close ↑</button></div>
+      <h3>GovForge</h3>
+      <div class="intro3">
+        <div><span class="label">What it is</span><p>Most small teams can't say which AI tools their staff use, or what data goes into them. GovForge keeps that list. Add a tool, tick the kinds of data it touches, and it returns a risk level, the reasons and the controls to put in place. A person reviews every assessment before anyone relies on it.</p></div>
+        <div><span class="label">My role</span><p>Mine, start to finish. I wrote the PRD and every decision record, then built it with Claude Code: Next.js, Supabase and Claude Haiku, live on Vercel.</p></div>
+      </div>
+      
+      <div class="tp-story">
+        <div class="grid2">
+          <div class="viewer" data-v="govforge"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
+          <ol class="steps"><li><b><em>01</em>Read the system</b><span>Nothing shipped until 60 tests, an AI evaluation and an isolation check passed. One organization can never read another's data.</span></li><li><b><em>02</em>Ask, don't accuse</b><span>Eleven decisions are written up in the repo, each with the options I turned down.</span></li><li><b><em>03</em>Cut to the proven</b><span>For v2, I studied an established governance platform and took three ideas. I left out its automations and 28 of its 29 frameworks.</span></li><li><b><em>04</em>Show it working</b><span>It's live, and the repo shows every decision and migration behind it.</span></li></ol>
+        </div>
+        <div class="turn"><div><span class="label">Turning point</span><p>The AI can push a risk level up, never down. If a tool touches financial or health data, the code sets the minimum.</p></div><div class="floor anim"><div><span>Rules floor</span><s style="width:60%"></s></div><div><span>AI judgment</span><s style="width:35%"></s></div><div><span><b>Final risk</b></span><s class="k fin"></s></div></div></div>
+        <p class="result"><span class="label">Try it</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">govforge-app.vercel.app ↗</a></p>
+        <div class="build"><div class="bhead"><span class="label">Open the build</span><p>The whole repo is public. Read <i>how</i> it was built, not just what it does.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>11 decisions</b><span>Each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/architecture.md" target="_blank" rel="noopener"><b>Architecture</b><span>How the parts connect</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener"><b>4 migrations</b><span>The database, step by step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Test results</b><span>The pre-launch gate</span><em>↗</em></a></div><div class="links"><a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener">Full repo on GitHub ↗</a></div></div>
+      </div>
+      <div class="depth"><span class="label">Under the hood</span><div class="arch"><div><span class="label">Browser</span><b>Next.js pages</b><i>never sees the API key</i></div><em>→</em><div class="k"><span class="label">Server · Vercel</span><b>API routes</b><i>sign-in check · input validation</i></div><em>→</em><div><span class="label">Database</span><b>Supabase Postgres</b><i>row-level security per organization</i></div><em>+</em><div><span class="label">AI</span><b>Claude Haiku</b><i>JSON out, validated before saving</i></div></div><ul class="rq"><li><b>Risk = max(rules floor, AI)</b><span>The AI adds judgment. It never subtracts safety.</span></li><li><b>Safe failure</b><span>AI timeout returns 504, AI outage 502, and nothing half-written is saved.</span></li><li><b>Test gate</b><span>60/60 unit tests · isolation 12/12 database, 6/6 API · AI evaluation passed.</span></li></ul></div>
+      <button class="nextcase" data-close="1">Back to all work <span>↑</span></button>
+    </div>
+
+  </div></div>
+</div></section>
+
+<section class="block" id="about"><div class="wrap">
+  <div class="head rv"><span class="label">About</span><div><h2>Two languages, two worlds.</h2></div></div>
+  <div class="bridge rv" aria-hidden="true"><span>Engineering</span><div class="track"><em class="d"></em><i class="l"></i><b></b><i class="r"></i><em class="d"></em></div><span>Business</span></div>
+  <div class="about3 rv">
+    <p>I grew up between Beijing and Los Angeles. From an early age, I learned that people can use <mark>the same words and mean different things</mark>, and that someone has to notice. That's what drew me to technical product management: engineers and the business usually agree on the words and disagree on the meaning.</p>
+    <p>Right now I'm a product intern at KOTAI, an AI engineering firm, working on two products with its engineering team in India: HakeaCare in disability care and Evident R&amp;D in tax compliance. On my own, I built and shipped GovForge, an AI risk governance tool, to understand the engineering side firsthand.</p>
+    <p>I want to build products in <mark>regulated industries</mark>, where getting the details wrong affects real people. I study Information Systems &amp; Business Analytics at Loyola Marymount University and I'm looking for a Summer 2027 technical product role, in Los Angeles or remote.</p>
+    <p>What I bring is simple: I read the code, test the assumption and write requirements an engineer can <mark>build without guessing</mark>. If you're building in a regulated industry, I'd love to hear what you're working on and talk about where I could help.</p>
+    <a class="talk" href="#contact">Let's talk <span>→</span></a>
+  </div>
+</div></section>
+
+<section class="block contact" id="contact"><div class="wrap rv">
+  <span class="label">Contact</span>
+  <h2 style="margin-top:18px">Let's build something true.</h2>
+  <a class="mail ul" href="mailto:angeladu0102@gmail.com">angeladu0102@gmail.com ↗</a>
+  <div class="row"><a class="ul" href="Angela_Du_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a><a class="ul" href="https://www.linkedin.com/in/du-angela/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Angela Du</span><span>The Ground Truth Method™ is Angela Du's product framework.</span></div></footer>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SH={hakeacare:['For Support Coordinators · website','Coordinator dashboard · prototype','For Platforms · website'],
+evident:['Company app · claim readiness','Tax agent app · client portfolio','Claim report · pre-lodgement checks'],
+govforge:['Risk assessment · floor raised to High','AI tool register','Add an AI tool','Sign in']};
+function slides(p,link){return SH[p].map((t,i)=>{const img=`<img src="${p}-${i+1}.jpg" alt="${t}">`;return `<div class="slide${i?'':' on'}">${link?`<a href="${p}-${i+1}-full.png" target="_blank" rel="noopener" title="Open full screenshot">${img}</a>`:img}</div>`}).join('')}
+// gallery tiles: slow staggered crossfade, pause on hover
+document.querySelectorAll('.piece').forEach((el,k)=>{
+  const p=el.dataset.p, fr=el.querySelector('.frame'), dots=el.querySelector('.dots');
+  fr.innerHTML=slides(p); const N=SH[p].length; dots.innerHTML=SH[p].map((_,i)=>i?'<b></b>':'<b class="on"></b>').join('');
+  let i=0, paused=false;
+  el.addEventListener('mouseenter',()=>paused=true); el.addEventListener('mouseleave',()=>paused=false);
+  const step=()=>{ if(paused||RM) return; const s=fr.children,d=dots.children; s[i].classList.remove('on');d[i].classList.remove('on'); i=(i+1)%N; s[i].classList.add('on');d[i].classList.add('on'); };
+  setTimeout(()=>setInterval(step,4200),k*1400);
+});
+
+// story viewers: click-through screenshots
+document.querySelectorAll('.viewer').forEach(v=>{
+  const p=v.dataset.v, fr=v.querySelector('.frame'), ct=v.querySelector('.ct'); fr.innerHTML=slides(p,true); const N=SH[p].length; let i=0;
+  const show=n=>{fr.children[i].classList.remove('on'); i=(n+N)%N; fr.children[i].classList.add('on'); ct.textContent=SH[p][i]; v.querySelectorAll('.vd button').forEach((b,k)=>b.classList.toggle('on',k===i));};
+  const vd=v.querySelector('.vd'); vd.innerHTML=SH[p].map((t,k)=>`<button aria-label="Screenshot ${k+1}: ${t}"></button>`).join(''); [...vd.children].forEach((b,k)=>b.onclick=()=>show(k)); show(0);
+});
+
+// learn more panel
+const panel=document.getElementById('panel'); let cur=null;
+function open(p){
+  const same=cur===p && panel.classList.contains('open');
+  document.querySelectorAll('.more').forEach(b=>b.setAttribute('aria-expanded',!same && b.dataset.open===p));
+  if(same){panel.classList.remove('open');cur=null;return;}
+  document.querySelectorAll('.story').forEach(s=>s.classList.toggle('on',s.id==='s-'+p));
+  panel.classList.add('open'); cur=p;
+  document.querySelectorAll('.story').forEach(x=>x.classList.remove('play')); const st=document.getElementById('s-'+p); setTimeout(()=>st.classList.add('play'),450);
+  setTimeout(()=>document.getElementById('s-'+p).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}),120);
+}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>{panel.classList.remove('open');document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));cur=null;document.getElementById('work').scrollIntoView({behavior:'smooth'});});
+
+
+// A spotlight
+if(matchMedia('(pointer:fine)').matches&&!RM){const sp=document.querySelector('.spot');addEventListener('mousemove',e=>{sp.style.setProperty('--x',e.clientX+'px');sp.style.setProperty('--y',e.clientY+'px');},{passive:true});}else{document.querySelector('.spot').style.display='none';}
+// D counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,suf=b.dataset.suf||'';if(RM){b.textContent=n+suf;return;}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v+suf;if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);});}),{threshold:.4});
+cio.observe(document.querySelector('.proof'));
+// project tabs
+document.querySelectorAll('.story').forEach(st=>st.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  st.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  st.querySelectorAll('.tp').forEach(x=>x.classList.toggle('on',x.dataset.t===t.dataset.t));
+})));
+// whole tile opens the case
+document.querySelectorAll('.piece').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('a,button'))return;open(el.dataset.p);}));
+document.querySelectorAll('.nextcase[data-close]').forEach(b=>b.onclick=()=>{panel.classList.remove('open');cur=null;document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));document.getElementById('work').scrollIntoView({behavior:'smooth'});});
+// gentle reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
