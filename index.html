@@ -29,22 +29,22 @@ header .me{font-weight:600;letter-spacing:-.01em}
 header nav{display:flex;gap:30px;font-size:15px}
 
 /* hero */
-.hero{padding:120px 0 140px}
-.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center}
+.hero{padding:88px 0 96px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);grid-template-areas:"t g" "a g";column-gap:40px;align-items:end}
+.hero .htext{grid-area:t}.hero .avail{grid-area:a}
+.hero .eyebrow{display:block;font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:34px}
+.btn{display:inline-flex;gap:10px;align-items:center;background:var(--ink);color:var(--wall);padding:14px 22px;font-size:16px;font-weight:500;transition:background .2s}
+.btn:hover{background:var(--blue)}.btn span{transition:transform .25s}.btn:hover span{transform:translateY(3px)}
+.cta .ul{font-size:16px;font-weight:500;background-size:100% 1px}
+.hgfx{grid-area:g;position:relative;aspect-ratio:4/5;max-height:560px;margin-right:-40px;align-self:center}
+.hgfx canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hgfx figcaption{position:absolute;left:0;bottom:0;font:12px "IBM Plex Mono",monospace;color:var(--soft)}
 h1{font-weight:600;font-size:clamp(64px,11vw,156px);line-height:.88;letter-spacing:-.055em}
 .hero p{font-size:clamp(20px,2vw,25px);line-height:1.35;letter-spacing:-.015em;max-width:30ch;margin-top:36px}
 .hero p b{font-weight:500;color:var(--blue)}
 .hero .avail{margin-top:28px}
-.portrait{position:relative;width:clamp(260px,26vw,360px);margin:0 18px 18px 0}
-.portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid var(--blue);transition:transform .5s ease;z-index:0}
-.portrait::after{content:"";position:absolute;left:-10px;top:-10px;width:44px;height:44px;border-left:3px solid var(--ink);border-top:3px solid var(--ink);z-index:2}
-.portrait:hover::before{transform:translate(-8px,-8px)}
-.portrait .pmat{position:relative;z-index:1;padding:16px;background:#fff;box-shadow:0 18px 40px -24px rgba(14,14,14,.35)}
-.portrait .pimg{aspect-ratio:4/5;overflow:hidden}
-.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.2s ease}
-.portrait:hover img{transform:scale(1.03)}
-.portrait figcaption{position:absolute;right:-18px;bottom:-46px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.portrait figcaption b{color:var(--blue);font-weight:500}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "g" "a"}.hgfx{aspect-ratio:4/3;max-height:none;margin:28px -22px 0}.hgfx figcaption{left:22px}}
 /* section heads */
 section.block{padding:110px 0;border-top:1px solid var(--line)}
 .head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:60px}
@@ -135,24 +135,21 @@ footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(
 footer .wrap{display:flex;justify-content:space-between}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none;transition-delay:0s!important}}
 
 @media(max-width:900px){
   .wrap{padding:0 22px}
   header nav{gap:18px;font-size:14px}
-  .hero{padding:70px 0 90px}
+  .hero{padding:56px 0 64px}
   .hero .wrap,.head,.about,.grid2,.foot,.turn{grid-template-columns:1fr}
-  .portrait{width:72%;max-width:300px;order:-1;margin-bottom:60px}
   .moves,.wall{grid-template-columns:1fr}
   .move+.move{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .move{padding-bottom:24px}
   .steps li{grid-template-columns:1fr;gap:4px}
 }
 
-/* A spotlight */
-.spot{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--x,50%) var(--y,30%),rgba(29,59,209,.07),transparent 60%);transition:opacity .4s}
 main,section,header,footer{position:relative;z-index:1}
 header{z-index:10}
 /* B reveal */
@@ -218,7 +215,7 @@ h1.reveal span+span i{animation-delay:.15s}
 .quote p{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.025em;line-height:1.3}
 .quote cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--soft)}
 @media(max-width:900px){.proof .wrap,.path ol,.build .cards,.skills,.bhead{grid-template-columns:1fr 1fr}.skills,.bhead{grid-template-columns:1fr}.path li{padding-bottom:20px}.card:nth-child(n){padding-left:0;border-left:0}}
-@media(prefers-reduced-motion:reduce){h1.reveal i{transform:none;animation:none}.hl b{background-size:100% 2px}.moves .move{opacity:1}.floor .fin{width:60%}.spot{display:none}}
+@media(prefers-reduced-motion:reduce){h1.reveal i{transform:none;animation:none}.hl b{background-size:100% 2px}.moves .move{opacity:1}.floor .fin{width:60%}}
 .creed{align-self:center;border-left:2px solid var(--blue);padding:8px 0 8px 32px}
 .creed blockquote{font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.035em;margin:14px 0 18px}
 .creed figcaption{font-size:14px;color:var(--soft)}
@@ -337,7 +334,6 @@ h2{font-size:clamp(32px,3.5vw,44px);max-width:none}
 </style>
 </head>
 <body>
-<div class="spot" aria-hidden="true"></div>
 
 <header><div class="wrap">
   <a class="me" href="#top">Angela Du</a>
@@ -345,13 +341,13 @@ h2{font-size:clamp(32px,3.5vw,44px);max-width:none}
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
-  <div>
+  <div class="htext">
     <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
     <p class="rv hl">Technical product manager. I translate between engineers and the business, and make sure what we build is <b>needed and true</b>.</p>
-    <div class="avail label rv">Summer 2027 · Los Angeles or remote</div>
+    <div class="cta rv"><a class="btn" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="ul" href="Angela_Du_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
   </div>
-  <!-- Save your photo as angela.jpg next to this file -->
-  <figure class="portrait rv"><div class="pmat"><div class="pimg"><img src="angela.jpg" alt="Portrait of Angela Du"></div></div></figure>
+  <div class="avail label rv">Summer 2027 · Los Angeles or remote</div>
+  <figure class="hgfx" aria-hidden="true"><canvas id="converge"></canvas><figcaption>inputs → requirements → plan → shipped</figcaption></figure>
 </div></section>
 
 <section class="proof"><div class="wrap">
@@ -522,8 +518,6 @@ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>{panel.classList.remove('open');document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));cur=null;document.getElementById('work').scrollIntoView({behavior:'smooth'});});
 
 
-// A spotlight
-if(matchMedia('(pointer:fine)').matches&&!RM){const sp=document.querySelector('.spot');addEventListener('mousemove',e=>{sp.style.setProperty('--x',e.clientX+'px');sp.style.setProperty('--y',e.clientY+'px');},{passive:true});}else{document.querySelector('.spot').style.display='none';}
 // D counters
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,suf=b.dataset.suf||'';if(RM){b.textContent=n+suf;return;}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v+suf;if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);});}),{threshold:.4});
 cio.observe(document.querySelector('.proof'));
@@ -536,8 +530,38 @@ document.querySelectorAll('.story').forEach(st=>st.querySelectorAll('.tab').forE
 document.querySelectorAll('.piece').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('a,button'))return;open(el.dataset.p);}));
 document.querySelectorAll('.nextcase[data-close]').forEach(b=>b.onclick=()=>{panel.classList.remove('open');cur=null;document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));document.getElementById('work').scrollIntoView({behavior:'smooth'});});
 // gentle reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(!RM){const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*80+'ms';}el.classList.add('in');io.unobserve(el);}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// hero: scattered inputs -> columns -> roadmap -> shipped (original canvas, no libraries)
+(()=>{const cv=document.getElementById('converge');if(!cv)return;const x=cv.getContext('2d');
+const N=46,T=18,TAIL=22,P=[];let W=0,H=0,raf=0,vis=false,t0=performance.now();
+for(let i=0;i<N;i++)P.push({a:Math.random()*6.28,b:Math.random()*6.28,s:.06+Math.random()*.08,r:.18+Math.random()*.26,c:i%3,k:Math.random(),u:Math.random(),h:[]});
+const ss=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)},L=(a,b,t)=>a+(b-a)*t;
+const C=[[29,59,209],[47,123,255],[120,165,250]];
+const col=k=>{const i=k<.5?0:1,f=k<.5?k*2:(k-.5)*2;return C[i].map((v,j)=>Math.round(L(v,C[i+1][j],f)))};
+function draw(t){const ph=t%T,cw=ss(5,8.5,ph)*(1-ss(10,12.5,ph)),lw=ss(10,12.5,ph)*(1-ss(16.2,18,ph));
+x.clearRect(0,0,W,H);
+const gx=W*(.5+.1*Math.sin(t*.05)),gy=H*(.5+.08*Math.cos(t*.04)),g=x.createRadialGradient(gx,gy,0,gx,gy,Math.min(W,H)*.42);
+g.addColorStop(0,'rgba(47,123,255,.08)');g.addColorStop(1,'rgba(250,250,248,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+const ly=H*.54,x0=W*.1,x1=W*.84;
+if(lw>.02){x.strokeStyle=`rgba(14,14,14,${.22*lw})`;x.lineWidth=1;x.beginPath();x.moveTo(x0,ly);x.lineTo(x1,ly);x.stroke();}
+for(const p of P){
+ const dx=W*(.47+p.r*Math.cos(p.a+t*p.s)+.05*Math.sin(t*.35+p.b)),dy=H*(.5+p.r*1.05*Math.sin(p.b+t*p.s*.8)+.04*Math.cos(t*.3+p.a));
+ const cx=W*(.22+p.c*.25)+Math.sin(t*.9+p.a)*2,cy=H*(.18+p.u*.62);
+ const lx=L(x0,x1,(p.c+p.k)/3),lyy=ly+Math.sin(t*1.5+p.a)*1.5*(1-lw);
+ const px=L(L(dx,cx,cw),lx,lw),py=L(L(dy,cy,cw),lyy,lw);
+ p.h.push([px,py]);if(p.h.length>TAIL)p.h.shift();
+ x.strokeStyle=`rgba(${col(p.k*.55+p.c*.15)},.5)`;x.lineWidth=1.2;x.beginPath();p.h.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
+ x.fillStyle=`rgba(${col(p.k*.55+p.c*.15)},.7)`;x.beginPath();x.arc(px,py,1.3,0,6.28);x.fill();}
+if(lw>.3){const pp=ss(12.8,15.2,ph);for(let i=0;i<3;i++){const mx=L(x0,x1,(i+1)/3),on=i===2&&pp>=1;
+ x.globalAlpha=Math.min(1,(lw-.3)/.4);x.fillStyle=on?'#E8492A':'#FAFAF8';x.strokeStyle=on?'#E8492A':'#1D3BD1';x.lineWidth=1.5;x.beginPath();x.arc(mx,ly,on?5.5:4,0,6.28);x.fill();x.stroke();x.globalAlpha=1;}
+ if(pp>0&&pp<1){x.fillStyle='#E8492A';x.beginPath();x.arc(L(x0,x1,pp),ly,3,0,6.28);x.fill();}}}
+function still(){P.forEach(p=>p.h=[]);for(let k=0;k<TAIL;k++)draw(15.6+k*.03);}
+function fit(){const d=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);P.forEach(p=>p.h=[]);if(RM||!vis)still();}
+const loop=n=>{draw((n-t0)/1000);raf=requestAnimationFrame(loop)};
+new ResizeObserver(fit).observe(cv);
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis&&!RM)raf=requestAnimationFrame(loop);}).observe(cv);
+})();
 </script>
 </body>
 </html>
