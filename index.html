@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Angela Du — Technical Product Manager</title>
-<meta name="description" content="Angela Du, technical product manager. The Ground Truth Method, applied across disability care, R&D tax and AI governance.">
+<meta name="description" content="Angela Du, technical product manager for reliable AI systems: evals and guardrails, multi-tenant platforms and data integrations. GovForge, HakeaCare and Evident R&D.">
 <meta property="og:title" content="Angela Du — Technical Product Manager">
-<meta property="og:description" content="Truth first. Then less. Then show it. HakeaCare, Evident R&D and GovForge.">
+<meta property="og:description" content="Reliable AI systems, multi-tenant platforms and data integrations. GovForge, HakeaCare and Evident R&D.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
@@ -21,7 +21,7 @@
 <section class="hero" id="top"><div class="wrap">
   <div class="htext">
     <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
-    <p class="rv hl">Technical product manager. I turn ambiguous requirements in regulated industries into products engineers can build <b>without guessing</b>.</p>
+    <p class="rv hl">Technical product manager for <b>reliable AI systems</b>. I connect model behavior (evals, guardrails, structured output) to platform reality: tenant isolation, schema migrations and API contracts.</p>
     <div class="cta rv"><a class="btn" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a></div>
   </div>
   <div class="avail label rv">Summer 2027 · Los Angeles or remote</div>
@@ -29,24 +29,33 @@
 </div></section>
 
 <section class="proof"><div class="wrap">
-  <div><b data-n="6">0</b><span>coordinator interviews, run against pass/fail hypotheses</span></div>
-  <div><b data-n="14">0</b><span>prioritized requirements with acceptance criteria</span></div>
-  <div><b data-n="11">0</b><span>decision records, from PRD to production</span></div>
-  <div><b data-n="7" data-suf="/7">0</b><span>AI evaluation cases in range, criteria set before testing</span></div>
+  <div><b>7/7</b><span>AI evaluation cases in range, release criteria set before testing</span></div>
+  <div><b>12/12</b><span>tenant-isolation checks at the database, plus 6/6 at the API</span></div>
+  <div><b>11</b><span>architecture decision records, from PRD to production</span></div>
+  <div><b>14</b><span>prioritized requirements with acceptance criteria</span></div>
 </div></section>
 
 <section class="block" id="work"><div class="wrap">
-  <div class="head rv"><span class="label">Selected work</span><div><h2>Three industries. One method.</h2><p class="sub">I help products in regulated industries ship safely: disability care, R&amp;D tax and AI governance.</p></div></div>
+  <div class="head rv"><span class="label">Selected work</span><div><h2>Three products. One method.</h2><p class="sub">AI guardrails and evals, a multi-tenant platform split, and third-party data integrations, built for industries where a wrong answer affects real people.</p></div></div>
   <p class="msent rv">Each project follows the <b>Ground Truth Method</b>: read the system, ask before judging, cut to what's proven, show it working.</p>
 
   <div class="wall">
     <!-- To add screenshots: save as hakeacare-1.png, hakeacare-2.png, hakeacare-3.png (same for evident-, govforge-) -->
+    <article class="piece rv" tabindex="-1" data-p="govforge">
+      <div class="frame" data-open="govforge"></div>
+      <div class="dots"></div>
+      <div class="caption">
+        <div class="logo" style="border:0"><img src="govforge-logo.svg" alt="GovForge"></div>
+        <div><h3>GovForge</h3><div class="ind">AI risk governance</div><p class="what">A multi-tenant register of the AI tools a team uses. Claude assesses each one, and a rules floor in code sets the minimum risk.</p><p class="res"><b>Result</b> Live in production · 7/7 AI eval cases in range · 12/12 + 6/6 tenant-isolation checks · 4 defects caught before release</p><div class="role">Designed, built &amp; shipped end to end</div></div>
+      </div>
+      <button class="more" data-open="govforge" aria-expanded="false">View case <span>→</span></button>
+    </article>
     <article class="piece rv" tabindex="-1" data-p="hakeacare">
       <div class="frame" data-open="hakeacare"></div>
       <div class="dots"></div>
       <div class="caption">
         <div class="logo" style="border:0"><img src="hakeacare-logo.png" alt="HakeaCare"></div>
-        <div><h3>HakeaCare</h3><div class="ind">Disability care · NDIS</div><p class="what">Helps NDIS support coordinators collect progress notes and file their reports.</p><p class="res"><b>Result</b> 6 coordinator interviews → 14 prioritized requirements, ~5 hours projected saved per report</p><div class="role">Technical product management · KOTAI</div></div>
+        <div><h3>HakeaCare</h3><div class="ind">Disability care · NDIS</div><p class="what">Helps NDIS support coordinators collect progress notes and file their reports, as a standalone app and a white-label version for partner platforms.</p><p class="res"><b>Result</b> 6 coordinator interviews → 14 prioritized requirements, ~5 hours projected saved per report</p><div class="role">Technical product management · KOTAI</div></div>
       </div>
       <button class="more" data-open="hakeacare" aria-expanded="false">View case <span>→</span></button>
     </article>
@@ -55,22 +64,60 @@
       <div class="dots"></div>
       <div class="caption">
         <div class="logo" style="border:0"><img src="evident-logo.svg" alt="Evident R&amp;D"></div>
-        <div><h3>Evident R&amp;D</h3><div class="ind">R&amp;D tax incentives</div><p class="what">Captures R&amp;D evidence while the work happens, so tax claims hold up.</p><p class="res"><b>Result</b> Usability interviews with founders and tax advisers validated claim-readiness checks, evidence review and integrations</p><div class="role">Validation lead · KOTAI</div></div>
+        <div><h3>Evident R&amp;D</h3><div class="ind">R&amp;D tax incentives</div><p class="what">Captures R&amp;D evidence while the work happens, so tax claims hold up.</p><p class="res"><b>Status</b> First adviser interview done and more booked. It reframed v2 from "where's the evidence?" to "which sources count?"</p><div class="role">Validation lead · KOTAI</div></div>
       </div>
       <button class="more" data-open="evident" aria-expanded="false">View case <span>→</span></button>
-    </article>
-    <article class="piece rv" tabindex="-1" data-p="govforge">
-      <div class="frame" data-open="govforge"></div>
-      <div class="dots"></div>
-      <div class="caption">
-        <div class="logo" style="border:0"><img src="govforge-logo.svg" alt="GovForge"></div>
-        <div><h3>GovForge</h3><div class="ind">AI risk governance</div><p class="what">A register of the AI tools a team uses, each with a risk assessment.</p><p class="res"><b>Result</b> Live in production · 7/7 AI evaluation cases in range · 4 defects caught before release</p><div class="role">Designed, built &amp; shipped end to end</div></div>
-      </div>
-      <button class="more" data-open="govforge" aria-expanded="false">View case <span>→</span></button>
     </article>
   </div>
 
   <div class="panel" id="panel"><div>
+
+    <div class="story" id="s-govforge">
+      <div class="top"><span class="label">AI risk governance · My own product</span><button class="close">Close ↑</button></div>
+      <h3>GovForge</h3>
+      <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener">View repo &amp; 11 ADRs <span aria-hidden="true">↗</span></a></div>
+      <div class="intro3">
+        <div><span class="label">What it is</span><p>Most small teams can't say which AI tools their staff use, or what data goes into them. GovForge keeps that list. Add a tool, tick the kinds of data it touches, and it returns a risk level, the reasons and the controls to put in place. A person reviews every assessment before anyone relies on it.</p></div>
+        <div><span class="label">My role</span><p>Mine, start to finish. I wrote the PRD and every decision record, then built it with Claude Code: Next.js, Supabase and Claude Haiku, live on Vercel.</p></div>
+      </div>
+      
+      <div class="tp-story">
+        <div class="grid2">
+          <div class="viewer" data-v="govforge"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
+          <ol class="steps"><li><b><em>01</em>Read the system</b><span>Nothing shipped until 60 tests, an AI evaluation and an isolation check passed. One organization can never read another's data.</span></li><li><b><em>02</em>Ask, don't accuse</b><span>Eleven decisions are written up in the repo, each with the options I turned down.</span></li><li><b><em>03</em>Cut to the proven</b><span>For v2, I studied an established governance platform and took three ideas. I left out its automations and 28 of its 29 frameworks.</span></li><li><b><em>04</em>Show it working</b><span>It's live, and the repo shows every decision and migration behind it.</span></li></ol>
+        </div>
+        <div class="turn"><div><span class="label">Turning point</span><p>The AI can push a risk level up, never down. If a tool touches financial or health data, the code sets the minimum.</p></div><div class="floor anim"><div><span>Rules floor</span><s style="width:60%"></s></div><div><span>AI judgment</span><s style="width:35%"></s></div><div><span><b>Final risk</b></span><s class="k fin"></s></div></div></div>
+        <p class="result"><span class="label">Try it</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">govforge-app.vercel.app ↗</a></p>
+        <div class="build"><div class="bhead"><span class="label">Open the build</span><p>The whole repo is public. Read <i>how</i> it was built, not just what it does.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>11 decisions</b><span>Each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/architecture.md" target="_blank" rel="noopener"><b>Architecture</b><span>How the parts connect</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener"><b>4 migrations</b><span>The database, step by step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Test results</b><span>The pre-launch gate</span><em>↗</em></a></div><div class="links"><a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener">Full repo on GitHub ↗</a></div></div>
+      </div>
+      <div class="depth"><span class="label">Under the hood</span>
+        <div class="arch">
+          <div><span class="label">Browser</span> <b>Next.js pages</b> <i>never sees the API key</i></div> <em>→</em>
+          <div class="k"><span class="label">Server · Vercel</span> <b>API routes</b> <i>sign-in check · input validation</i></div> <em>→</em>
+          <div><span class="label">Database</span> <b>Supabase Postgres</b> <i>row-level security per organization</i></div> <em>+</em>
+          <div><span class="label">AI</span> <b>Claude Haiku</b> <i>JSON out, validated before saving</i></div>
+        </div>
+        <span class="label sublabel">The AI-to-backend contract</span>
+        <ul class="rq">
+          <li><b>Risk = max(rules floor, AI)</b> <span>Health or financial data means at least High; client, personal or source-code data at least Medium. The AI can raise the level, never lower it.</span></li>
+          <li><b>Structured output, validated before any write</b> <span>Claude must answer through one forced JSON tool call, and zod checks it against the schema. Bad output gets one retry, then fails.</span></li>
+          <li><b>Safe failure, no partial writes</b> <span>25 s per AI call and a 55 s server limit: slow returns 504, down or invalid twice returns 502. The tool is saved first and separately, so nothing half-written is stored.</span></li>
+          <li><b>AI results are read-only once saved</b> <span>Database grants let reviewers update only the override fields. Each assessment keeps its inputs snapshot, model and prompt version.</span></li>
+          <li><b>Release gate</b> <span>60/60 unit tests · tenant isolation 12/12 database, 6/6 API · AI eval 7/7 in range, 0 under-ratings.</span></li>
+        </ul>
+      </div>
+      <div class="depth"><span class="label">4 migrations: how the schema evolved</span>
+        <ol class="mig">
+          <li><code>001</code> <b>Organizations and members</b> <span>Row-level security from the first table. One <code>current_org_id()</code> function scopes every policy to the signed-in user's organization.</span></li>
+          <li><code>002</code> <b>Tools</b> <span>Every tool belongs to one organization. You can only add tools to your own, as yourself, and there is no delete in v1.</span></li>
+          <li><code>002b</code> <b>A fix, found by an acceptance test</b> <span>"Chat GPT" slipped past the duplicate check for "ChatGPT". A generated <code>name_key</code> column (lowercase, no spaces or punctuation) replaced the old unique index, so the database itself enforces it.</span></li>
+          <li><code>003</code> <b>Assessments</b> <span>Check constraints make every result all-or-nothing: a complete assessment always has a level and reasons, an "insufficient info" one never does. Overrides need a reason of 10+ characters and apply only to the newest assessment.</span></li>
+        </ol>
+        <p class="links"><a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener">Read the migrations ↗</a></p>
+      </div>
+      <button class="nextcase" data-open="hakeacare">Next case: HakeaCare <span>→</span></button>
+    </div>
+
     <div class="story" id="s-hakeacare">
       <div class="top"><span class="label">Disability care · NDIS · A KOTAI product</span><button class="close">Close ↑</button></div>
       <h3>HakeaCare</h3>
@@ -88,9 +135,19 @@
         <p class="result"><span class="label">Result</span>Leadership approved splitting HakeaCare into two sites, one for coordinators and one for platforms.</p>
         
       </div>
-      <div class="depth"><span class="label">Requirements I set</span><ul class="rq"><li><b>Check what a user may see, not just who they are</b><span>Every request is authorized, not only signed in. Participant data is sensitive.</span></li><li><b>Least-privilege team roles</b><span>Each person reaches only what their job needs.</span></li><li><b>Editable AI drafts, with history</b><span>The coordinator owns what they sign, and the participant can see every change.</span></li><li><b>Times stored in UTC, zone labeled</b><span>NDIS incident deadlines are strict. An hour off can make a report look late.</span></li><li><b>Two-step sign-in before go-live</b><span>A release gate, not a nice-to-have.</span></li></ul></div>
+      <div class="depth"><span class="label">Platform and tenancy</span>
+        <div class="arch">
+          <div><span class="label">Front door 1</span> <b>Coordinator app</b> <i>standalone, for support coordinators</i></div> <em>+</em>
+          <div><span class="label">Front door 2</span> <b>Partner platform</b> <i>white-label, built into products like AbleFinder</i></div> <em>→</em>
+          <div class="k"><span class="label">HakeaCare core</span> <b>Notes, incidents, AI drafts</b> <i>every request authorized, not only signed in</i></div> <em>→</em>
+          <div><span class="label">Participant data</span> <b>Audit history</b> <i>least-privilege roles · UTC timestamps</i></div>
+        </div>
+        <p class="note">Two products on one set of rules: each front door sees only what its users may see, and every change to an AI draft stays on the record.</p>
+      </div>
+      <div class="depth"><span class="label">Platform requirements I set</span><ul class="rq"><li><b>Check what a user may see, not just who they are</b><span>Every request is authorized, not only signed in. Participant data is sensitive.</span></li><li><b>Least-privilege team roles</b><span>Each person reaches only what their job needs.</span></li><li><b>Editable AI drafts, with history</b><span>The coordinator owns what they sign, and the participant can see every change.</span></li><li><b>Times stored in UTC, zone labeled</b><span>NDIS incident deadlines are strict. An hour off can make a report look late.</span></li><li><b>Two-step sign-in before go-live</b><span>A release gate, not a nice-to-have.</span></li></ul></div>
       <button class="nextcase" data-open="evident">Next case: Evident R&amp;D <span>→</span></button>
     </div>
+
 
     <div class="story" id="s-evident">
       <div class="top"><span class="label">R&amp;D tax incentives · A KOTAI product</span><button class="close">Close ↑</button></div>
@@ -109,28 +166,22 @@
         <p class="result"><span class="label">Status</span>First adviser interview done. More are booked, including larger companies.</p>
         
       </div>
-      <div class="depth"><span class="label">How I prioritize</span><ul class="rq"><li><b>Must</b><span>3+ advisers ask for it, or it prevents a compliance error.</span></li><li><b>Should</b><span>2 advisers ask for it.</span></li><li><b>Could</b><span>1 adviser asks for it.</span></li><li><b>Cut</b><span>3+ advisers say they would never use it.</span></li></ul><p class="note">Set before the first interview, so the roadmap follows evidence, not opinions.</p></div>
-      <button class="nextcase" data-open="govforge">Next case: GovForge <span>→</span></button>
-    </div>
-
-    <div class="story" id="s-govforge">
-      <div class="top"><span class="label">AI risk governance · My own product</span><button class="close">Close ↑</button></div>
-      <h3>GovForge</h3>
-      <div class="intro3">
-        <div><span class="label">What it is</span><p>Most small teams can't say which AI tools their staff use, or what data goes into them. GovForge keeps that list. Add a tool, tick the kinds of data it touches, and it returns a risk level, the reasons and the controls to put in place. A person reviews every assessment before anyone relies on it.</p></div>
-        <div><span class="label">My role</span><p>Mine, start to finish. I wrote the PRD and every decision record, then built it with Claude Code: Next.js, Supabase and Claude Haiku, live on Vercel.</p></div>
-      </div>
-      
-      <div class="tp-story">
-        <div class="grid2">
-          <div class="viewer" data-v="govforge"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
-          <ol class="steps"><li><b><em>01</em>Read the system</b><span>Nothing shipped until 60 tests, an AI evaluation and an isolation check passed. One organization can never read another's data.</span></li><li><b><em>02</em>Ask, don't accuse</b><span>Eleven decisions are written up in the repo, each with the options I turned down.</span></li><li><b><em>03</em>Cut to the proven</b><span>For v2, I studied an established governance platform and took three ideas. I left out its automations and 28 of its 29 frameworks.</span></li><li><b><em>04</em>Show it working</b><span>It's live, and the repo shows every decision and migration behind it.</span></li></ol>
+      <div class="depth"><span class="label">Ingestion architecture</span>
+        <div class="arch">
+          <div><span class="label">Sources</span> <b>Jira · GitHub · Slack</b> <i>tickets, commits, threads</i></div> <em>→</em>
+          <div class="k"><span class="label">Evidence engine</span> <b>Seven-part evidence model</b> <i>maps each record to what a claim needs</i></div> <em>→</em>
+          <div><span class="label">Claim readiness</span> <b>Gaps flagged early</b> <i>before the adviser sees it</i></div> <em>→</em>
+          <div><span class="label">Tax adviser</span> <b>Reviews a claim</b> <i>not a memory</i></div>
         </div>
-        <div class="turn"><div><span class="label">Turning point</span><p>The AI can push a risk level up, never down. If a tool touches financial or health data, the code sets the minimum.</p></div><div class="floor anim"><div><span>Rules floor</span><s style="width:60%"></s></div><div><span>AI judgment</span><s style="width:35%"></s></div><div><span><b>Final risk</b></span><s class="k fin"></s></div></div></div>
-        <p class="result"><span class="label">Try it</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">govforge-app.vercel.app ↗</a></p>
-        <div class="build"><div class="bhead"><span class="label">Open the build</span><p>The whole repo is public. Read <i>how</i> it was built, not just what it does.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>11 decisions</b><span>Each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/architecture.md" target="_blank" rel="noopener"><b>Architecture</b><span>How the parts connect</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener"><b>4 migrations</b><span>The database, step by step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Test results</b><span>The pre-launch gate</span><em>↗</em></a></div><div class="links"><a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener">Full repo on GitHub ↗</a></div></div>
+        <span class="label sublabel">Integration questions v2 has to answer</span>
+        <ul class="rq">
+          <li><b>Webhooks or polling</b> <span>Capture evidence as it happens, or sync on a schedule that's simpler and easier on rate limits.</span></li>
+          <li><b>API rate limits</b> <span>Backfilling a year of history from three providers without getting throttled.</span></li>
+          <li><b>Deduplication</b> <span>One piece of work shows up as a ticket, a commit and a thread. Count it once.</span></li>
+          <li><b>Immutable audit trail</b> <span>An adviser has to show when evidence was captured and that nobody edited it afterward.</span></li>
+        </ul>
       </div>
-      <div class="depth"><span class="label">Under the hood</span><div class="arch"><div><span class="label">Browser</span><b>Next.js pages</b><i>never sees the API key</i></div><em>→</em><div class="k"><span class="label">Server · Vercel</span><b>API routes</b><i>sign-in check · input validation</i></div><em>→</em><div><span class="label">Database</span><b>Supabase Postgres</b><i>row-level security per organization</i></div><em>+</em><div><span class="label">AI</span><b>Claude Haiku</b><i>JSON out, validated before saving</i></div></div><ul class="rq"><li><b>Risk = max(rules floor, AI)</b><span>The AI adds judgment. It never subtracts safety.</span></li><li><b>Safe failure</b><span>AI timeout returns 504, AI outage 502, and nothing half-written is saved.</span></li><li><b>Test gate</b><span>60/60 unit tests · isolation 12/12 database, 6/6 API · AI evaluation passed.</span></li></ul></div>
+      <div class="depth"><span class="label">How I prioritize</span><ul class="rq"><li><b>Must</b><span>3+ advisers ask for it, or it prevents a compliance error.</span></li><li><b>Should</b><span>2 advisers ask for it.</span></li><li><b>Could</b><span>1 adviser asks for it.</span></li><li><b>Cut</b><span>3+ advisers say they would never use it.</span></li></ul><p class="note">Set before the first interview, so the roadmap follows evidence, not opinions.</p></div>
       <button class="nextcase" data-close="1">Back to all work <span>↑</span></button>
     </div>
 
@@ -184,9 +235,6 @@ document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>{panel.classList.remove('open');document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));cur=null;document.getElementById('work').scrollIntoView({behavior:'smooth'});});
 
 
-// D counters
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n,suf=b.dataset.suf||'';if(RM){b.textContent=n+suf;return;}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));b.textContent=v+suf;if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);});}),{threshold:.4});
-cio.observe(document.querySelector('.proof'));
 // project tabs
 document.querySelectorAll('.story').forEach(st=>st.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   st.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));

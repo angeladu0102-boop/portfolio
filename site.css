@@ -348,3 +348,17 @@ header nav a[aria-current]{color:var(--blue)}
 .mailnote{font:12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--soft);transition:color .2s}
 .mailnote.on{color:var(--blue)}
 .contact .row{flex-wrap:wrap;gap:14px 30px}
+/* platform positioning */
+.arch i{display:block}
+.acts{display:flex;flex-wrap:wrap;gap:12px 14px;margin:18px 0 6px}
+.acts .btn{font-size:15px;padding:12px 18px}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost:hover{background:none;color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.sublabel{display:block;margin-top:34px}
+.mig{list-style:none;margin-top:16px;border-top:1px solid var(--ink)}
+.mig li{display:grid;grid-template-columns:64px minmax(200px,30%) 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px;align-items:baseline}
+.mig b{font-weight:600}.mig span{color:var(--soft)}
+.mig code,.rq code{font:13px "IBM Plex Mono",monospace;color:var(--blue)}
+.depth .links{margin-top:14px}
+@media(max-width:900px){.mig li{grid-template-columns:52px 1fr;gap:4px 14px}.mig span{grid-column:2}}
+@media(max-width:600px){.arch{flex-direction:column;gap:6px}.arch div{min-width:0}.arch em{align-self:flex-start;margin-left:4px;transform:rotate(90deg)}}
