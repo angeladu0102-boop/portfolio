@@ -343,3 +343,8 @@ header nav a[aria-current]{color:var(--blue)}
 .sk p{font-size:15.5px;margin-top:8px}
 @media(max-width:900px){.astory{grid-template-columns:1fr;gap:50px}.aphoto{max-width:280px}.xp li{grid-template-columns:1fr;gap:6px}.sk{grid-template-columns:1fr 1fr}.ahero{padding:50px 0 10px}}
 @media(max-width:480px){.sk{grid-template-columns:1fr}}
+.mailrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-top:30px}
+.mailrow .mail{margin-top:0;text-align:left;cursor:copy}
+.mailnote{font:12px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--soft);transition:color .2s}
+.mailnote.on{color:var(--blue)}
+.contact .row{flex-wrap:wrap;gap:14px 30px}

@@ -15,14 +15,14 @@
 
 <header><div class="wrap">
   <a class="me" href="#top">Angela Du</a>
-  <nav><a class="ul" href="#work">Work</a><a class="ul" href="/about">About</a><a class="ul" href="Angela_Du_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="ul" href="#contact">Contact</a></nav>
+  <nav><a class="ul" href="#work">Work</a><a class="ul" href="/about">About</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Resume</a><a class="ul" href="#contact">Contact</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
   <div class="htext">
     <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
     <p class="rv hl">Technical product manager. I turn ambiguous requirements in regulated industries into products engineers can build <b>without guessing</b>.</p>
-    <div class="cta rv"><a class="btn" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="ul" href="Angela_Du_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+    <div class="cta rv"><a class="btn" href="#work">See the work <span aria-hidden="true">↓</span></a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a></div>
   </div>
   <div class="avail label rv">Summer 2027 · Los Angeles or remote</div>
   <figure class="hgfx" aria-hidden="true"><canvas id="converge"></canvas><figcaption>inputs → requirements → plan → shipped</figcaption></figure>
@@ -140,8 +140,8 @@
 <section class="block contact" id="contact"><div class="wrap rv">
   <span class="label">Contact</span>
   <h2 style="margin-top:18px">Let's build something true.</h2>
-  <a class="mail ul" href="mailto:angeladu0102@gmail.com">angeladu0102@gmail.com ↗</a>
-  <div class="row"><a class="ul" href="Angela_Du_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a><a class="ul" href="https://www.linkedin.com/in/du-angela/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="ul" href="/about">About me →</a></div>
+  <div class="mailrow"><button class="mail ul" type="button" data-copy="angeladu0102@gmail.com" aria-describedby="mailnote">angeladu0102@gmail.com</button><span class="mailnote" id="mailnote" role="status" aria-live="polite">Click to copy</span></div>
+  <div class="row"><a class="ul" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=angeladu0102@gmail.com&amp;su=Hi%20Angela%20%E2%80%94%20from%20your%20portfolio" target="_blank" rel="noopener">Email me in Gmail ↗</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a><a class="ul" href="https://www.linkedin.com/in/du-angela/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="ul" href="/about">About me →</a></div>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Angela Du</span><span>The Ground Truth Method is Angela Du's product framework.</span></div></footer>
@@ -228,6 +228,10 @@ const loop=n=>{draw((n-t0)/1000);raf=requestAnimationFrame(loop)};
 new ResizeObserver(fit).observe(cv);
 new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis&&!RM)raf=requestAnimationFrame(loop);}).observe(cv);
 })();
+// contact: click the address to copy it; falls back to mailto if copying is blocked
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy,n=document.getElementById('mailnote');
+let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(e){const t=document.createElement('textarea');t.value=v;t.style.position='absolute';t.style.left='-9999px';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy');}catch(_){}t.remove();}
+if(!ok){location.href='mailto:'+v;return;}n.textContent='Copied to clipboard ✓';n.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>{n.textContent='Click to copy';n.classList.remove('on');},2200);}));
 </script>
 </body>
 </html>
