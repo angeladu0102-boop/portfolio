@@ -362,3 +362,33 @@ header nav a[aria-current]{color:var(--blue)}
 .depth .links{margin-top:14px}
 @media(max-width:900px){.mig li{grid-template-columns:52px 1fr;gap:4px 14px}.mig span{grid-column:2}}
 @media(max-width:600px){.arch{flex-direction:column;gap:6px}.arch div{min-width:0}.arch em{align-self:flex-start;margin-left:4px;transform:rotate(90deg)}}
+
+/* card hover overlay */
+.fwrap{position:relative;transition:transform .4s ease,box-shadow .4s ease}
+.piece:hover .frame{transform:none;box-shadow:none}
+.piece:hover .fwrap,.piece:focus-visible .fwrap{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(14,14,14,.45)}
+.ov{position:absolute;inset:0;background:rgba(14,14,14,.88);color:#F4F4F1;padding:18px 20px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;opacity:0;transition:opacity .35s ease;pointer-events:none;font-size:13px;line-height:1.45}
+.ov p b{display:block;font:500 10.5px/1.6 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:#A9B5FF;margin-bottom:2px}
+.ov .go{font-weight:600;font-size:14px;color:#fff}
+.piece:hover .ov,.piece:focus-visible .ov{opacity:1}
+.piece:focus-visible{outline:none}
+.piece .more{display:none}
+@media (hover:none){.ov{display:none}.piece .more{display:inline-flex}}
+/* still lead images, no progress dashes */
+.piece .dots{display:none}
+.piece .caption{margin-top:18px}
+.proof .wrap{grid-template-columns:repeat(3,1fr)}
+/* phones */
+@media(max-width:700px){
+  .hgfx{display:none}
+  .hero{padding-bottom:40px}
+  .proof .wrap{grid-template-columns:1fr;gap:22px}
+  .ov{display:none}
+  .piece .more{display:inline-flex;margin-top:10px}
+  .wall{gap:44px}
+  .depth.col>.label{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:6px 0;font-size:13px;color:var(--ink)}
+  .depth.col>.label::after{content:"−";font:400 20px/1 "Instrument Sans",sans-serif;color:var(--blue)}
+  .depth.col.closed>.label::after{content:"+"}
+  .depth.col.closed>:not(.label){display:none}
+  .cells i{width:26px;height:26px}.cells{gap:6px;flex-wrap:nowrap}.cells .arrow{margin:0 6px}
+}
