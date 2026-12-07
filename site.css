@@ -392,3 +392,28 @@ header nav a[aria-current]{color:var(--blue)}
   .depth.col.closed>:not(.label){display:none}
   .cells i{width:26px;height:26px}.cells{gap:6px;flex-wrap:nowrap}.cells .arrow{margin:0 6px}
 }
+.shot{margin:22px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:var(--soft);padding:10px 14px;border-top:1px solid var(--line)}
+.proof.verbs b{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em}
+.proof.verbs span{max-width:30ch}
+.proof.verbs div:first-child b{color:inherit}
+.proof.verbs b::before{display:block;font:500 12px/1 'IBM Plex Mono',monospace;color:var(--blue);letter-spacing:0;margin-bottom:12px}
+.proof.verbs div:nth-child(1) b::before{content:"01"}
+.proof.verbs div:nth-child(2) b::before{content:"02"}
+.proof.verbs div:nth-child(3) b::before{content:"03"}
+/* case template: three moves */
+.viewer.slim{max-width:860px;margin:46px 0 0}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:46px 0 0;border-top:1px solid var(--line);padding-top:26px}
+.moves .mnum{display:block;font:500 12px/1 'IBM Plex Mono',monospace;color:var(--blue);margin-bottom:12px}
+.moves b{display:block;font-weight:600;font-size:22px;letter-spacing:-.02em;margin-bottom:8px}
+.moves p{font-size:15.5px;line-height:1.5;color:var(--ink)}
+.moves p .ul{display:inline-block;margin-top:6px;font-size:14px}
+.story .result{margin:34px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:19px;letter-spacing:-.01em}
+.story .result .label{display:block;margin-bottom:8px}
+.eng{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--soft)}
+@media(max-width:800px){.moves{grid-template-columns:1fr;gap:22px}}
+.moves p.mh{font-weight:500;font-size:16px;line-height:1.45;color:var(--ink)}
+.moves p.md{margin-top:8px;font-size:14.5px;line-height:1.55;color:var(--soft)}
+.moves p.md .ul{margin:0 4px 0 0}
+.opento{margin-top:14px;font-size:17px;color:var(--soft)}
