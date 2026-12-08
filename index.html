@@ -44,7 +44,7 @@
       <div class="fwrap"><div class="frame" data-open="govforge"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>The AI can't lower a risk rating below the rules floor → enforced in code, guarded by 83 automated tests on every change.</p><span class="go">View case →</span></div></div>
       <div class="dots"></div>
       <div class="caption">
-        <div class="logo" style="border:0"><img src="govforge-logo.svg" alt="GovForge"></div>
+        <div class="logo"><img src="govforge-logo.svg" alt="GovForge"></div>
         <div><h3>GovForge</h3><div class="ind">AI risk governance</div></div>
       </div>
       <button class="more" data-open="govforge" aria-expanded="false">View case <span>→</span></button>
@@ -53,7 +53,7 @@
       <div class="fwrap"><div class="frame" data-open="hakeacare"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>Coordinators sign off on AI reports → the drafts couldn't be edited → editable drafts with change history.</p><span class="go">View case →</span></div></div>
       <div class="dots"></div>
       <div class="caption">
-        <div class="logo" style="border:0"><img src="hakeacare-logo.png" alt="HakeaCare"></div>
+        <div class="logo"><img src="hakeacare-logo.png" alt="HakeaCare"></div>
         <div><h3>HakeaCare</h3><div class="ind">Disability care · NDIS</div></div>
       </div>
       <button class="more" data-open="hakeacare" aria-expanded="false">View case <span>→</span></button>
@@ -62,7 +62,7 @@
       <div class="fwrap"><div class="frame" data-open="evident"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>Connected tools are read-only → one feature wrote back → ask for write access openly, or drop it.</p><span class="go">View case →</span></div></div>
       <div class="dots"></div>
       <div class="caption">
-        <div class="logo" style="border:0"><img src="evident-logo.svg" alt="Evident R&amp;D"></div>
+        <div class="logo"><img src="evident-logo.svg" alt="Evident R&amp;D"></div>
         <div><h3>Evident R&amp;D</h3><div class="ind">R&amp;D tax incentives</div></div>
       </div>
       <button class="more" data-open="evident" aria-expanded="false">View case <span>→</span></button>
@@ -81,6 +81,22 @@
       </div>
       <div class="viewer slim" data-v="govforge"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
       <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">AI ratings alone weren't safe enough for a compliance tool.</p><p class="md">The same tool could get a different risk level from one run to the next, and one handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The most sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of the rules floor and the AI's answer. Every AI answer is checked against a fixed format before it's saved, and a reviewer can override any rating, with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked automatically before it reaches a user.</p><p class="md">83 tests run on every pull request, and production stays blocked until they pass. I broke the risk rule on purpose, and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>). The launch gate also required 7/7 AI test cases in range, with zero under-ratings.</p></div></div>
+      <div class="grounded">
+        <span class="label">How assessments are grounded</span>
+        <div class="gtext">
+          <p class="lead">Every rating traces back to a rule in code or a named framework criterion.</p>
+          <p>Each AI tool gets a Low, Medium or High rating on GovForge's own risk scale. A floor in code sets the minimum from the data the tool handles. Claude Haiku can raise the rating but never lower it, and a human reviewer can override it.</p>
+          <p>Every reason and recommended control cites 1–2 criteria from a fixed, versioned list of 8 (<b>criteria-v1</b>). Each tag links to that exact section of the official source, and I verified every entry by hand. The AI can't cite anything outside the list: code validates each citation, and an automated eval tests them.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Risk floor by data type"><li><span>Health or financial data</span><span>≥ High</span></li><li><span>Personal, confidential or source code</span><span>≥ Medium</span></li></ul>
+          <div class="fw"><span class="label">EU AI Act</span><ul class="tags"><li><a class="tag" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj#art_4" target="_blank" rel="noopener" title="EU AI Act, Article 4: AI literacy"><span class="k">Art. 4</span>AI literacy</a></li><li><a class="tag" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj#art_5" target="_blank" rel="noopener" title="EU AI Act, Article 5: Prohibited AI practices"><span class="k">Art. 5</span>Prohibited practices</a></li><li><a class="tag" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj#art_6" target="_blank" rel="noopener" title="EU AI Act, Article 6: Classification rules for high-risk AI systems (refers to Annex III)"><span class="k">Art. 6</span>High-risk classification → Annex III</a></li><li><a class="tag" href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj#art_50" target="_blank" rel="noopener" title="EU AI Act, Article 50: Transparency obligations"><span class="k">Art. 50</span>Transparency</a></li></ul></div>
+          <div class="fw"><span class="label">NIST AI RMF 1.0</span><ul class="tags"><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:govern" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.1: Govern"><span class="k">5.1</span>Govern</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:map" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.2: Map"><span class="k">5.2</span>Map</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:measure" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.3: Measure"><span class="k">5.3</span>Measure</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:manage" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.4: Manage"><span class="k">5.4</span>Manage</a></li></ul></div>
+        </div>
+        <p class="decision"><span class="label">Product decision</span>A tag means "relevant framework criterion," not a legal verdict. GovForge's High is not the EU AI Act's "high-risk," and the app says "Not legal advice."</p>
+        <!-- Screenshot slot: save the assessment card (with framework links) as govforge-criteria.png in the repo root. It appears automatically; until then this figure stays hidden. -->
+        <figure class="shot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener"><img src="govforge-criteria.png" alt="GovForge assessment card with framework criterion tags linking to the EU AI Act and NIST AI RMF" loading="lazy" onerror="this.closest('figure').hidden=true"></a></div><figcaption>Assessment card: each reason and control cites its criteria, with links to the source.</figcaption></figure>
+      </div>
       <div class="results"><span class="label">Results</span><ul><li>Live app with a try-it-yourself demo</li><li>11 decisions documented, each with the options I turned down</li><li>0 under-ratings in the AI evaluation</li></ul></div>
       <p class="team"><span class="label">The takeaway</span>I can take an AI feature from PRD to production, and set the checks that keep its output inside the rules.</p>
       <div class="build engb"><div class="bhead"><span class="label">For engineers</span><p>How GovForge is built, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>Decisions</b><span>11 records, each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Test results</b><span>The release gate, section by section</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener"><b>Migrations</b><span>The database, step by step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener"><b>Full repo</b><span>Code, tests and docs</span><em>↗</em></a></div></div>
@@ -124,7 +140,7 @@
 
 <section class="block contact" id="contact"><div class="wrap rv">
   <span class="label">Contact</span>
-  <h2 style="margin-top:18px">Let's build something true.</h2>
+  <h2>Let's build something true.</h2>
   <p class="opento">Open to technical product roles. Based in Los Angeles, open to remote.</p>
   <div class="mailrow"><button class="mail ul" type="button" data-copy="angeladu0102@gmail.com" aria-describedby="mailnote">angeladu0102@gmail.com</button><span class="mailnote" id="mailnote" role="status" aria-live="polite">Click to copy</span></div>
   <div class="row"><a class="ul" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=angeladu0102@gmail.com&amp;su=Hi%20Angela%20%E2%80%94%20from%20your%20portfolio" target="_blank" rel="noopener">Email me in Gmail ↗</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a><a class="ul" href="https://www.linkedin.com/in/du-angela/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="ul" href="/about">About me →</a></div>
@@ -187,8 +203,6 @@ const C=[[29,59,209],[47,123,255],[120,165,250]];
 const col=k=>{const i=k<.5?0:1,f=k<.5?k*2:(k-.5)*2;return C[i].map((v,j)=>Math.round(L(v,C[i+1][j],f)))};
 function draw(t){const ph=t%T,cw=ss(5,8.5,ph)*(1-ss(10,12.5,ph)),lw=ss(10,12.5,ph)*(1-ss(16.2,18,ph));
 x.clearRect(0,0,W,H);
-const gx=W*(.5+.1*Math.sin(t*.05)),gy=H*(.5+.08*Math.cos(t*.04)),g=x.createRadialGradient(gx,gy,0,gx,gy,Math.min(W,H)*.42);
-g.addColorStop(0,'rgba(47,123,255,.08)');g.addColorStop(1,'rgba(250,250,248,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
 const ly=H*.54,x0=W*.1,x1=W*.84;
 if(lw>.02){x.strokeStyle=`rgba(14,14,14,${.22*lw})`;x.lineWidth=1;x.beginPath();x.moveTo(x0,ly);x.lineTo(x1,ly);x.stroke();}
 for(const p of P){
