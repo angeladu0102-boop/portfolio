@@ -74,12 +74,13 @@
     <div class="story" id="s-govforge">
       <div class="top"><span class="label">AI risk governance · My own product · Oct 2026 – present</span><button class="close">Close ↑</button></div>
       <h3>GovForge</h3>
-      <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a></div>
+      <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
       <div class="intro3">
         <div><span class="label">What it is</span><p>Most small teams can't say which AI tools their staff use, or what data goes into them. GovForge keeps that list and rates each tool's risk, and a person reviews every rating.</p></div>
         <div><span class="label">What I owned</span><ul class="owned"><li>The PRD and 11 decision records</li><li>The build: Next.js, Supabase and Claude</li><li>The release process: tests, CI and the launch gate</li></ul></div>
       </div>
-      <div class="viewer slim" data-v="govforge"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
+      <!-- One screenshot: save the current risk assessment card as govforge-criteria.png in the repo root. Until it exists, the older govforge-1 shot shows. The live app is the real showcase. -->
+      <figure class="gshot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener" title="Open full screenshot"><img src="govforge-criteria.png" alt="GovForge risk assessment: rating, reasons and controls, each citing framework criteria" onerror="this.onerror=null;this.src='govforge-1.jpg';this.parentNode.href='govforge-1-full.png'"></a></div><figcaption class="ctl"><span>Risk assessment · click to open full size</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">See it live ↗</a></figcaption></figure>
       <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">AI ratings alone weren't safe enough for a compliance tool.</p><p class="md">The same tool could get a different risk level from one run to the next, and one handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The most sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of the rules floor and the AI's answer. Every AI answer is checked against a fixed format before it's saved, and a reviewer can override any rating, with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked automatically before it reaches a user.</p><p class="md">83 tests run on every pull request, and production stays blocked until they pass. I broke the risk rule on purpose, and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>). The launch gate also required 7/7 AI test cases in range, with zero under-ratings.</p></div></div>
       <div class="grounded">
         <span class="label">How assessments are grounded</span>
@@ -94,8 +95,6 @@
           <div class="fw"><span class="label">NIST AI RMF 1.0</span><ul class="tags"><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:govern" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.1: Govern"><span class="k">5.1</span>Govern</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:map" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.2: Map"><span class="k">5.2</span>Map</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:measure" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.3: Measure"><span class="k">5.3</span>Measure</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:manage" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.4: Manage"><span class="k">5.4</span>Manage</a></li></ul></div>
         </div>
         <p class="decision"><span class="label">Product decision</span>A tag means "relevant framework criterion," not a legal verdict. GovForge's High is not the EU AI Act's "high-risk," and the app says "Not legal advice."</p>
-        <!-- Screenshot slot: save the assessment card (with framework links) as govforge-criteria.png in the repo root. It appears automatically; until then this figure stays hidden. -->
-        <figure class="shot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener"><img src="govforge-criteria.png" alt="GovForge assessment card with framework criterion tags linking to the EU AI Act and NIST AI RMF" loading="lazy" onerror="this.closest('figure').hidden=true"></a></div><figcaption>Assessment card: each reason and control cites its criteria, with links to the source.</figcaption></figure>
       </div>
       <div class="results"><span class="label">Results</span><ul><li>Live app with a try-it-yourself demo</li><li>11 decisions documented, each with the options I turned down</li><li>0 under-ratings in the AI evaluation</li></ul></div>
       <p class="team"><span class="label">The takeaway</span>I can take an AI feature from PRD to production, and set the checks that keep its output inside the rules.</p>
@@ -152,11 +151,11 @@
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SH={hakeacare:['For Support Coordinators · website','Coordinator dashboard · prototype','For Platforms · website'],
 evident:['Company app · claim readiness','Tax agent app · client portfolio','Claim report · pre-lodgement checks'],
-govforge:['Risk assessment · floor raised to High','AI tool register','Add an AI tool','Sign in']};
+govforge:['Risk assessment']};
 function slides(p,link){return SH[p].map((t,i)=>{const img=`<img src="${p}-${i+1}.jpg" alt="${t}">`;return `<div class="slide${i?'':' on'}">${link?`<a href="${p}-${i+1}-full.png" target="_blank" rel="noopener" title="Open full screenshot">${img}</a>`:img}</div>`}).join('')}
 // gallery tiles: one still lead image each
-const LEAD={govforge:'Risk assessment: rules floor raised the rating to High',hakeacare:'Coordinator dashboard: report waiting for sign-off',evident:'Company overview: connected tools'};
-document.querySelectorAll('.piece').forEach(el=>{const p=el.dataset.p;el.querySelector('.frame').innerHTML=`<div class="slide on"><img src="${p}-lead.jpg" alt="${LEAD[p]}"></div>`;});
+const LEAD={govforge:'GovForge risk assessment: rating, reasons and controls',hakeacare:'Coordinator dashboard: report waiting for sign-off',evident:'Company overview: connected tools'};
+document.querySelectorAll('.piece').forEach(el=>{const p=el.dataset.p;el.querySelector('.frame').innerHTML=p==='govforge'?`<div class="slide on"><img src="govforge-criteria.png" alt="${LEAD[p]}" onerror="this.onerror=null;this.src='govforge-lead.jpg'"></div>`:`<div class="slide on"><img src="${p}-lead.jpg" alt="${LEAD[p]}"></div>`;});
 
 // story viewers: click-through screenshots
 document.querySelectorAll('.viewer').forEach(v=>{
