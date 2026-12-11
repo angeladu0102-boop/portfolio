@@ -41,7 +41,7 @@
   <div class="wall">
     <!-- To add screenshots: save as hakeacare-1.png, hakeacare-2.png, hakeacare-3.png (same for evident-, govforge-) -->
     <article class="piece rv" tabindex="0" data-p="govforge">
-      <div class="fwrap"><div class="frame" data-open="govforge"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>The AI can't lower a risk rating below the rules floor → enforced in code, guarded by 83 automated tests on every change.</p><span class="go">View case →</span></div></div>
+      <div class="fwrap"><div class="frame" data-open="govforge"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>The AI can't lower a risk rating below the rules floor → enforced in code, guarded by 122 automated tests on every change.</p><span class="go">View case →</span></div></div>
       <div class="dots"></div>
       <div class="caption">
         <div class="logo"><img src="govforge-logo.svg" alt="GovForge"></div>
@@ -74,13 +74,14 @@
     <div class="story" id="s-govforge">
       <div class="top"><span class="label">AI risk governance · My own product · Oct 2026 – present</span><button class="close">Close ↑</button></div>
       <h3>GovForge</h3>
-      <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Live app <span aria-hidden="true">↗</span></a></div>
+      <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
       <div class="intro3">
         <div><span class="label">What it is</span><p>Most small teams can't say which AI tools their staff use, or what data goes into them. GovForge keeps that list and rates each tool's risk, and a person reviews every rating.</p></div>
-        <div><span class="label">What I owned</span><ul class="owned"><li>The PRD and 11 decision records</li><li>The build: Next.js, Supabase and Claude</li><li>The release process: tests, CI and the launch gate</li></ul></div>
+        <div><span class="label">What I owned</span><ul class="owned"><li>The PRD and 18 decision records</li><li>The build: Next.js, Supabase and Claude</li><li>The release process: tests, CI and the launch gate</li></ul></div>
       </div>
-      <div class="viewer slim" data-v="govforge"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
-      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">AI ratings alone weren't safe enough for a compliance tool.</p><p class="md">The same tool could get a different risk level from one run to the next, and one handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The most sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of the rules floor and the AI's answer. Every AI answer is checked against a fixed format before it's saved, and a reviewer can override any rating, with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked automatically before it reaches a user.</p><p class="md">83 tests run on every pull request, and production stays blocked until they pass. I broke the risk rule on purpose, and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>). The launch gate also required 7/7 AI test cases in range, with zero under-ratings.</p></div></div>
+      <!-- One screenshot: save the current risk assessment card as govforge-criteria.png in the repo root. Until it exists, the older govforge-1 shot shows. The live app is the real showcase. -->
+      <figure class="gshot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener" title="Open full screenshot"><img src="govforge-criteria.png" alt="GovForge risk assessment: rating, reasons and controls, each citing framework criteria" onerror="this.onerror=null;this.src='govforge-1.jpg';this.parentNode.href='govforge-1-full.png'"></a></div><figcaption class="ctl"><span>Risk assessment · click to open full size</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">See it live ↗</a></figcaption></figure>
+      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">AI ratings alone weren't safe enough for a compliance tool.</p><p class="md">The same tool could get a different risk level from one run to the next, and one handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The most sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of the rules floor and the AI's answer. Every AI answer is checked against a fixed format before it's saved, and a reviewer can override any rating, with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked automatically before it reaches a user.</p><p class="md">122 tests run on every pull request, and production stays blocked until they pass. I broke the risk rule on purpose, and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>). The launch gate also required 7/7 AI test cases in range, with zero under-ratings.</p></div></div>
       <div class="grounded">
         <span class="label">How assessments are grounded</span>
         <div class="gtext">
@@ -94,12 +95,23 @@
           <div class="fw"><span class="label">NIST AI RMF 1.0</span><ul class="tags"><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:govern" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.1: Govern"><span class="k">5.1</span>Govern</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:map" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.2: Map"><span class="k">5.2</span>Map</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:measure" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.3: Measure"><span class="k">5.3</span>Measure</a></li><li><a class="tag" href="https://airc.nist.gov/airmf-resources/airmf/5-sec-core/#ssec:manage" target="_blank" rel="noopener" title="NIST AI RMF 1.0, Section 5.4: Manage"><span class="k">5.4</span>Manage</a></li></ul></div>
         </div>
         <p class="decision"><span class="label">Product decision</span>A tag means "relevant framework criterion," not a legal verdict. GovForge's High is not the EU AI Act's "high-risk," and the app says "Not legal advice."</p>
-        <!-- Screenshot slot: save the assessment card (with framework links) as govforge-criteria.png in the repo root. It appears automatically; until then this figure stays hidden. -->
-        <figure class="shot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener"><img src="govforge-criteria.png" alt="GovForge assessment card with framework criterion tags linking to the EU AI Act and NIST AI RMF" loading="lazy" onerror="this.closest('figure').hidden=true"></a></div><figcaption>Assessment card: each reason and control cites its criteria, with links to the source.</figcaption></figure>
       </div>
-      <div class="results"><span class="label">Results</span><ul><li>Live app with a try-it-yourself demo</li><li>11 decisions documented, each with the options I turned down</li><li>0 under-ratings in the AI evaluation</li></ul></div>
+      <div class="grounded">
+        <span class="label">v2 · Grounded in research</span>
+        <div class="gtext">
+          <p class="lead">Each v2 feature traces back to a published information systems finding.</p>
+          <p>v2 adds three things. Each tool is marked Approved, In use but not approved, or Requested, with the need it meets in the user's own words, so shadow AI shows up instead of staying hidden. High-risk tools come due for review after 90 days, Medium after 180 and Low after a year. A register insights strip shows how many tools are in use without approval, whether reviewers raise or lower the AI's rating, and which teams need AI-literacy training first.</p>
+          <p>I read the research before building, and kept only findings I could check against the paper itself. One example: experts weigh AI advice differently depending on its direction, so GovForge counts whether reviewers override the AI up or down.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Each feature and the research behind it"><li><span>Register of tools</span><span>JSIS 2025</span></li><li><span>Shadow-AI status and need</span><span>JAIS 2025 · ISR 2026</span></li><li><span>Override with a reason</span><span>ISJ 2026</span></li><li><span>Override direction</span><span>ISR 2026</span></li><li><span>Review due by risk</span><span>JSIS 2025 · NIST</span></li><li><span>"Not a penalty" wording</span><span>ISR 2026</span></li></ul>
+          <a class="ul cite" href="https://github.com/angeladu0102-boop/GovForge-Official-#why-each-feature-exists" target="_blank" rel="noopener">Findings and full citations ↗</a>
+        </div>
+        <p class="decision"><span class="label">What's next</span>Before building more, I'm testing the prototype in 20-minute walkthroughs with information systems researchers in Australia, Europe and the US. What they say decides what goes into v3.</p>
+      </div>
+      <div class="results"><span class="label">Results</span><ul><li>Live app with a try-it-yourself demo</li><li>18 decisions documented, each with the options I turned down</li><li>122 automated tests and 0 under-ratings in the AI evaluation</li></ul></div>
       <p class="team"><span class="label">The takeaway</span>I can take an AI feature from PRD to production, and set the checks that keep its output inside the rules.</p>
-      <div class="build engb"><div class="bhead"><span class="label">For engineers</span><p>How GovForge is built, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>Decisions</b><span>11 records, each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Test results</b><span>The release gate, section by section</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener"><b>Migrations</b><span>The database, step by step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener"><b>Full repo</b><span>Code, tests and docs</span><em>↗</em></a></div></div>
+      <div class="build engb"><div class="bhead"><span class="label">For engineers</span><p>How GovForge is built, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>Decisions</b><span>18 records, each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Test results</b><span>The release gate, section by section</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener"><b>Migrations</b><span>The database, step by step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener"><b>Full repo</b><span>Code, tests and docs</span><em>↗</em></a></div></div>
       <button class="nextcase" data-open="hakeacare">Next case: HakeaCare <span>→</span></button>
     </div>
 
@@ -152,11 +164,11 @@
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SH={hakeacare:['For Support Coordinators · website','Coordinator dashboard · prototype','For Platforms · website'],
 evident:['Company app · claim readiness','Tax agent app · client portfolio','Claim report · pre-lodgement checks'],
-govforge:['Risk assessment · floor raised to High','AI tool register','Add an AI tool','Sign in']};
+govforge:['Risk assessment']};
 function slides(p,link){return SH[p].map((t,i)=>{const img=`<img src="${p}-${i+1}.jpg" alt="${t}">`;return `<div class="slide${i?'':' on'}">${link?`<a href="${p}-${i+1}-full.png" target="_blank" rel="noopener" title="Open full screenshot">${img}</a>`:img}</div>`}).join('')}
 // gallery tiles: one still lead image each
-const LEAD={govforge:'Risk assessment: rules floor raised the rating to High',hakeacare:'Coordinator dashboard: report waiting for sign-off',evident:'Company overview: connected tools'};
-document.querySelectorAll('.piece').forEach(el=>{const p=el.dataset.p;el.querySelector('.frame').innerHTML=`<div class="slide on"><img src="${p}-lead.jpg" alt="${LEAD[p]}"></div>`;});
+const LEAD={govforge:'GovForge risk assessment: rating, reasons and controls',hakeacare:'Coordinator dashboard: report waiting for sign-off',evident:'Company overview: connected tools'};
+document.querySelectorAll('.piece').forEach(el=>{const p=el.dataset.p;el.querySelector('.frame').innerHTML=p==='govforge'?`<div class="slide on"><img src="govforge-criteria.png" alt="${LEAD[p]}" onerror="this.onerror=null;this.src='govforge-lead.jpg'"></div>`:`<div class="slide on"><img src="${p}-lead.jpg" alt="${LEAD[p]}"></div>`;});
 
 // story viewers: click-through screenshots
 document.querySelectorAll('.viewer').forEach(v=>{
