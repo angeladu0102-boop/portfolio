@@ -264,6 +264,7 @@ section.block.flush{border-top:0}
 .floorlist li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-4);padding:var(--sp-3) 0;border-bottom:var(--border)}
 .floorlist li span:last-child{font:var(--w-medium) var(--fs-xs)/1 var(--font-mono);white-space:nowrap}
 .floorlist+.fw{margin-top:var(--sp-6)}
+.floorlist+.cite{display:inline-block;margin-top:var(--sp-4);font-size:var(--fs-xs)}
 .fw+.fw{margin-top:var(--sp-5)}
 .fw .label{display:block;margin-bottom:var(--sp-2)}
 .decision{grid-column:1 / -1;border-left:2px solid var(--accent);padding-left:var(--sp-4);max-width:var(--measure)}
