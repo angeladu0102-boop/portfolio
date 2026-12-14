@@ -15,7 +15,7 @@
 
 <header><div class="wrap">
   <a class="me" href="#top">Angela Du</a>
-  <nav><a class="ul" href="#work">Work</a><a class="ul" href="/about">About</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Resume</a><a class="ul" href="#contact">Contact</a></nav>
+  <nav><a class="ul" href="#work">Work</a><a class="ul nx" href="/about#experience">Experience</a><a class="ul nx" href="/about#skills">Skills</a><a class="ul" href="/about">About</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Resume</a><a class="ul" href="#contact">Contact</a></nav>
 </div></header>
 
 <section class="hero" id="top"><div class="wrap">
@@ -88,7 +88,7 @@
         <div class="gtext">
           <p class="lead">I started with three hypotheses, not facts.</p>
           <p>I designed for the IT or operations lead at a company of 10 to 500 people, the person asked "which AI tools do we use, and are they safe?" with no list to answer from. My PRD names three hypotheses to test, and marks the problem as an assumption until customer interviews are done.</p>
-          <p>Before building, I grounded the problem in published information systems research and a review with an IS professor, who pointed out that over-restricting AI pushes staff toward unapproved tools. That shaped how GovForge treats shadow AI: it makes unapproved tools visible instead of punishing them.</p>
+          <p>Before building, I grounded the problem in published information systems research and a review with an IS professor, who pointed out that over-restricting AI pushes staff toward unapproved tools. That shaped how GovForge treats shadow AI: <mark>it makes unapproved tools visible instead of punishing them</mark>.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Product hypotheses and their status"><li><span>No central list of AI tools in use</span><span>To test</span></li><li><span>Approving a new tool is informal or slow</span><span>To test</span></li><li><span>Leads would use a structured assessment (riskiest)</span><span>To test</span></li></ul>
@@ -98,7 +98,7 @@
         <span class="label">3 · Goals and success measures</span>
         <div class="gtext">
           <p class="lead">Safe first, then fast.</p>
-          <p>A compliance tool that rates a risky tool Low does more harm than having no tool, so the first goal was a hard quality bar: no under-ratings. Speed matters too, so the PRD sets a target of a first assessment in under 10 minutes for a new user.</p>
+          <p>A compliance tool that rates a risky tool Low does more harm than having no tool, so <mark>the first goal was a hard quality bar: no under-ratings</mark>. Speed matters too, so the PRD sets a target of a first assessment in under 10 minutes for a new user.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Success measures and whether each was measured"><li><span>No risky tool rated too low</span><span>Measured: 0</span></li><li><span>Every reason traces to a rule or framework</span><span>Built, checked in code</span></li><li><span>First assessment in under 10 minutes</span><span>Target, not measured</span></li></ul>
@@ -114,13 +114,13 @@
         <div class="gside">
           <ul class="floorlist" aria-label="Out of scope for v1"><li><span>Finding tools on the network automatically</span><span>Won't</span></li><li><span>Blocking tools or enforcing controls</span><span>Won't</span></li><li><span>Legal advice</span><span>Won't</span></li></ul>
         </div>
-        <p class="decision"><span class="label">Technical context</span>GovForge is a multi-tenant platform. I chose Supabase Postgres for its built-in authentication and row-level security, so tenant isolation is enforced in the database itself, not only in app code. Claude Haiku is called only from the server, and every answer is checked against a fixed format before it's saved.</p>
+        <p class="decision"><span class="label">Technical context</span>GovForge is a multi-tenant platform. <mark>I chose Supabase Postgres for its built-in authentication and row-level security</mark>, so tenant isolation is enforced in the database itself, not only in app code. Claude Haiku is called only from the server, and every answer is checked against a fixed format before it's saved.</p>
       </div>
       <div class="grounded">
         <span class="label">How assessments are grounded</span>
         <div class="gtext">
           <p class="lead">Every rating traces back to a rule in code or a named framework criterion.</p>
-          <p>Each AI tool gets a Low, Medium or High rating on GovForge's own risk scale. A floor in code sets the minimum from the data the tool handles. Claude Haiku can raise the rating but never lower it, and a human reviewer can override it.</p>
+          <p>Each AI tool gets a Low, Medium or High rating on GovForge's own risk scale. A floor in code sets the minimum from the data the tool handles. <mark>Claude Haiku can raise the rating but never lower it</mark>, and a human reviewer can override it.</p>
           <p>Every reason and recommended control cites 1–2 criteria from a fixed, versioned list of 8 (<b>criteria-v1</b>). Each tag links to that exact section of the official source, and I verified every entry by hand. The AI can't cite anything outside the list: code validates each citation, and an automated eval tests them.</p>
         </div>
         <div class="gside">
@@ -134,8 +134,8 @@
         <span class="label">5 · Prioritization and trade-offs</span>
         <div class="gtext">
           <p class="lead">The AI can raise a rating, but never lower it.</p>
-          <p>While writing the tech spec, I found a risk in my own first plan, which let the AI set the rating alone: a tool handling health data could come back Low, with nothing to explain why. That is the top risk in my PRD, "the AI rates a risky tool Low and people trust it." I compared three designs and replaced my plan with a hybrid. A floor in code sets the minimum from the data the tool handles, and the AI can raise the rating but never lower it. The floor reason is shown to the user, so every rating can be explained to an auditor.</p><p>Then I defined the edge cases to test: an AI that answers Low for health data, an AI that's slow or down, input too thin to judge, a double-click, and a reviewer override.</p>
-          <p>The cost is that some tools get rated higher than the AI alone would. I kept two floor tiers instead of one, so High still means something and reviewers don't start ignoring it. Two results would change my mind: if almost every tool came back High, I'd loosen the Medium tier, and if reviewers wanted fully repeatable scores, the rules would decide and the AI would only explain.</p>
+          <p>While writing the tech spec, I found a risk in my own first plan, which let the AI set the rating alone: a tool handling health data could come back Low, with nothing to explain why. That is the top risk in my PRD, "the AI rates a risky tool Low and people trust it." <mark>I compared three designs and replaced my plan with a hybrid</mark>. A floor in code sets the minimum from the data the tool handles, and the AI can raise the rating but never lower it. The floor reason is shown to the user, so every rating can be explained to an auditor.</p><p>Then I defined the edge cases to test: an AI that answers Low for health data, an AI that's slow or down, input too thin to judge, a double-click, and a reviewer override.</p>
+          <p>The cost is that some tools get rated higher than the AI alone would. <mark>I kept two floor tiers instead of one</mark>, so High still means something and reviewers don't start ignoring it. Two results would change my mind: if almost every tool came back High, I'd loosen the Medium tier, and if reviewers wanted fully repeatable scores, the rules would decide and the AI would only explain.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Options considered for the risk rating"><li><span>AI decides alone</span><span>Rejected: can under-rate</span></li><li><span>Rules decide, AI only explains</span><span>Rejected: misses edge cases</span></li><li><span>Rules floor, AI can raise it</span><span>Chosen</span></li></ul>
@@ -146,7 +146,7 @@
         <span class="label">Designed for failure</span>
         <div class="gtext">
           <p class="lead">Saving a tool never depends on the AI.</p>
-          <p>Saving a tool and assessing it are two separate requests, so the register keeps working when the AI provider is slow or down. I also gave each kind of failure its own error code. An engineer can tell at a glance whether the AI was slow, the AI was down, or our own code failed, and slowness and outages stay separate in the metrics.</p>
+          <p><mark>Saving a tool and assessing it are two separate requests</mark>, so the register keeps working when the AI provider is slow or down. <mark>I also gave each kind of failure its own error code</mark>. An engineer can tell at a glance whether the AI was slow, the AI was down, or our own code failed, and slowness and outages stay separate in the metrics.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Each failure and its error code"><li><span>AI took longer than 55 seconds</span><span>504</span></li><li><span>AI down, or an invalid answer twice</span><span>502</span></li><li><span>Our own save of the result failed</span><span>500</span></li><li><span>Demo AI limit reached</span><span>429</span></li></ul>
@@ -157,8 +157,8 @@
         <span class="label">Audit trail and AI cost</span>
         <div class="gtext">
           <p class="lead">Saved AI results are evidence, so they're never rewritten.</p>
-          <p>When I changed the result format, older results were reshaped on screen while the database kept them exactly as the AI wrote them. Results from before framework tags existed were re-assessed once, by a run I started, with a dry run that listed every tool and the estimated cost first. Results a reviewer had overridden were skipped, so a person's decision is never hidden.</p>
-          <p>The public demo gives each visitor a private sandbox, so nobody sees anyone else's edits. AI use has a limit per visitor and per day, and if usage can't be checked, the demo refuses to run the AI instead of spending.</p>
+          <p>When I changed the result format, older results were reshaped on screen while <mark>the database kept them exactly as the AI wrote them</mark>. Results from before framework tags existed were re-assessed once, by a run I started, with a dry run that listed every tool and the estimated cost first. Results a reviewer had overridden were skipped, so a person's decision is never hidden.</p>
+          <p>The public demo gives each visitor a private sandbox, so nobody sees anyone else's edits. AI use has a limit per visitor and per day, and if usage can't be checked, <mark>the demo refuses to run the AI instead of spending</mark>.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Options considered for older results"><li><span>Rewrite old results in the database</span><span>Rejected: breaks the audit trail</span></li><li><span>Re-assess in the background</span><span>Rejected: silent AI cost</span></li><li><span>Reshape on screen, re-run once after a dry run</span><span>Chosen</span></li></ul>
@@ -168,11 +168,11 @@
         <span class="label">More trade-offs</span>
         <div class="gtext">
           <p class="lead">Every decision names the risk, the options I turned down, the cost and what would change my mind.</p>
-          <p><strong>AI provider.</strong> GovForge promises privacy, and a free AI tier may use what people type to improve the vendor's products. I chose the paid Claude API at about $0.0005 per assessment. If the eval showed it under-rating risky tools, I'd switch to a stronger model with a one-line change.</p>
-          <p><strong>A separate production database.</strong> Tests wrote into the same register visitors see, and a test account's password had been exposed once. I gave production its own database. The cost is two sets of keys and every database change run twice. Needing many short-lived test environments would change my mind.</p>
-          <p><strong>Citations from a closed list.</strong> One made-up citation would undermine the whole feature. The AI can cite only 8 criteria I checked by hand, and an unknown one counts as invalid output. That's less detail than NIST's 70+ subcategories, so the list is versioned: if users find it too broad, v2 can add more.</p>
-          <p><strong>Three reasons, three controls.</strong> In a live walkthrough, five long items were hard to talk through. Each card now shows exactly 3 short, numbered items, so a reviewer can say "control 2" and everyone looks at the same line. It shows less detail, so if reviewers say a key risk got cut, I'd add "Show more."</p>
-          <p><strong>Database changes ship first.</strong> On Dec 3, code went live before its database change, and the register went blank for about 30 minutes. Now every database change runs first and only adds things, with a required checkbox on each pull request. That still relies on a person, so a second incident would mean an automatic check.</p>
+          <p><strong>AI provider.</strong> GovForge promises privacy, and a free AI tier may use what people type to improve the vendor's products. <mark>I chose the paid Claude API at about $0.0005 per assessment</mark>. If the eval showed it under-rating risky tools, I'd switch to a stronger model with a one-line change.</p>
+          <p><strong>A separate production database.</strong> Tests wrote into the same register visitors see, and a test account's password had been exposed once. <mark>I gave production its own database</mark>. The cost is two sets of keys and every database change run twice. Needing many short-lived test environments would change my mind.</p>
+          <p><strong>Citations from a closed list.</strong> One made-up citation would undermine the whole feature. <mark>The AI can cite only 8 criteria I checked by hand</mark>, and an unknown one counts as invalid output. That's less detail than NIST's 70+ subcategories, so the list is versioned: if users find it too broad, v2 can add more.</p>
+          <p><strong>Three reasons, three controls.</strong> In a live walkthrough, five long items were hard to talk through. <mark>Each card now shows exactly 3 short, numbered items</mark>, so a reviewer can say "control 2" and everyone looks at the same line. It shows less detail, so if reviewers say a key risk got cut, I'd add "Show more."</p>
+          <p><strong>Database changes ship first.</strong> On Dec 3, code went live before its database change, and the register went blank for about 30 minutes. <mark>Now every database change runs first and only adds things</mark>, with a required checkbox on each pull request. That still relies on a person, so a second incident would mean an automatic check.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Each decision and what it was chosen over"><li><span>AI provider</span><span>Paid API over a free tier</span></li><li><span>Production data</span><span>Own database over shared</span></li><li><span>Citations</span><span>Closed list of 8</span></li><li><span>Assessment card</span><span>3 items over 5</span></li><li><span>Database changes</span><span>Before the code</span></li></ul>
@@ -312,6 +312,9 @@ if(matchMedia('(max-width:700px)').matches){document.querySelectorAll('.story .d
 // gentle reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(!RM){const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*80+'ms';}el.classList.add('in');io.unobserve(el);}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// case studies: blue highlight draws under each key decision as it scrolls in
+const hm=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');hm.unobserve(e.target);}}),{threshold:1});
+document.querySelectorAll('.story mark').forEach(m=>hm.observe(m));
 // hero: scattered inputs -> columns -> roadmap -> shipped (original canvas, no libraries)
 (()=>{const cv=document.getElementById('converge');if(!cv)return;const x=cv.getContext('2d');
 const N=46,T=18,TAIL=22,P=[];let W=0,H=0,raf=0,vis=false,t0=performance.now();

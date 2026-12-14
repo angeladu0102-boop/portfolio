@@ -84,6 +84,7 @@ header .me{font-weight:var(--w-bold);letter-spacing:var(--track-snug)}
 header nav{display:flex;gap:var(--sp-5);font-size:var(--fs-base)}
 header nav a[aria-current]{color:var(--accent)}
 @media(max-width:639px){header nav{gap:var(--sp-4);font-size:var(--fs-xs)}}
+@media(max-width:639px){header nav .nx{display:none}}
 
 /* ---------- buttons ---------- */
 .btn{display:inline-flex;gap:var(--sp-2);align-items:center;height:var(--control-h);padding:0 var(--sp-5);border-radius:var(--radius);background:var(--ink);color:var(--bg);font-size:var(--fs-base);font-weight:var(--w-medium);transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
@@ -308,6 +309,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
 .about3 p{font-size:var(--fs-md);line-height:var(--lh-body);letter-spacing:-.005em;margin-bottom:var(--sp-5)}
 .about3 mark{color:inherit;background:linear-gradient(rgba(29,59,209,.14),rgba(29,59,209,.14)) 0 85%/0 55% no-repeat;transition:background-size 900ms var(--ease);padding:0 1px}
 .about3.in mark{background-size:100% 55%}
+.story mark{color:inherit;background:linear-gradient(rgba(29,59,209,.14),rgba(29,59,209,.14)) 0 85%/0 55% no-repeat;transition:background-size 900ms var(--ease) 150ms;padding:0 1px}
+.story mark.in{background-size:100% 55%}
 .about3.in p:nth-child(1) mark{transition-delay:500ms}.about3.in p:nth-child(3) mark{transition-delay:900ms}.about3.in p:nth-child(4) mark{transition-delay:1300ms}
 .talk{display:inline-flex;gap:var(--sp-2);font-weight:var(--w-bold);font-size:var(--fs-md);color:var(--accent)}
 .talk span{transition:transform var(--dur) var(--ease)}.talk:hover span{transform:translateX(4px)}
@@ -327,6 +330,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
 
 .sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-6) var(--gutter);border-top:var(--border-strong);padding-top:var(--sp-5)}
 .sk p{margin-top:var(--sp-2)}
+@media(min-width:900px){.sk.sk3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:899px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:479px){.sk{grid-template-columns:1fr}}
 
@@ -349,4 +353,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(-
   .hl b{background-size:100% 2px}
   .track i{transform:none}.track b{transform:none}
   .about3 mark{background-size:100% 55%}
+  .story mark{background-size:100% 55%;transition:none}
 }
