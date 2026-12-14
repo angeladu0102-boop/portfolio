@@ -76,12 +76,45 @@
       <h3>GovForge</h3>
       <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
       <div class="intro3">
-        <div><span class="label">What it is</span><p>Most small teams can't say which AI tools their staff use, or what data goes into them. GovForge keeps that list and rates each tool's risk, and a person reviews every rating.</p></div>
-        <div><span class="label">What I owned</span><ul class="owned"><li>The PRD and 18 decision records</li><li>The build: Next.js, Supabase and Claude</li><li>The release process: tests, CI and the launch gate</li></ul></div>
+        <div><span class="label">1 · Why I built it</span><p>Private data feels more fragile every year. Breaches at Medibank and MediSecure exposed the personal and health information of millions of Australians, and security teams are already preparing for "Q-Day," when quantum computers could break today's encryption. Then in 2026, an AI agent doing research got past the access blocks on a Medicare statistics portal, without anyone telling it to. Meanwhile, companies are rushing to use AI to work faster, and staff paste client and personal data into public AI tools nobody approved. Once that data is out there, an agent that won't take no for an answer can expose it.</p><p>I believe AI should make teams more productive without putting the people behind the data at risk. I saw that gap and built GovForge to help close it: one register of the AI tools a company uses, with a first-pass risk rating for each that a person reviews. It's for the IT or operations lead at a small or mid-sized company who gets asked "which AI tools do we use, and are they safe?" and has no list to answer from.</p></div>
+        <div><span class="label">My role and status</span><ul class="owned"><li>Solo product owner: the problem, PRD, user stories and 18 decision records</li><li>Directed Claude Code as my engineering team: it proposed options, I chose</li><li>Ran every acceptance test and release</li><li>Status: v0.1, live with a public demo, no outside users yet</li></ul></div>
       </div>
       <!-- One screenshot: save the current risk assessment card as govforge-criteria.png in the repo root. Until it exists, the older govforge-1 shot shows. The live app is the real showcase. -->
       <figure class="gshot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener" title="Open full screenshot"><img src="govforge-criteria.png" alt="GovForge risk assessment: rating, reasons and controls, each citing framework criteria" onerror="this.onerror=null;this.src='govforge-1.jpg';this.parentNode.href='govforge-1-full.png'"></a></div><figcaption class="ctl"><span>Risk assessment · click to open full size</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">See it live ↗</a></figcaption></figure>
-      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">AI ratings alone weren't safe enough for a compliance tool.</p><p class="md">The same tool could get a different risk level from one run to the next, and one handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The most sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of the rules floor and the AI's answer. Every AI answer is checked against a fixed format before it's saved, and a reviewer can override any rating, with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked automatically before it reaches a user.</p><p class="md">122 tests run on every pull request, and production stays blocked until they pass. I broke the risk rule on purpose, and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>). The launch gate also required 7/7 AI test cases in range, with zero under-ratings.</p></div></div>
+      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">AI ratings alone weren't safe enough for a compliance tool.</p><p class="md">The same tool could get a different risk level from one run to the next, and one handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The most sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of the rules floor and the AI's answer. Every AI answer is checked against a fixed format before it's saved, and a reviewer can override any rating, with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked automatically before it reaches a user.</p><p class="md">122 tests run on every pull request, and I don't merge until they pass. I broke the risk rule on purpose, and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>). The launch gate also required 7/7 AI test cases in range, with zero under-ratings.</p></div></div>
+      <div class="grounded">
+        <span class="label">2 · Problem discovery</span>
+        <div class="gtext">
+          <p class="lead">I started with three hypotheses, not facts.</p>
+          <p>I designed for the IT or operations lead at a company of 10 to 500 people, the person asked "which AI tools do we use, and are they safe?" with no list to answer from. My PRD names three hypotheses to test, and marks the problem as an assumption until customer interviews are done.</p>
+          <p>Before building, I grounded the problem in published information systems research and a review with an IS professor, who pointed out that over-restricting AI pushes staff toward unapproved tools. That shaped how GovForge treats shadow AI: it makes unapproved tools visible instead of punishing them.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Product hypotheses and their status"><li><span>No central list of AI tools in use</span><span>To test</span></li><li><span>Approving a new tool is informal or slow</span><span>To test</span></li><li><span>Leads would use a structured assessment (riskiest)</span><span>To test</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">3 · Goals and success measures</span>
+        <div class="gtext">
+          <p class="lead">Safe first, then fast.</p>
+          <p>A compliance tool that rates a risky tool Low does more harm than having no tool, so the first goal was a hard quality bar: no under-ratings. Speed matters too, so the PRD sets a target of a first assessment in under 10 minutes for a new user.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Success measures and whether each was measured"><li><span>No risky tool rated too low</span><span>Measured: 0</span></li><li><span>Every reason traces to a rule or framework</span><span>Built, checked in code</span></li><li><span>First assessment in under 10 minutes</span><span>Target, not measured</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">4 · Requirements</span>
+        <div class="gtext">
+          <p class="lead">Every user story has acceptance criteria and failure cases.</p>
+          <p><b>Story:</b> as the person approving AI tools, I want a risk assessment for a tool, so I get a consistent first view of its risk without waiting days. <b>Done when:</b> within 30 seconds I see Low, Medium or High, 3 numbered reasons and 3 controls, labeled as an AI draft to review.</p>
+          <p><b>Failure cases, written before the build:</b> saving a tool never depends on the AI. If the AI is slow or down, the tool is still saved and the user is told to try again. Thin input gets "Not enough information" instead of a guessed rating.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Out of scope for v1"><li><span>Finding tools on the network automatically</span><span>Won't</span></li><li><span>Blocking tools or enforcing controls</span><span>Won't</span></li><li><span>Legal advice</span><span>Won't</span></li></ul>
+        </div>
+        <p class="decision"><span class="label">Technical context</span>One Next.js app on Vercel, Supabase Postgres with row-level security so each company sees only its own rows, and Claude Haiku called only from the server, with every answer checked against a fixed format before it's saved.</p>
+      </div>
       <div class="grounded">
         <span class="label">How assessments are grounded</span>
         <div class="gtext">
@@ -97,6 +130,40 @@
         <p class="decision"><span class="label">Product decision</span>A tag means "relevant framework criterion," not a legal verdict. GovForge's High is not the EU AI Act's "high-risk," and the app says "Not legal advice."</p>
       </div>
       <div class="grounded">
+        <span class="label">5 · Prioritization and trade-offs</span>
+        <div class="gtext">
+          <p class="lead">The AI can raise a rating, but never lower it.</p>
+          <p>The top risk in my PRD was "the AI rates a risky tool Low and people trust it." An AI rating alone can change from one run to the next, so I compared three designs and chose a floor set in code from the data a tool handles, with the AI free to rate higher. The floor reason is shown to the user, so every rating can be explained to an auditor.</p>
+          <p>The cost is that some tools get rated higher than the AI alone would. I kept two floor tiers instead of one, so High still means something and reviewers don't start ignoring it.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Options considered for the risk rating"><li><span>AI decides alone</span><span>Rejected: can under-rate</span></li><li><span>Rules decide, AI only explains</span><span>Rejected: misses edge cases</span></li><li><span>Rules floor, AI can raise it</span><span>Chosen</span></li></ul>
+        </div>
+        <p class="decision"><span class="label">Deferred on purpose</span>Vendor data terms, an approval workflow and assessment history, so the core rating could be built and tested first. Each deferral is written down in the decision log with what would change my mind.</p>
+      </div>
+      <div class="grounded">
+        <span class="label">6 · Execution and collaboration</span>
+        <div class="gtext">
+          <p class="lead">I worked as the product owner, with Claude Code as the engineering team.</p>
+          <p>I split the build into stage-gated tickets, from sign-in to the register to the AI assessment, and tested each against its acceptance criteria by hand before the next one started. For each technical choice, Claude Code proposed options. I picked one and recorded why in a decision record, along with what would change my mind.</p>
+          <p>Every change went through a pull request with tests and a release checklist. Outside input came from a mentor reviewing the repo and an IS professor reviewing the product direction.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Delivery record"><li><span>Decision records</span><span>18</span></li><li><span>Merged pull requests</span><span>23</span></li><li><span>Launch issues logged, each with a prevention step</span><span>6</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">7 · Testing and validation</span>
+        <div class="gtext">
+          <p class="lead">I decided what "ready" meant before testing anything.</p>
+          <p>The launch gate had five parts, all set in advance: unit tests, hand-run acceptance tests, an AI eval with an expected range for each case, checks that one company can't see another's data, and an AI timeout test. It passed on Nov 23 with 7 of 7 AI cases in range and 0 under-ratings.</p>
+          <p>To prove the floor holds even when the AI is wrong, I replaced the AI with a fixed "Low" answer for a tool handling health data and checked that the code raised it to High.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="What testing caught"><li><span>No spinner while an assessment ran</span><span>Fixed before launch</span></li><li><span>AI tagged "high-risk" to say it didn't apply</span><span>Prompt and eval fixed</span></li><li><span>Code went live before its database change</span><span>New release rule</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
         <span class="label">v2 · Grounded in research</span>
         <div class="gtext">
           <p class="lead">Each v2 feature traces back to a published information systems finding.</p>
@@ -107,10 +174,11 @@
           <ul class="floorlist" aria-label="Each feature and the research behind it"><li><span>Register of tools</span><span>JSIS 2025</span></li><li><span>Shadow-AI status and need</span><span>JAIS 2025 · ISR 2026</span></li><li><span>Override with a reason</span><span>ISJ 2026</span></li><li><span>Override direction</span><span>ISR 2026</span></li><li><span>Review due by risk</span><span>JSIS 2025 · NIST</span></li><li><span>"Not a penalty" wording</span><span>ISR 2026</span></li></ul>
           <a class="ul cite" href="https://github.com/angeladu0102-boop/GovForge-Official-#why-each-feature-exists" target="_blank" rel="noopener">Findings and full citations ↗</a>
         </div>
-        <p class="decision"><span class="label">What's next</span>Before building more, I'm testing the prototype in 20-minute walkthroughs with information systems researchers in Australia, Europe and the US. What they say decides what goes into v3.</p>
+        <p class="decision"><span class="label">What's next</span>Before building more, 20-minute walkthroughs with information systems researchers in Australia, Europe and the US, one feature per meeting. What they say decides what goes into v3.</p>
       </div>
-      <div class="results"><span class="label">Results</span><ul><li>Live app with a try-it-yourself demo</li><li>18 decisions documented, each with the options I turned down</li><li>122 automated tests and 0 under-ratings in the AI evaluation</li></ul></div>
-      <p class="team"><span class="label">The takeaway</span>I can take an AI feature from PRD to production, and set the checks that keep its output inside the rules.</p>
+      <div class="results"><span class="label">8 · Results: measured</span><ul><li>Live app with a try-it-yourself demo</li><li>122 automated tests and 0 under-ratings in the AI evaluation</li><li>18 decisions documented, each with the options I turned down</li></ul></div>
+      <div class="results"><span class="label">Not measured yet</span><ul><li>Whether IT leads would use it: no customer interviews yet</li><li>Time to a first assessment: a target, not a result</li><li>Time saved for reviewers: not claimed</li></ul></div>
+      <p class="team"><span class="label">The value I bring</span>I notice where a product could break the trust of the people relying on it, turn that risk into requirements engineers can build and test, and set the checks that prove it holds. GovForge went from a problem I cared about to a live product, with guardrails that keep the AI inside the rules.</p><p class="team"><span class="label">What I learned</span>I built before I tested with users. For v3, the walkthroughs come before the code.</p>
       <div class="build engb"><div class="bhead"><span class="label">For engineers</span><p>How GovForge is built, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>Decisions</b><span>18 records, each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Test results</b><span>The release gate, section by section</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/supabase/migrations" target="_blank" rel="noopener"><b>Migrations</b><span>The database, step by step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener"><b>Full repo</b><span>Code, tests and docs</span><em>↗</em></a></div></div>
       <button class="nextcase" data-open="hakeacare">Next case: HakeaCare <span>→</span></button>
     </div>

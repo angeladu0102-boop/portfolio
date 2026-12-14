@@ -197,6 +197,7 @@ section.block.flush{border-top:0}
 .intro3>:first-child{grid-column:span 7}.intro3>:last-child{grid-column:8 / span 5}
 .intro3 .label{display:block;margin-bottom:var(--sp-2)}
 .intro3>div:first-child p{font-size:var(--fs-md);line-height:var(--lh-body);letter-spacing:-.005em;max-width:var(--measure)}
+.intro3>div:first-child p+p{margin-top:var(--sp-4)}
 .owned{list-style:none}
 .owned li{position:relative;padding:var(--sp-2) 0 var(--sp-2) var(--sp-5);border-bottom:var(--border)}
 .owned li:last-child{border-bottom:0}
