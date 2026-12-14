@@ -113,7 +113,7 @@
         <div class="gside">
           <ul class="floorlist" aria-label="Out of scope for v1"><li><span>Finding tools on the network automatically</span><span>Won't</span></li><li><span>Blocking tools or enforcing controls</span><span>Won't</span></li><li><span>Legal advice</span><span>Won't</span></li></ul>
         </div>
-        <p class="decision"><span class="label">Technical context</span>One Next.js app on Vercel, Supabase Postgres with row-level security so each company sees only its own rows, and Claude Haiku called only from the server, with every answer checked against a fixed format before it's saved.</p>
+        <p class="decision"><span class="label">Technical context</span>GovForge is a multi-tenant platform. I chose Supabase Postgres for its built-in authentication and row-level security, so tenant isolation is enforced in the database itself, not only in app code. Claude Haiku is called only from the server, and every answer is checked against a fixed format before it's saved.</p>
       </div>
       <div class="grounded">
         <span class="label">How assessments are grounded</span>
@@ -140,6 +140,28 @@
           <ul class="floorlist" aria-label="Options considered for the risk rating"><li><span>AI decides alone</span><span>Rejected: can under-rate</span></li><li><span>Rules decide, AI only explains</span><span>Rejected: misses edge cases</span></li><li><span>Rules floor, AI can raise it</span><span>Chosen</span></li></ul>
         </div>
         <p class="decision"><span class="label">Deferred on purpose</span>Vendor data terms, an approval workflow and assessment history, so the core rating could be built and tested first. Each deferral is written down in the decision log with what would change my mind.</p>
+      </div>
+      <div class="grounded">
+        <span class="label">Designed for failure</span>
+        <div class="gtext">
+          <p class="lead">Saving a tool never depends on the AI.</p>
+          <p>Saving a tool and assessing it are two separate requests, so the register keeps working when the AI provider is slow or down. I also gave each kind of failure its own error code. An engineer can tell at a glance whether the AI was slow, the AI was down, or our own code failed, and slowness and outages stay separate in the metrics.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Each failure and its error code"><li><span>AI took longer than 55 seconds</span><span>504</span></li><li><span>AI down, or an invalid answer twice</span><span>502</span></li><li><span>Our own save of the result failed</span><span>500</span></li><li><span>Demo AI limit reached</span><span>429</span></li></ul>
+        </div>
+        <p class="decision"><span class="label">Product decision</span>Every failure message tells the user their tool is saved and they can try again.</p>
+      </div>
+      <div class="grounded">
+        <span class="label">Audit trail and AI cost</span>
+        <div class="gtext">
+          <p class="lead">Saved AI results are evidence, so they're never rewritten.</p>
+          <p>When I changed the result format, older results were reshaped on screen while the database kept them exactly as the AI wrote them. Results from before framework tags existed were re-assessed once, by a run I started, with a dry run that listed every tool and the estimated cost first. Results a reviewer had overridden were skipped, so a person's decision is never hidden.</p>
+          <p>The public demo gives each visitor a private sandbox, so nobody sees anyone else's edits. AI use has a limit per visitor and per day, and if usage can't be checked, the demo refuses to run the AI instead of spending.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Options considered for older results"><li><span>Rewrite old results in the database</span><span>Rejected: breaks the audit trail</span></li><li><span>Re-assess in the background</span><span>Rejected: silent AI cost</span></li><li><span>Reshape on screen, re-run once after a dry run</span><span>Chosen</span></li></ul>
+        </div>
       </div>
       <div class="grounded">
         <span class="label">6 · Execution and collaboration</span>
