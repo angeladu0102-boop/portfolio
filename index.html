@@ -51,7 +51,7 @@
       <button class="more" data-open="govforge" aria-expanded="false">View case <span>→</span></button>
     </article>
     <article class="piece rv" tabindex="0" data-p="hakeacare">
-      <div class="fwrap"><div class="frame" data-open="hakeacare"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>Coordinators sign off on AI reports → the drafts couldn't be edited → editable drafts with change history.</p><span class="go">View case →</span></div></div>
+      <div class="fwrap"><div class="frame" data-open="hakeacare"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>Coordinators sign off on AI reports → the drafts couldn't be edited → I proposed editable drafts with change history.</p><span class="go">View case →</span></div></div>
       <div class="dots"></div>
       <div class="caption">
         <div class="logo"><img src="hakeacare-logo.png" alt="HakeaCare"></div>
@@ -226,13 +226,82 @@
       <h3>HakeaCare</h3>
       
       <div class="intro3">
-        <div><span class="label">What it is</span><p>Every month, NDIS support coordinators chase progress notes from therapists and support workers, then write the reports the NDIS requires. HakeaCare requests the missing notes and drafts each report for the coordinator to check and sign.</p></div>
-        <div><span class="label">What I owned at KOTAI</span><ul class="owned"><li>Discovery: 6 competitors benchmarked, coordinator interviews</li><li>Prototype reviews against the code</li><li>Requirements and release advice for KOTAI's engineering team in India</li></ul></div>
+        <div><span class="label">1 · Product overview</span><p>Every month, NDIS support coordinators chase progress notes from therapists and support workers, then write the reports the NDIS requires. HakeaCare requests the missing notes and drafts each report for the coordinator to check and sign. It's one product sold two ways: inside partner care platforms, and as a standalone app.</p></div>
+        <div><span class="label">My role and status</span><ul class="owned"><li>Product management intern: discovery, requirements, prototype reviews and release advice</li><li>Worked with KOTAI's product lead and its engineering team in India, who build the product and own the release call</li><li>Status: prototype on a staging site, not yet launched to customers</li></ul></div>
       </div>
       <div class="viewer slim" data-v="hakeacare"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
-      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">Coordinators were signing reports they couldn't change.</p><p class="md">Reviewing the code alongside the demo, I found AI-drafted reports couldn't be edited, and changes after sign-off weren't tracked or shared with the participant.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The person who signs a report now controls it.</p><p class="md">Editable drafts with AI-written and human-edited text marked. The report locks once signed, and any later change creates a new version the participant is told about.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Proposed the checks that protect money, privacy and compliance before launch.</p><p class="md">After the standalone app and the partner integration merged into one codebase, I picked the 5 checks to automate first. The engineering team owns the final call.</p></div></div>
-      <div class="results"><span class="label">Results</span><ul><li>8 candidate features cut to the 2 that got built</li><li>14 prioritized requirements from coordinator interviews</li><li>Leadership approved splitting the product into a standalone app and a platform version</li></ul></div>
-      <p class="team"><span class="label">The takeaway</span>I turn customer research and code reviews into specs an offshore engineering team can act on directly.</p>
+      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">Coordinators were signing reports they couldn't change.</p><p class="md">Reviewing the code alongside the demo, I found AI-drafted reports couldn't be edited, and changes after sign-off weren't tracked or shared with the participant.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The person who signs a report should control it.</p><p class="md">I proposed editable drafts with AI-written and human-edited text marked. The report locks once signed, and any later change creates a new version the participant is told about.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Proposed the checks that protect money, privacy and compliance before launch.</p><p class="md">After the standalone app and the partner integration merged into one codebase, I picked the 5 checks to automate first. The engineering team owns the final call.</p></div></div>
+      <div class="grounded">
+        <span class="label">2 · Problem discovery</span>
+        <div class="gtext">
+          <p class="lead">Coordinators lose hours chasing notes, then more hours turning them into reports.</p>
+          <p>I benchmarked 6 competitors, then interviewed 6 support coordinators, from independent businesses and large providers, against 6 pass/fail hypotheses. Four themes came through: chasing notes is a top weekly time sink, writing the report hurts more than collecting the notes, <mark>they'd trust an AI draft only if every claim traces to its source note</mark>, and about half of their providers won't join a new platform, so notes have to arrive without a login.</p>
+          <p>Not every interview carried the same weight. I ranked sessions by evidence: specific numbers and real examples counted for more than general praise, and one session was left out because the participant didn't seem credible.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Hypotheses and their results"><li><span>Chasing notes is a top time sink</span><span>Confirmed</span></li><li><span>Reports hurt more than collecting notes</span><span>Confirmed</span></li><li><span>An AI draft people sign is trusted</span><span>Only if traceable</span></li><li><span>Notes reach the platform</span><span>Only without a login</span></li><li><span>Notes show a change without a phone call</span><span>Unclear</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">3 · Goals and success measures</span>
+        <div class="gtext">
+          <p class="lead">Less time per report, without losing trust in what's signed.</p>
+          <p>The outcome to improve is the time a coordinator spends getting from scattered notes to a signed report. One coordinator estimated a reassessment report would drop from about 9 hours to about 4 with organized notes. That's a projection from one interview, not a measured result. Trust is the guardrail: a faster report nobody trusts saves nothing.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Success measures and whether each was measured"><li><span>Time per report, about 5 hours saved</span><span>Projected</span></li><li><span>Every report sentence traced to a note</span><span>Requirement</span></li><li><span>Every missing note chased from one view</span><span>Requirement</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">4 · Requirements and technical context</span>
+        <div class="gtext">
+          <p class="lead">Research became 14 requirements, each with a "done when" test.</p>
+          <p><b>Requirement:</b> every sentence in an AI report links to its source note, and a sentence with no source blocks sign-off until it's edited or removed. <b>Done when:</b> every sentence in a sample report opens at least one source note.</p>
+          <p>Some requirements are about safety, not speed: the AI may never relabel an incident as normal behaviour, and those report sections always need a person's review before sign-off.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Requirements by priority"><li><span>P1: decide whether coordinators trust the report</span><span>6</span></li><li><span>P2: fill evidence gaps</span><span>4</span></li><li><span>P3: later versions</span><span>4</span></li></ul>
+        </div>
+        <p class="decision"><span class="label">Technical context</span>Two versions now share one codebase: the standalone app and an integration that syncs with partner platforms through webhooks and shared sign-in. <mark>I ordered the work by what it changes underneath:</mark> shared shifts, where workers from two providers cover one shift, change the data model, so they go first. The three report requirements change the same screen, so they ship together.</p>
+      </div>
+      <div class="grounded">
+        <span class="label">5 · Prioritization and trade-offs</span>
+        <div class="gtext">
+          <p class="lead">Trust before features.</p>
+          <p>Six requirements decide whether coordinators will trust the AI report, so <mark>they come before the pilot</mark>. Four features coordinators praised without being asked are protected from scope cuts: no-login note capture, one home for everything that needs attention, incidents sorted by severity, and the AI report with sign-off.</p>
+          <p>Integrations with other case management systems and note capture from messaging apps were deferred to later versions: only one or two coordinators raised them, in the sessions with the lightest evidence.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Which checks get automated first"><li><span>A rule with a right answer</span><span>Automate it</span></li><li><span>Wording or how something looks</span><span>A person checks it</span></li><li><span>Money, privacy or compliance</span><span>Automate first</span></li></ul>
+        </div>
+        <p class="decision"><span class="label">Release gates</span>For launch, I proposed 5 checks to run on every pull request, chosen by that rule: the bill is right, a payment charges once, records survive an unpaid account, coordinators see only their own participants, and the partner integration still works. <mark>Ten more checks wait for the next round, so the team ships with the ones that protect customers first.</mark></p>
+      </div>
+      <div class="grounded">
+        <span class="label">6 · Execution and collaboration</span>
+        <div class="gtext">
+          <p class="lead">I turned research and reviews into work the engineering team in India could pick up directly.</p>
+          <p>I answered the engineers' 16-question gap analysis and wrote a 12-item build checklist for the handoff. Then I reviewed each build in rounds: <mark>I clicked through every flow as each role, then read the code to confirm what was really built.</mark> Every finding went out with a fix, a "done when" test, a priority and a status column for the engineers to update, plus the questions only they could answer.</p>
+          <p>I also ran release management in the team's development channel, where I posted the release gates. The product lead decided scope and pricing; the engineers decided how to build.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Review rounds"><li><span>Round 1 · partner integration</span><span>Nov 27</span></li><li><span>Round 2 · standalone app, who controls the data</span><span>Nov 30</span></li><li><span>Round 3 · release gates</span><span>Dec 7</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">7 · Testing and validation</span>
+        <div class="gtext">
+          <p class="lead">Ready means the five gates pass on every pull request.</p>
+          <p>Beyond the gates, database changes are rehearsed on a staging site first, with a rollback plan. I also wrote a test plan that checks the staging app against the product's own published privacy, terms and security pages, so the app keeps the promises those pages make.</p>
+          <p>On the research side, the team decided to redo the validation interviews with more credible participants before the pilot.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Risks the reviews flagged"><li><span>AI drafts couldn't be edited</span><span>Edit and version, proposed</span></li><li><span>Every teammate saw every participant</span><span>Least-privilege roles, proposed</span></li><li><span>The same payment notice could arrive twice</span><span>Charge-once check, proposed</span></li></ul>
+        </div>
+      </div>
+      <div class="results"><span class="label">8 · Results: where each piece stands</span><ul><li>Approved: leadership adopted 2 workflows from 8 candidate features, and the split into a standalone app and a platform version</li><li>Recommended: 14 prioritized requirements and 5 release gates, now with the engineering team</li><li>Built: a prototype on a staging site, not yet launched to customers</li></ul></div>
+      <div class="results"><span class="label">Not measured yet</span><ul><li>Time saved per report: about 5 hours, projected from one coordinator</li><li>Whether coordinators trust the AI drafts: needs the pilot</li></ul></div>
+      <p class="team"><span class="label">The value I bring</span>I turn customer research and code reviews into specs an offshore engineering team can act on directly.</p><p class="team"><span class="label">What I learned</span>Strong-sounding interviews aren't all strong evidence. Ranking sessions by evidence changed which requirements came first.</p>
+      <div class="build"><div class="bhead"><span class="label">Documents I wrote for the team</span><p>Sanitized versions, shared with KOTAI's okay.</p></div><div class="cards c4"><a class="card" href="docs/HakeaCare-research-to-requirements.pdf" target="_blank" rel="noopener"><b>Research to requirements</b><span>Hypothesis results, 14 requirements and "done when" tests for engineering</span><em>↗</em></a><a class="card" href="docs/HakeaCare-release-gates.pdf" target="_blank" rel="noopener"><b>Release gates</b><span>The 5 checks to automate before production, and how I chose them</span><em>↗</em></a></div></div>
       
       <button class="nextcase" data-open="evident">Next case: Evident R&amp;D <span>→</span></button>
     </div>
@@ -242,13 +311,80 @@
       <h3>Evident R&amp;D</h3>
       
       <div class="intro3">
-        <div><span class="label">What it is</span><p>Australia's R&amp;D Tax Incentive refunds part of what companies spend on genuine experiments, but only with proof. Evident R&amp;D collects that evidence from Jira, GitHub and Slack while the work happens.</p></div>
-        <div><span class="label">What I owned at KOTAI</span><ul class="owned"><li>Research for v2: tax adviser interviews</li><li>A review of the prototype against its code</li><li>Prioritized requirements for engineering</li><li>The landing page for the validation phase</li></ul></div>
+        <div><span class="label">1 · Product overview</span><p>Australia's R&amp;D Tax Incentive refunds part of what companies spend on genuine experiments, but only with proof recorded at the time. Evident R&amp;D collects that evidence from Jira, GitHub and Slack while the work happens. It has two sides: the company that claims, and the tax agent who prepares the claim.</p></div>
+        <div><span class="label">My role and status</span><ul class="owned"><li>Product management intern: research for v2 with tax advisers, a review of the prototype against its code, and prioritized requirements</li><li>Built the landing page for the validation phase</li><li>KOTAI's engineers build the connectors and own the fixes</li><li>Status: clickable prototype in validation, not launched</li></ul></div>
       </div>
       <div class="viewer slim" data-v="evident"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
       <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">The prototype was promising things its code didn't do.</p><p class="md">I traced 8 promises to the code. One said connected tools were read-only, but a feature wrote back. Another showed every company the same 43.5% tax offset, whatever its turnover.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">Every finding became a decision the team could make in one meeting.</p><p class="md">Each went to engineering as a "must," a "done when" test, and the one question only the team could answer.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Defined what must be true before real customer data goes in.</p><p class="md">3 launch gates: every role permission checked on the server (66 checks), support access that expires after 24 hours and is logged, and card details entered only in Stripe's own form.</p></div></div>
-      <div class="results"><span class="label">Results</span><ul><li>8 promises checked, 5 needed fixing</li><li>A v2 rule set before the first interview: a feature ships only if 3+ advisers ask for it, or if it prevents a compliance error</li><li>The first adviser interview reframed the problem, from "where's the evidence?" to "which sources count as evidence?"</li></ul></div>
-      <p class="team"><span class="label">The takeaway</span>I find where the product and the code disagree before a customer does.</p>
+      <div class="grounded">
+        <span class="label">2 · Problem discovery</span>
+        <div class="gtext">
+          <p class="lead">The first adviser interview changed the question.</p>
+          <p>The product's bet is that evidence is easier to defend when it's collected as the work happens, not rebuilt at claim time. The prototype answered "where's the evidence?" The first tax adviser interview reframed the problem as "which sources count as evidence?", because an adviser has to defend every claim.</p>
+          <p>Before more interviews, I set the rule for v2: <mark>a feature ships only if 3 or more advisers ask for it, or if it prevents a compliance error.</mark></p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Who the product serves"><li><span>Company: records the work</span><span>Claims</span></li><li><span>Tax agent: checks the evidence</span><span>Prepares the claim</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">3 · Goals and success measures</span>
+        <div class="gtext">
+          <p class="lead">Evidence an adviser can rely on, and no promise the code doesn't keep.</p>
+          <p>For a compliance product, a wrong promise is worse than a missing feature. The first measure I could check was how many of the prototype's promises its code kept. Whether advisers save time is still a goal, to be tested in the validation interviews.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Success measures and whether each was measured"><li><span>Promises the code keeps</span><span>Measured: 3 of 8</span></li><li><span>v2 features asked for by 3+ advisers</span><span>Rule set</span></li><li><span>Time saved for advisers</span><span>Goal, not measured</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">4 · Requirements and technical context</span>
+        <div class="gtext">
+          <p class="lead">It connects to the tools where the work already happens.</p>
+          <p>Evident reads from Jira, GitHub, Slack and Confluence, because the incentive expects records made at the time of the work, not rebuilt at claim time. The prototype already rejects a hypothesis dated after the work started and won't let missing evidence be back-filled with today's date.</p>
+          <p>Connecting means customers grant access through each tool's permission screen, so the permissions are part of the product's promise. <b>Requirement:</b> the app's writes match the permissions it asks for. <b>Done when:</b> given any connector, when its permission popup shows, then it lists every write the app makes, or the app makes none.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="The read-only promise, checked against the code"><li><span>What the connect screen promised</span><span>No write access</span></li><li><span>What the code did</span><span>Wrote to Confluence</span></li><li><span>The requirement</span><span>Writes match permissions</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">5 · Prioritization and trade-offs</span>
+        <div class="gtext">
+          <p class="lead">Fix now what affects money, privacy or what customers are told.</p>
+          <p>Of the 8 promises, <mark>4 had to be fixed before the next prototype</mark>, 1 could wait, and 3 were fine for a demo but had to be built before real customers. Splitting them that way kept the next prototype honest without loading launch work onto it.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Findings by priority"><li><span>Before the next prototype</span><span>4</span></li><li><span>When convenient</span><span>1</span></li><li><span>Before real customers</span><span>3 gates</span></li></ul>
+        </div>
+        <p class="decision"><span class="label">Decision I left to the team</span>For each urgent finding I named the one decision only the team could make. For the write access: <mark>keep the Confluence write and ask customers for write permission openly, or drop it.</mark> Either is fine. A write the customer never agreed to isn't.</p>
+      </div>
+      <div class="grounded">
+        <span class="label">6 · Execution and collaboration</span>
+        <div class="gtext">
+          <p class="lead">How I found the read-only gap, and what I did with it.</p>
+          <p>I read the connect screen's promise, "no write access of any kind," then followed each save action into the code. Saving a new piece of knowledge posted it to Confluence. That mattered because customers grant access based on that promise, and a tax product that writes without asking loses the trust it sells.</p>
+          <p>I wrote it up with the evidence, the "must," a testable "done when" and the open decision, phrased as a question in case it was already planned, and sent the review to the engineering team ahead of their meeting. <mark>The investigation and the requirements were mine; the decision and the build belong to the engineers.</mark></p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Each finding as sent to engineering"><li><span>Finding and evidence</span><span>What I saw</span></li><li><span>Must</span><span>The requirement</span></li><li><span>Done when</span><span>A Given/When/Then test</span></li><li><span>Decision needed</span><span>The team's call</span></li></ul>
+        </div>
+      </div>
+      <div class="grounded">
+        <span class="label">7 · Testing and validation</span>
+        <div class="gtext">
+          <p class="lead">Three gates must pass before real customer data goes in.</p>
+          <p>Every cell of the access grid, 11 permissions by 6 roles, becomes a server-side test: 66 checks. Support access is denied 24 hours after approval, and every staff view is in the audit log. Card numbers go into Stripe's hosted fields and never reach Evident's servers.</p>
+          <p>The review also recorded what already works, so nobody rebuilds it: business numbers checked with the real checksum, dates that can't be back-filled, and a report that locks once the claim is submitted.</p>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Launch gates"><li><span>Role permissions on the server</span><span>66 checks</span></li><li><span>Support access expires and is logged</span><span>24 hours</span></li><li><span>Card details only in Stripe's form</span><span>Hosted fields</span></li></ul>
+        </div>
+      </div>
+      <div class="results"><span class="label">8 · Results: where each piece stands</span><ul><li>Measured: 8 promises checked, 5 needed fixing</li><li>Recommended: 4 urgent fixes and 3 launch gates, each with a test, now with the engineering team</li><li>Set: the v2 feature rule, before the next adviser interviews</li></ul></div>
+      <div class="results"><span class="label">Not measured yet</span><ul><li>Whether advisers save time: needs the validation interviews</li></ul></div>
+      <p class="team"><span class="label">The value I bring</span>I find where the product and the code disagree before a customer does.</p>
+      <div class="build"><div class="bhead"><span class="label">Document I wrote for the team</span><p>Sanitized version, shared with KOTAI's okay.</p></div><div class="cards c4"><a class="card" href="docs/Evident-RD-prototype-review.pdf" target="_blank" rel="noopener"><b>Prototype review</b><span>8 promises traced to code, with "done when" tests and the decision each needs</span><em>↗</em></a></div></div>
       
       <button class="nextcase" data-close="1">Back to all work <span>↑</span></button>
     </div>
