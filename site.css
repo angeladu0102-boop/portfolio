@@ -273,6 +273,10 @@ section.block.flush{border-top:0}
 .fw .label{display:block;margin-bottom:var(--sp-2)}
 .decision{grid-column:1 / -1;border-left:2px solid var(--accent);padding-left:var(--sp-4);max-width:var(--measure)}
 .decision .label{display:block;margin-bottom:var(--sp-1);color:var(--accent)}
+.decision.quote{margin:0}
+.decision.quote blockquote{margin:0}
+.decision.quote blockquote p{font-size:var(--fs-md);line-height:var(--lh-snug);letter-spacing:var(--track-snug)}
+.decision.quote figcaption{margin-top:var(--sp-2);font:var(--fs-xs)/1.4 var(--font-mono);color:var(--muted)}
 @media(max-width:899px){.grounded .gtext,.grounded .gside{grid-column:1 / -1}}
 
 /* ---------- contact ---------- */
