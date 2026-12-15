@@ -715,12 +715,19 @@ document.querySelectorAll('.viewer').forEach(v=>{
   const vd=v.querySelector('.vd'); vd.innerHTML=SH[p].map((t,k)=>`<button aria-label="Screenshot ${k+1}: ${t}"></button>`).join(''); [...vd.children].forEach((b,k)=>b.onclick=()=>show(k)); show(0);
 });
 
-// case studies: open in place, jump straight to the case, sticky back bar, deep links (#govforge etc.)
+// case studies: open in place, sticky back bar, deep links (#govforge etc.) and real browser history.
+// Opening a case from the overview adds one history entry; switching between cases replaces it, so
+// Back always returns to the overview at the scroll position the visitor left, and Forward reopens the case.
+// A visitor who arrives on /#case keeps normal Back behavior (no extra entry is added).
 const CASES=['govforge','hakeacare','evident'];
-const panel=document.getElementById('panel'); let cur=null;
+const panel=document.getElementById('panel'); let cur=null, leaving=0;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const hs=()=>history.state||{};
+const caseFromHash=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(_){}h=h.toLowerCase();return CASES.includes(h)?h:null;};
+const jumpTo=(top)=>{try{window.scrollTo({top,left:0,behavior:'instant'})}catch(_){window.scrollTo(0,top)}};
+const jumpToEl=(el,block)=>{try{el.scrollIntoView({behavior:'instant',block})}catch(_){el.scrollIntoView(block!=='center')}};
 panel.addEventListener('transitionend',e=>{if(e.target===panel&&panel.classList.contains('open'))panel.classList.add('settled');});
-function open(p,opts={}){
-  if(!CASES.includes(p))return;
+function show(p,instant){
   const st=document.getElementById('s-'+p);
   document.querySelectorAll('.more').forEach(b=>b.setAttribute('aria-expanded',b.dataset.open===p));
   document.querySelectorAll('.piece').forEach(el=>el.classList.toggle('cur',el.dataset.p===p));
@@ -728,20 +735,54 @@ function open(p,opts={}){
   const wasOpen=panel.classList.contains('open');
   panel.classList.add('open'); if(wasOpen||RM)panel.classList.add('settled'); else setTimeout(()=>{if(panel.classList.contains('open'))panel.classList.add('settled');},500);
   cur=p;
-  if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);
-  requestAnimationFrame(()=>{st.scrollIntoView({behavior:opts.instant?'auto':BEH,block:'start'});
+  requestAnimationFrame(()=>{instant?jumpToEl(st,'start'):st.scrollIntoView({behavior:BEH,block:'start'});
     const h=st.querySelector('h3');if(h)h.focus({preventScroll:true});});
   setTimeout(()=>st.classList.add('play'),450);
 }
-function close(){
+function hide(){
   const back=cur;panel.classList.remove('open','settled');cur=null;
   document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));
   document.querySelectorAll('.piece').forEach(el=>el.classList.remove('cur'));
-  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
-  const card=back&&document.querySelector(`.piece[data-p="${back}"]`);
+  return back&&document.querySelector(`.piece[data-p="${back}"]`);
+}
+// user opens a case (card, "View case", previous / next)
+function open(p){
+  if(!CASES.includes(p))return;
+  if(p===cur){show(p,false);return;}                                   // same case: no new entry
+  if(cur){history.replaceState({view:'case',case:p,pushed:!!hs().pushed},'','#'+p);}   // case to case: replace
+  else{
+    const keep=caseFromHash()?'':location.hash;                         // keep #work etc. on the overview entry
+    history.replaceState({...hs(),view:'overview',scrollY:window.scrollY},'',location.pathname+location.search+keep);
+    history.pushState({view:'case',case:p,pushed:true},'','#'+p);
+  }
+  show(p,false);
+}
+// user closes a case (back bar, "All work", Escape)
+function close(){
+  if(!cur)return;
+  if(hs().pushed){                                                      // the overview entry is right behind us
+    if(leaving)return;                                                  // a second Escape or click before Back lands
+    leaving=setTimeout(()=>{leaving=0;},1000);history.back();return;}
+  const card=hide();                                                    // direct entry: stay on this entry
+  history.replaceState({view:'overview'},'',location.pathname+location.search);
   (card||document.getElementById('work')).scrollIntoView({behavior:BEH,block:'center'});
   if(card)card.focus({preventScroll:true});
 }
+// Back, Forward, or a link to another part of the page
+function sync(){
+  clearTimeout(leaving);leaving=0;
+  const p=caseFromHash();
+  if(p){if(p!==cur)show(p,true);return;}
+  if(!cur)return;
+  const card=hide(), s=hs(), target=location.hash&&document.getElementById(location.hash.slice(1));
+  if(typeof s.scrollY==='number')jumpTo(s.scrollY);
+  else if(target)jumpToEl(target,'start');
+  else if(card)jumpToEl(card,'center');
+  if(card)card.focus({preventScroll:true});
+}
+addEventListener('popstate',sync);
+addEventListener('hashchange',sync);                                    // older browsers; sync is idempotent
+addEventListener('pagehide',()=>{if(!cur)history.replaceState({...hs(),view:'overview',scrollY:window.scrollY},'');});
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();open(b.dataset.open);}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
 document.querySelectorAll('.piece').forEach(el=>{
@@ -749,9 +790,10 @@ document.querySelectorAll('.piece').forEach(el=>{
   el.addEventListener('keydown',e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.p);}});
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close();});
-const fromHash=instant=>{const h=location.hash.slice(1);if(CASES.includes(h)&&h!==cur)open(h,{instant});};
-addEventListener('hashchange',()=>fromHash(false));
-fromHash(true);
+// first load: a case link (direct entry or refresh) opens that case; the overview restores its scroll on refresh
+{const p0=caseFromHash();
+ if(p0){history.replaceState({...hs(),view:'case',case:p0},'','#'+p0);show(p0,true);}
+ else if(typeof hs().scrollY==='number')jumpTo(hs().scrollY);}
 
 // gentle reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(!RM){const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*80+'ms';}el.classList.add('in');io.unobserve(el);}),{threshold:.15});

@@ -11,7 +11,7 @@ const CASES = ['govforge', 'hakeacare', 'evident'];
 let pass = 0, fail = 0;
 const t = (name, ok, extra = '') => { ok ? pass++ : fail++; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok || !extra ? '' : ' — ' + extra}`); };
 
-function load(file, hash = '', { reducedMotion = false } = {}) {
+function load(file, hash = '', { reducedMotion = false, savedState } = {}) {
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errors.push(e.message));
@@ -29,6 +29,12 @@ function load(file, hash = '', { reducedMotion = false } = {}) {
       w.requestAnimationFrame = (f) => setTimeout(() => f(w.performance.now()), 0);
       w.cancelAnimationFrame = (id) => clearTimeout(id);
       w.navigator.clipboard = { writeText: async (v) => { w.__copied = v; } };
+      let y = 0;
+      Object.defineProperty(w, 'scrollY', { get: () => y, configurable: true });
+      Object.defineProperty(w, 'pageYOffset', { get: () => y, configurable: true });
+      w.scrollTo = (a, b) => { y = typeof a === 'object' ? (a.top ?? y) : b; w.__jumps = (w.__jumps || []).concat([y]); };
+      w.__setY = (v) => { y = v; };
+      if (savedState) w.history.replaceState(savedState, '');   // what a reload hands back
     },
   });
   return { dom, w: dom.window, d: dom.window.document, errors };
@@ -84,8 +90,8 @@ const state = (d) => ({
   d.querySelector('#s-govforge .casebar .pn button:first-child').click(); await tick();
   t('Previous from GovForge wraps to Evident', state(d).on.join() === 's-evident');
 
-  // back to all work
-  d.querySelector('#s-evident .casebar [data-close]').click(); await tick();
+  // back to all work (the bar uses browser history, so wait for Back to land)
+  d.querySelector('#s-evident .casebar [data-close]').click(); await tick(60);
   st = state(d);
   t('"Back to all work" closes the panel', !st.open && !d.getElementById('panel').classList.contains('settled'));
   t('hash is cleared on close', w.location.hash === '');
@@ -95,7 +101,7 @@ const state = (d) => ({
   const card = d.querySelector('.piece[data-p="hakeacare"]');
   card.focus(); card.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await tick();
   t('Enter on a focused card opens it', state(d).on.join() === 's-hakeacare');
-  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick();
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick(60);
   t('Escape closes the open case', !state(d).open);
   d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick();
   t('Escape with nothing open does nothing', !state(d).open && errors.length === 0);
@@ -110,7 +116,8 @@ const state = (d) => ({
   w.location.hash = '#hakeacare'; await tick(50);
   t('changing the hash to #hakeacare switches case', state(d).on.join() === 's-hakeacare');
   w.location.hash = '#contact'; await tick(50);
-  t('an unrelated hash (#contact) leaves the open case alone', state(d).on.join() === 's-hakeacare' && errors.length === 0);
+  t('a page link (#contact) while a case is open closes the case and goes to Contact',
+    !state(d).open && (w.__scrolled || []).slice(-1)[0]?.[0] === 'contact' && errors.length === 0);
 
   // screenshot viewers
   for (const v of d.querySelectorAll('.viewer')) {
@@ -131,7 +138,7 @@ for (const c of CASES) {
   const { w, d, errors } = load('index.html', '#' + c);
   await tick();
   t(`fresh load of /#${c} opens ${c}`, state(d).on.join() === 's-' + c && errors.length === 0);
-  t(`fresh load of /#${c} scrolls without animation`, (w.__scrolled || []).some(([id, b]) => id === 's-' + c && b === 'auto'));
+  t(`fresh load of /#${c} scrolls without animation`, (w.__scrolled || []).some(([id, b]) => id === 's-' + c && b === 'instant'));
   w.close();
 }
 for (const h of ['#work', '#contact', '#nothing', '#']) {
@@ -141,8 +148,82 @@ for (const h of ['#work', '#contact', '#nothing', '#']) {
   w.close();
 }
 {
-  const { w, d } = load('index.html', '#GovForge'); await tick();
-  t('KNOWN: /#GovForge (capitals) opens nothing; deep links are lowercase only', !state(d).open);
+  const { w, d, errors } = load('index.html', '#GovForge'); await tick();
+  t('/#GovForge (capitals) opens GovForge and the URL is made lowercase', state(d).on.join() === 's-govforge' && w.location.hash === '#govforge' && errors.length === 0);
+  w.close();
+}
+
+// --- browser history (Back, Forward, refresh, direct entry)
+const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+{
+  const { w, d, errors } = load('index.html'); await tick();
+  const start = w.history.length;
+  w.__setY(1234);
+  click(w, d.querySelector('.piece[data-p="hakeacare"]')); await tick();
+  t('history: opening a case adds one history entry', w.history.length === start + 1 && w.location.hash === '#hakeacare');
+  click(w, d.querySelector('.piece[data-p="hakeacare"]')); await tick();
+  t('history: opening the same case again adds no entry', w.history.length === start + 1);
+  d.querySelector('#s-hakeacare .casebar .pn button:last-child').click(); await tick();
+  d.querySelector('#s-evident .casebar .pn button:last-child').click(); await tick();
+  t('history: Previous / Next between cases add no entries', w.history.length === start + 1 && w.location.hash === '#govforge');
+  w.__setY(9999);
+  w.history.back(); await tick(60);
+  t('history: Back returns to the overview with the case closed', !state(d).open && w.location.hash === '');
+  t('history: Back restores the scroll position the visitor left', w.scrollY === 1234, `scrollY ${w.scrollY}`);
+  t('history: focus returns to the card of the case that was open', d.activeElement === d.querySelector('.piece[data-p="govforge"]'));
+  w.history.forward(); await tick(60);
+  t('history: Forward reopens the case that was showing', state(d).on.join() === 's-govforge' && w.location.hash === '#govforge');
+  // the in-page back bar and Escape go back through history, not around it
+  d.querySelector('#s-govforge .casebar [data-close]').click(); await tick(60);
+  t('history: the back bar returns to the same overview entry (no new entry)', !state(d).open && w.history.length === start + 1 && w.scrollY === 1234);
+  click(w, d.querySelector('.piece[data-p="evident"]')); await tick();
+  t('history: opening again after Back replaces the forward entry (no growth)', w.history.length === start + 1 && w.location.hash === '#evident');
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); await tick(60);
+  t('history: a double Escape goes back once, not off the site', !state(d).open && w.location.pathname === '/' && w.location.hash === '');
+  // refresh keeps the right view: the pagehide save and the state the reload reads
+  w.__setY(777); w.dispatchEvent(new w.Event('pagehide'));
+  t('history: leaving the overview saves its scroll position for a refresh', w.history.state && w.history.state.scrollY === 777);
+  t('history: no script errors', errors.length === 0, errors.join(' | '));
+  w.close();
+}
+{
+  // direct entry on a case: closing stays on the same entry, so Back still leaves the site as usual
+  const { w, d, errors } = load('index.html', '#evident'); await tick();
+  const start = w.history.length;
+  t('direct entry: /#evident opens Evident without adding an entry', state(d).on.join() === 's-evident' && w.history.length === start);
+  d.querySelector('#s-evident .casebar [data-close]').click(); await tick(60);
+  t('direct entry: the back bar closes the case in place (no history entry, no leaving the page)',
+    !state(d).open && w.history.length === start && w.location.pathname === '/' && w.location.hash === '');
+  t('direct entry: focus returns to the Evident card', d.activeElement === d.querySelector('.piece[data-p="evident"]'));
+  click(w, d.querySelector('.piece[data-p="govforge"]')); await tick();
+  w.history.back(); await tick(60);
+  t('direct entry: a case opened afterwards still goes Back to the overview', !state(d).open && w.location.pathname === '/');
+  t('direct entry: no script errors', errors.length === 0, errors.join(' | '));
+  w.close();
+}
+{
+  // refresh: the browser hands the saved state back to the reloaded page
+  const { w, d, errors } = load('index.html', '', { savedState: { view: 'overview', scrollY: 640 } }); await tick();
+  t('refresh on the overview restores the saved scroll position', !state(d).open && (w.__jumps || []).includes(640) && errors.length === 0, errors.join(' | '));
+  w.close();
+}
+{
+  const { w, d, errors } = load('index.html', '#hakeacare', { savedState: { view: 'case', case: 'hakeacare', pushed: true } }); await tick();
+  t('refresh on a case reopens that case', state(d).on.join() === 's-hakeacare' && errors.length === 0);
+  t('refresh on a case keeps the entry able to go Back to the overview', w.history.state && w.history.state.pushed === true);
+  w.close();
+}
+{
+  // case-to-case via the hash (e.g. a link elsewhere on the page) then Back
+  const { w, d, errors } = load('index.html'); await tick();
+  click(w, d.querySelector('.piece[data-p="govforge"]')); await tick();
+  w.location.hash = '#evident'; await tick(50);
+  t('hash link to another case switches case', state(d).on.join() === 's-evident');
+  w.history.back(); await tick(60);
+  t('Back from a hash link returns to the previous case', state(d).on.join() === 's-govforge');
+  w.history.back(); await tick(60);
+  t('Back again returns to the overview', !state(d).open && errors.length === 0, errors.join(' | '));
   w.close();
 }
 {
