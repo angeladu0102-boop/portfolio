@@ -31,7 +31,7 @@ Each agent works only on its own branch and doesn't edit files the other agent o
 
 - **Status colors:** `--ok`, `--flag`, `--hold` (and tints) are provisional, defined at the top of `content-components.css`. When Codex sets status colors, move them into `site.css` and delete them from the component file.
 - **Type scale, spacing, radius, accent, fonts:** reused from `site.css` tokens. No new sizes were added.
-- **Hero grid:** the `.avail` row was removed from the markup, so `content-components.css` overrides `.hero .wrap` grid areas. Fold this into `site.css` if the design agent reworks the hero.
+- **Hero grid:** the `.avail` row was removed from the markup, so `content-components.css` overrides `.hero .wrap` grid areas. Fold this into `site.css` if Codex reworks the hero.
 - **Case panel:** `.panel.open.settled>div{overflow:visible}` makes the sticky case bar work. Keep it if the panel's animation changes.
 - **Old classes no longer in the markup:** `.avail`, `.close`, `.nextcase`, `.story .top`, `.depth`. Safe to delete from `site.css`.
 
