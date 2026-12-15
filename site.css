@@ -185,7 +185,7 @@ section.block.flush{border-top:0}
 
 /* ---------- case panel ---------- */
 .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-slow) var(--ease)}
-.panel.open{grid-template-rows:1fr}
+.panel.open{grid-template-rows:1fr;transition:none}
 .panel>div{overflow:hidden}
 .story{display:none;padding:0 0 var(--sp-2);scroll-margin-top:var(--sp-1)}
 .story.on{display:block}
@@ -441,3 +441,11 @@ header nav a:is(:focus-visible,[aria-current]),.more:focus-visible{
   .contact .row{gap:var(--sp-1) var(--sp-4);margin-top:var(--sp-4)}
   .mail{font-size:clamp(var(--fs-md),6.5vw,var(--fs-lg))}
 }
+
+/* Integration accessibility controls */
+.skip{position:fixed;z-index:20;top:var(--sp-2);left:var(--gutter);padding:var(--sp-3) var(--sp-4);background:var(--ink);color:var(--bg);transform:translateY(-160%)}
+.skip:focus{transform:none}
+.motion{position:absolute;right:0;top:0;min-height:var(--control-h);font:var(--fs-xs) var(--font-mono);color:var(--muted);text-decoration:underline;text-underline-offset:var(--sp-1)}
+.motion:hover,.motion:focus-visible{color:var(--accent)}
+.story [role="region"]{scroll-margin-top:var(--sp-9)}
+@media(prefers-reduced-motion:reduce){.motion{display:none}}
