@@ -25,3 +25,9 @@ Use 4 px increments, usually 8 or 16 within groups and 24, 32 or 48 between them
 Media queries use literal thresholds because CSS variables cannot supply media conditions. Keep complementary ranges synchronized.
 
 Use ink on warm white, muted text for supporting detail and cobalt for interactions and indexes. Green, amber and red supplement explicit status text. Preserve projected and target labels. Use a 2 px focus ring, 44 px primary targets and reduced-motion styles. Never require hover to enter a case.
+
+## Integration details
+
+At 900–1023 px use three skills columns. At 1024 px use five. A single evidence link spans the grid up to the reading measure. Keep contact prose within 68ch. Use the same accent for keyboard and pointer feedback, with a separate outline on keyboard focus.
+
+Release tables retain semantic columns and local horizontal scrolling. Alternate warm rows guide the eye from scenario to status. Keep the caption within the viewport on phones. Preserve the case panel open and settled states, active screenshot class and focusable case titles when integrating routing changes.

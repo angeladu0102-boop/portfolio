@@ -423,3 +423,21 @@ header .me{white-space:nowrap}
   *::before,*::after{animation:none!important;transition:none!important}
 }
 .panel:not(.open)>div{visibility:hidden}
+
+/* Give standalone evidence and contact text a prose measure. */
+.build .card:only-child{grid-column:1 / -1;max-width:var(--measure)}
+.opento{max-width:var(--measure);line-height:var(--lh-body)}
+.mail{min-height:var(--control-h)}
+.card:focus-visible{background:var(--accent-tint)}
+.card:focus-visible :is(b,em),.casenav button:focus-visible,.casebar button:focus-visible{color:var(--accent)}
+header nav a:is(:focus-visible,[aria-current]),.more:focus-visible{
+  text-decoration:underline;text-underline-offset:var(--sp-1)
+}
+@media(min-width:900px) and (max-width:1023px){
+  .sk.sk5{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:639px){
+  .opento,.results li{font-size:var(--fs-base);line-height:var(--lh-body)}
+  .contact .row{gap:var(--sp-1) var(--sp-4);margin-top:var(--sp-4)}
+  .mail{font-size:clamp(var(--fs-md),6.5vw,var(--fs-lg))}
+}

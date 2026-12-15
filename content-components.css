@@ -150,7 +150,6 @@
 .flow,.qa,.gwt,.grounded>*,.intro3>*{min-width:0}
 .flow .scroll,.qa{overscroll-behavior-inline:contain;scrollbar-color:var(--muted) var(--surface)}
 .qa caption,.qa .src{position:sticky;left:0}
-.qa tr:hover td{background:var(--surface)}
 .stats{row-gap:0;font-variant-numeric:tabular-nums}
 .stat b{font-family:var(--font-display);font-weight:var(--w-regular)}
 .stat em{line-height:var(--lh-snug)}
@@ -169,4 +168,19 @@
   .stat+.stat{padding-left:var(--sp-2)}
   .stat:nth-child(3){padding-left:0}
   .flow .scroll{padding:var(--sp-2)}
+}
+
+/* Help the eye follow wide rows across the table. */
+.qa{scroll-padding-inline:var(--sp-3)}
+.qa :is(th,td){line-height:var(--lh-body)}
+.qa tbody tr:nth-child(even){background:var(--surface)}
+.qa tbody tr:hover td{background:var(--accent-tint)}
+.flow .scroll:focus-visible,.qa:focus-visible{outline:var(--focus);outline-offset:var(--sp-1)}
+@media(max-width:639px){
+  .gwt .sline{line-height:var(--lh-body)}
+  .trace li,.funnel span{line-height:var(--lh-body)}
+  .trace p{line-height:inherit}
+}
+@media(max-width:699px){
+  .qa caption .label{display:block;max-width:calc(100vw - 2 * var(--gutter));white-space:normal;overflow-wrap:anywhere}
 }
