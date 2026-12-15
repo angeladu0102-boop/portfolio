@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Angela Du — Aspiring Technical Product Manager</title>
-<meta name="description" content="Angela Du, an Information Systems student at Loyola Marymount University and aspiring technical PM who makes sure software keeps its promises. Case studies: GovForge, HakeaCare and Evident R&D.">
-<meta property="og:title" content="Angela Du — Aspiring Technical Product Manager">
-<meta property="og:description" content="Information Systems & Business Analytics student at LMU, product management intern and aspiring technical PM who makes sure software keeps its promises.">
+<title>Angela Du — Technical Product Manager</title>
+<meta name="description" content="Angela Du builds AI and B2B products where user needs meet technical execution. Information Systems & Business Analytics at LMU, Product Management Intern at KOTAI. Case studies: GovForge, HakeaCare and Evident R&D.">
+<meta property="og:title" content="Angela Du — Technical Product Manager">
+<meta property="og:description" content="Building AI and B2B products where user needs meet technical execution. Information Systems & Business Analytics at LMU, Product Management Intern at KOTAI.">
 <meta property="og:image" content="https://angelad-portfolio.vercel.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://angelad-portfolio.vercel.app/"><meta property="og:type" content="website">
@@ -15,8 +15,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="content-components.css">
 </head>
 <body>
+
 
 <header><div class="wrap">
   <a class="me" href="#top">Angela Du</a>
@@ -26,19 +28,22 @@
 <section class="hero" id="top"><div class="wrap">
   <div class="htext">
     <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
-    <p class="rv hsub hrole">Information Systems &amp; Business Analytics student at Loyola Marymount University, class of 2028 | Product Management Intern at KOTAI | Aspiring Technical Product Manager</p>
-    <p class="rv hl">Technical PM who makes sure software <b>keeps its promises</b>.</p>
-    <p class="rv hsub">I translate customer problems into product requirements, work with engineering teams to shape solutions they can build, and use research, data and testing to check that products deliver value. I do this as a product management intern at KOTAI, on two AI products in disability care and R&amp;D tax claims, and on GovForge, an AI risk assessment platform I took from PRD to production.</p>
-    <div class="cta rv"><a class="btn" href="#work">Explore my product case studies <span aria-hidden="true">↓</span></a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a></div>
+    <p class="rv hl">I build AI and B2B products where <b>user needs meet technical execution</b>.</p>
+    <p class="rv hdiff"><span class="label">My edge</span>Technical PM who makes sure software keeps its promises.</p>
+    <ul class="rv hfacts" aria-label="At a glance">
+      <li><span class="label">Studying</span>Information Systems &amp; Business Analytics, Loyola Marymount University, class of 2028</li>
+      <li><span class="label">Now</span>Product Management Intern at KOTAI, on two AI products</li>
+      <li><span class="label">Seeking</span>Spring and Summer 2027 internships and roles in technical PM, AI PM, associate PM, product operations and product analysis</li>
+    </ul>
+    <div class="cta rv"><a class="btn" href="#work">Explore my product case studies <span aria-hidden="true">↓</span></a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a><a class="ul" href="#contact">Contact →</a></div>
   </div>
-  <div class="avail label rv">Possible focus areas: AI products · Technical product management · Product discovery · APIs and data</div>
   <figure class="hgfx" aria-hidden="true"><canvas id="converge"></canvas><figcaption>inputs → requirements → plan → shipped</figcaption></figure>
 </div></section>
 
 <section class="proof verbs"><div class="wrap">
-  <div><b>Find the gap</b><span>Trace what a product promises to what the code actually does.</span></div>
-  <div><b>Write the fix</b><span>Turn each gap into a requirement engineers can test.</span></div>
-  <div><b>Gate the release</b><span>Decide what's automated, what's checked by hand, and what must pass before launch.</span></div>
+  <div><b>Find the gap</b><span>Discover the user and business problems worth solving, and the system constraints behind them, through interviews, workflow observation and reading the code.</span></div>
+  <div><b>Write the fix</b><span>Turn each gap into prioritized requirements with testable acceptance criteria, and make the trade-offs and deferrals explicit.</span></div>
+  <div><b>Gate the release</b><span>Partner with engineering to validate the build and set what must pass before launch: automated checks, hand tests and release criteria.</span></div>
 </div></section>
 
 <section class="block" id="work"><div class="wrap">
@@ -46,88 +51,165 @@
   <p class="msent rv">Each project follows the same three moves: <b>find the gap, write the fix, gate the release</b>.</p>
 
   <div class="wall">
-    <!-- To add screenshots: save as hakeacare-1.png, hakeacare-2.png, hakeacare-3.png (same for evident-, govforge-) -->
     <article class="piece rv" tabindex="0" data-p="govforge">
-      <div class="fwrap"><div class="frame" data-open="govforge"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>The AI can't lower a risk rating below the rules floor → enforced in code, guarded by 122 automated tests on every change.</p><span class="go">View case →</span></div></div>
-      <div class="dots"></div>
+      <div class="fwrap"><div class="frame" data-open="govforge"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>The AI can't lower a risk rating below the rules floor → enforced in code, guarded by 133 automated tests on every change.</p><span class="go">View case →</span></div></div>
       <div class="caption">
         <div class="logo"><img src="govforge-logo.svg" alt="GovForge"></div>
-        <div><h3>GovForge</h3><div class="ind">AI risk governance</div></div>
+        <div><h3>GovForge</h3><div class="ind">AI risk governance · my own product</div></div>
       </div>
-      <button class="more" data-open="govforge" aria-expanded="false">View case <span>→</span></button>
+      <span class="badge live">Live in production · v0.1</span>
+      <button class="more" data-open="govforge">View case <span>→</span></button>
     </article>
     <article class="piece rv" tabindex="0" data-p="hakeacare">
-      <div class="fwrap"><div class="frame" data-open="hakeacare"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>Coordinators sign off on AI reports → the drafts couldn't be edited → I proposed editable drafts with change history.</p><span class="go">View case →</span></div></div>
-      <div class="dots"></div>
+      <div class="fwrap"><div class="frame" data-open="hakeacare"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>Coordinators sign off on AI reports → every sentence must trace to a source note → 14 requirements, tested on staging.</p><span class="go">View case →</span></div></div>
       <div class="caption">
         <div class="logo"><img src="hakeacare-logo.png" alt="HakeaCare"></div>
-        <div><h3>HakeaCare</h3><div class="ind">Disability care · NDIS</div></div>
+        <div><h3>HakeaCare</h3><div class="ind">Disability care · NDIS · KOTAI</div></div>
       </div>
-      <button class="more" data-open="hakeacare" aria-expanded="false">View case <span>→</span></button>
+      <span class="badge proto">Prototype on staging</span>
+      <button class="more" data-open="hakeacare">View case <span>→</span></button>
     </article>
     <article class="piece rv" tabindex="0" data-p="evident">
       <div class="fwrap"><div class="frame" data-open="evident"></div><div class="ov" aria-hidden="true"><p><b>Promise check</b>Connected tools are read-only → one feature wrote back → ask for write access openly, or drop it.</p><span class="go">View case →</span></div></div>
-      <div class="dots"></div>
       <div class="caption">
         <div class="logo"><img src="evident-logo.svg" alt="Evident R&amp;D"></div>
-        <div><h3>Evident R&amp;D</h3><div class="ind">R&amp;D tax incentives</div></div>
+        <div><h3>Evident R&amp;D</h3><div class="ind">R&amp;D tax incentives · KOTAI</div></div>
       </div>
-      <button class="more" data-open="evident" aria-expanded="false">View case <span>→</span></button>
+      <span class="badge proto">Prototype in validation</span>
+      <button class="more" data-open="evident">View case <span>→</span></button>
     </article>
   </div>
 
   <div class="panel" id="panel"><div>
 
-    <div class="story" id="s-govforge">
-      <div class="top"><span class="label">AI risk governance · My own product · Nov 2026 – present</span><button class="close">Close ↑</button></div>
-      <h3>GovForge</h3>
+<!-- ================================================================ GOVFORGE -->
+    <div class="story" id="s-govforge" data-p="govforge">
+      <div class="casebar"><button class="back" data-close>← Back to all work</button><span class="label cpos">Case 1 of 3</span><span class="pn"><button data-open="evident" aria-label="Previous case: Evident R&amp;D">←</button><button data-open="hakeacare" aria-label="Next case: HakeaCare">→</button></span></div>
+      <span class="label meta">AI risk governance · My own product · Nov 2026 – present</span>
+      <h3 tabindex="-1">GovForge</h3>
       <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
-      <div class="intro3">
-        <div><span class="label">1 · Why I built it</span><p>Private data feels more fragile every year. Breaches at Medibank and MediSecure exposed the personal and health information of millions of Australians, and security teams are already preparing for "Q-Day," when quantum computers could break today's encryption. Then in 2026, an AI agent doing research got past the access blocks on a Medicare statistics portal, without anyone telling it to. Meanwhile, companies are rushing to use AI to work faster, and staff paste client and personal data into public AI tools nobody approved. Once that data is out there, an agent that won't take no for an answer can expose it.</p><p>I believe AI should make teams more productive without putting the people behind the data at risk. I saw that gap and built GovForge to help close it: one register of the AI tools a company uses, with a first-pass risk rating for each that a person reviews. It's for the IT or operations lead at a small or mid-sized company who gets asked "which AI tools do we use, and are they safe?" and has no list to answer from.</p></div>
-        <div><span class="label">My role and status</span><ul class="owned"><li>Solo product owner: the problem, PRD, user stories and 18 decision records</li><li>Directed Claude Code as my engineering team: it proposed options, I chose</li><li>Ran every acceptance test and release</li><li>Status: v0.1, live with a public demo, no outside users yet</li></ul></div>
+
+      <div class="stats" aria-label="GovForge at a glance">
+        <div class="stat"><b>133</b><span>unit tests run on every pull request</span><em>Measured</em></div>
+        <div class="stat"><b>0</b><span>under-ratings across 8 AI eval cases</span><em>Measured</em></div>
+        <div class="stat"><b>21</b><span>automated checks that one company can't see another's data</span><em>Measured</em></div>
+        <div class="stat"><b>19</b><span>decision records, each with the options I turned down</span><em>Repo count</em></div>
       </div>
-      <!-- One screenshot: save the current risk assessment card as govforge-criteria.png in the repo root. Until it exists, the older govforge-1 shot shows. The live app is the real showcase. -->
+
+      <div class="intro3">
+        <div><span class="label">1 · Product overview</span>
+          <p>IT and operations leads at companies of 10 to 500 people get asked "which AI tools do we use, and are they safe?" and have no list to answer from. Meanwhile, staff paste client and personal data into AI tools nobody approved.</p>
+          <p>GovForge is one register of the AI tools a company uses, with a first-pass risk rating for each that a person reviews.</p>
+          <p class="why"><b>Why I built it.</b> Breaches at Medibank and MediSecure exposed the data of millions of Australians, and in 2026 an AI agent doing research got past the access blocks on a Medicare statistics portal without anyone telling it to. I want AI to make teams faster without putting the people behind the data at risk.</p>
+        </div>
+        <div><span class="label">My role and status</span><span class="badge live">Live in production · v0.1</span><ul class="owned"><li><b>Mine:</b> the problem, PRD, user stories, 19 decision records, every acceptance test and every release</li><li><b>Engineering:</b> I directed Claude Code as my engineering team; it proposed options, I chose</li><li><b>Status:</b> live with a public demo, no outside users yet</li></ul></div>
+      </div>
       <figure class="gshot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener" title="Open full screenshot"><img src="govforge-criteria.png" alt="GovForge risk assessment: rating, reasons and controls, each citing framework criteria" onerror="this.onerror=null;this.src='govforge-1.jpg';this.parentNode.href='govforge-1-full.png'"></a></div><figcaption class="ctl"><span>Risk assessment · click to open full size</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">See it live ↗</a></figcaption></figure>
-      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">AI ratings alone weren't safe enough for a compliance tool.</p><p class="md">I identified that a rating set by the AI alone can't be traced to a rule, so a tool handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The most sensitive data sets a minimum the AI can't go below.</p><p class="md">I made final risk the higher of the rules floor and the AI's answer, checked every AI answer against a fixed format before saving, and let a reviewer override any rating with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked automatically before it reaches a user.</p><p class="md">122 tests run on every pull request, and I don't merge until they pass. I broke the risk rule on purpose, and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>). The launch gate also required zero under-ratings in the AI eval.</p></div></div>
+      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">An AI-only rating isn't safe enough for a compliance tool.</p><p class="md">A rating set by the AI alone can't be traced to a rule, so a tool handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">Sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of a deterministic rules floor and the AI's answer, every AI answer passes a format check, and a reviewer can override with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked before it reaches a user.</p><p class="md">133 tests run on every pull request, and I don't merge until they pass. I broke the risk rule on purpose and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>).</p></div></div>
+
       <div class="grounded">
         <span class="label">2 · Problem discovery</span>
         <div class="gtext">
           <p class="lead">I started with three hypotheses, not facts.</p>
-          <p>While writing the PRD, I recognized that I only suspected the user's problem; I hadn't proven it. I defined the user as the IT or operations lead at a company of 10 to 500 people, the person asked "which AI tools do we use, and are they safe?" with no list to answer from. <mark>I framed the problem as three hypotheses to test</mark> and labeled it an assumption until customer interviews are done.</p>
-          <p>Before building, I tested the direction against published information systems research and a review with an IS professor. The professor raised a risk I hadn't weighed: over-restricting AI pushes staff toward unapproved tools. I reshaped how GovForge treats shadow AI around that point, so <mark>it makes unapproved tools visible instead of punishing them</mark>.</p>
+          <ul class="pts">
+            <li><b>User:</b> the IT or operations lead at a company of 10 to 500 people, with no list of the AI tools in use.</li>
+            <li><b>Problem as hypotheses:</b> <mark>I framed the problem as three hypotheses to test</mark> and labeled it an assumption until customer interviews are done.</li>
+            <li><b>Direction tested first:</b> against published information systems research and a review with an IS professor.</li>
+            <li><b>One risk reshaped the product:</b> over-restricting AI pushes staff toward unapproved tools, so <mark>GovForge makes unapproved tools visible instead of punishing them</mark>.</li>
+          </ul>
+          <p class="evq"><span class="label">Evidence quality</span>Published research and one expert review. No customer interviews yet, so every hypothesis is still open.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Product hypotheses and their status"><li><span>No central list of AI tools in use</span><span>To test</span></li><li><span>Approving a new tool is informal or slow</span><span>To test</span></li><li><span>Leads would use a structured assessment (riskiest)</span><span>To test</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
         <span class="label">3 · Goals and success measures</span>
         <div class="gtext">
           <p class="lead">Safe first, then fast.</p>
-          <p>When setting goals, I identified that a compliance tool that rates a risky tool Low does more harm than having no tool at all. <mark>I made no under-ratings the first goal, a hard quality bar every release has to meet.</mark> I then set speed as a secondary target in the PRD, a first assessment in under 10 minutes for a new user, which I haven't measured yet.</p>
+          <ul class="pts">
+            <li><b>Hard quality bar:</b> a compliance tool that rates a risky tool Low does more harm than no tool, so <mark>no under-ratings is the first goal</mark>, checked on every release.</li>
+            <li><b>Guardrail:</b> every reason and control traces to a rule in code or a named framework criterion.</li>
+            <li><b>Speed target:</b> a first assessment in under 10 minutes for a new user, set in the PRD and not measured yet.</li>
+          </ul>
         </div>
         <div class="gside">
-          <ul class="floorlist" aria-label="Success measures and whether each was measured"><li><span>No risky tool rated too low</span><span>Measured: 0</span></li><li><span>Every reason traces to a rule or framework</span><span>Built, checked in code</span></li><li><span>First assessment in under 10 minutes</span><span>Target, not measured</span></li></ul>
+          <ul class="floorlist" aria-label="Success measures and whether each was measured"><li><span>No risky tool rated too low</span><span>Measured: 0</span></li><li><span>Every reason traces to a rule or framework</span><span>Built, checked in code</span></li><li><span>First assessment in under 10 minutes</span><span>Target</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
-        <span class="label">4 · Requirements</span>
+        <span class="label">4 · Requirements and technical context</span>
         <div class="gtext">
-          <p class="lead">Every user story has acceptance criteria and failure cases.</p>
-          <p><b>Story:</b> as the person approving AI tools, I want a risk assessment for a tool, so I get a consistent first view of its risk without waiting days. <b>Done when:</b> within 30 seconds I see Low, Medium or High, 3 numbered reasons and 3 controls, labeled as an AI draft to review.</p>
-          <p><b>Failure cases, written before the build:</b> I identified that if saving a tool depended on the AI, an AI outage would take the whole register down. I required that saving never depends on the AI: if the AI is slow or down, the tool is still saved and the user is told to try again, and thin input gets "Not enough information" instead of a guessed rating. I then gave <mark>each failure its own error code</mark> (504 when the AI is slow, 502 when it's down, 500 when our own code fails), so an engineer can tell them apart at a glance.</p>
+          <p class="lead">Every user story has acceptance criteria and failure cases, written before the build.</p>
+          <ul class="pts">
+            <li><b>Saving never depends on the AI:</b> if the AI is slow or down, the tool is still saved and the user is told to try again.</li>
+            <li><b>Thin input</b> gets "Not enough information" and what to add, never a guessed rating.</li>
+            <li><b>Each failure has its own error code:</b> <mark>504 when the AI is slow, 502 when it's down, 500 when our own code fails</mark>, so an engineer can tell them apart at a glance.</li>
+          </ul>
         </div>
         <div class="gside">
-          <ul class="floorlist" aria-label="Out of scope for v1"><li><span>Finding tools on the network automatically</span><span>Won't</span></li><li><span>Blocking tools or enforcing controls</span><span>Won't</span></li><li><span>Legal advice</span><span>Won't</span></li></ul>
+          <ul class="floorlist" aria-label="Out of scope for v1"><li><span>Finding tools on the network automatically</span><span>Won't</span></li><li><span>Blocking tools or enforcing controls</span><span>Won't</span></li><li><span>Approval workflow</span><span>Won't</span></li><li><span>Legal advice</span><span>Won't</span></li></ul>
         </div>
-        <p class="decision"><span class="label">Technical context</span>GovForge is a multi-tenant platform, so one company seeing another's data was the risk I couldn't accept. <mark>I chose Supabase Postgres for its built-in authentication and row-level security</mark>, which enforces tenant isolation in the database itself, not only in app code. I also kept Claude Haiku on the server only and required every answer to pass a fixed format check before it's saved.</p>
+        <div class="gwt">
+          <div class="ghead"><span class="label">User story and acceptance criteria · ticket T2</span><span class="badge live">Passed 8/8 by hand · Nov 23</span></div>
+          <p class="sline">As the person approving AI tools, I want an AI-generated risk assessment for a tool, so I get a consistent first view of its risk without waiting days.</p>
+          <ol>
+            <li><span class="k">Given</span><span>a saved tool</span></li>
+            <li><span class="k">When</span><span>I click Assess</span></li>
+            <li><span class="k">Then</span><span>within 30 seconds I see Low, Medium or High, 3 numbered reasons and 3 numbered controls, labeled "AI draft, review before relying on it"</span></li>
+          </ol>
+          <ol>
+            <li><span class="k">Given</span><span>the tool handles health data and the AI answers Low</span></li>
+            <li><span class="k">When</span><span>the assessment is saved</span></li>
+            <li><span class="k">Then</span><span>the final rating is High, and the result says the floor raised it</span></li>
+          </ol>
+          <ol>
+            <li><span class="k">Given</span><span>a reviewer disagrees with the rating</span></li>
+            <li><span class="k">When</span><span>they override it</span></li>
+            <li><span class="k">Then</span><span>a reason is required, and the AI's original level stays visible next to the override</span></li>
+          </ol>
+          <p class="src">Source: <a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/tickets.md" target="_blank" rel="noopener">tickets.md ↗</a></p>
+        </div>
+        <figure class="flow">
+          <span class="label">System and data flow</span>
+          <div class="scroll">
+            <svg viewBox="0 0 960 380" role="img" aria-labelledby="gf-t gf-d">
+              <title id="gf-t">GovForge system diagram</title>
+              <desc id="gf-d">The browser sends tool details to Next.js API routes on Vercel, which check sign-in with Supabase Auth, call Claude Haiku on the server, validate the answer against a fixed format and a verified criteria list, apply the risk floor, and save to Supabase Postgres where row-level security keeps each company's data separate. A reviewer can override a rating with a reason. GitHub Actions runs 133 unit tests on every pull request. Planned but not built: event tracking and archiving tools.</desc>
+              <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahd"/></marker></defs>
+              <rect class="box" x="10" y="40" width="150" height="70" rx="4"/><text class="n" x="24" y="68">Browser</text><text class="s" x="24" y="88">Next.js pages</text><text class="s" x="24" y="102">never sees the AI key</text>
+              <rect class="box" x="220" y="40" width="170" height="70" rx="4"/><text class="n" x="234" y="68">API routes · Vercel</text><text class="s" x="234" y="88">sign-in check</text><text class="s" x="234" y="102">input validation</text>
+              <rect class="box" x="450" y="40" width="150" height="70" rx="4"/><text class="n" x="464" y="68">Claude Haiku</text><text class="s" x="464" y="88">server only</text><text class="s" x="464" y="102">returns JSON</text>
+              <rect class="box core" x="660" y="40" width="130" height="70" rx="4"/><text class="n" x="674" y="68">Format check</text><text class="s" x="674" y="88">schema + 8</text><text class="s" x="674" y="102">verified criteria</text>
+              <rect class="box core" x="820" y="40" width="130" height="70" rx="4"/><text class="n" x="834" y="68">Risk floor</text><text class="s" x="834" y="88">final =</text><text class="s" x="834" y="102">max(floor, AI)</text>
+              <rect class="box" x="220" y="170" width="170" height="56" rx="4"/><text class="n" x="234" y="194">Supabase Auth</text><text class="s" x="234" y="213">who is signed in</text>
+              <rect class="box" x="660" y="170" width="290" height="70" rx="4"/><text class="n" x="674" y="196">Supabase Postgres</text><text class="s" x="674" y="216">row-level security: each company sees only its rows</text><text class="s" x="674" y="230">AI answer kept exactly as written</text>
+              <rect class="box" x="450" y="170" width="150" height="56" rx="4"/><text class="n" x="464" y="194">Reviewer override</text><text class="s" x="464" y="213">reason required</text>
+              <rect class="box" x="10" y="170" width="150" height="56" rx="4"/><text class="n" x="24" y="194">GitHub Actions</text><text class="s" x="24" y="213">133 tests every PR</text>
+              <rect class="box prop" x="450" y="290" width="230" height="56" rx="4"/><text class="n" x="464" y="314">Event tracking</text><text class="s" x="464" y="333">planned, not built</text>
+              <rect class="box prop" x="710" y="290" width="240" height="56" rx="4"/><text class="n" x="724" y="314">Archive instead of delete</text><text class="s" x="724" y="333">decided (007), not built</text>
+              <path class="ln" d="M160 75H216" marker-end="url(#ah)"/><path class="ln" d="M390 75H446" marker-end="url(#ah)"/><path class="ln" d="M600 75H656" marker-end="url(#ah)"/><path class="ln" d="M790 75H816" marker-end="url(#ah)"/>
+              <path class="ln" d="M305 110V166" marker-end="url(#ah)"/><path class="ln" d="M885 110V166" marker-end="url(#ah)"/><path class="ln" d="M600 198H656" marker-end="url(#ah)"/>
+              <path class="ln prop" d="M565 240V286" marker-end="url(#ah)"/><path class="ln prop" d="M830 240V286" marker-end="url(#ah)"/>
+              <text class="t" x="168" y="66">TOOL DETAILS</text><text class="t" x="604" y="66">ANSWER</text><text class="t" x="604" y="190">OVERRIDE</text>
+            </svg>
+          </div>
+          <figcaption class="key"><span><i></i>Implemented and in production</span><span><i class="core"></i>Safety logic I specified</span><span><i class="prop"></i>Planned, not built</span><span>Source: <a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/architecture.md" target="_blank" rel="noopener">architecture.md ↗</a></span></figcaption>
+        </figure>
+        <p class="decision"><span class="label">Technical context</span>GovForge is multi-tenant, so one company seeing another's data was the risk I couldn't accept. <mark>I chose Supabase Postgres for its row-level security</mark>, which enforces tenant isolation in the database itself, not only in app code.</p>
       </div>
+
       <div class="grounded">
-        <span class="label">How assessments are grounded</span>
+        <span class="label">How ratings are grounded</span>
         <div class="gtext">
-          <p class="lead">Every rating traces back to a rule in code or a named framework criterion.</p>
-          <p>A compliance rating has to hold up in front of an auditor, so I tied each one to a rule. Every AI tool gets a Low, Medium or High rating on GovForge's own risk scale, with a floor in code set by the data the tool handles. <mark>Claude Haiku can raise the rating but never lower it</mark>, and a human reviewer can override it with a reason.</p>
-          <p>Citations carried the same risk as ratings, so I applied the same control. Every reason and recommended control cites 1–2 criteria from a fixed, versioned list of 8 (<b>criteria-v1</b>), and each tag links to that exact section of the official source. I verified every entry by hand. Code rejects any citation outside the list, and an automated eval tests them.</p>
+          <p class="lead">Every rating traces to a rule in code or a named framework criterion.</p>
+          <ul class="pts">
+            <li><b>A floor set by the data:</b> the data a tool handles sets a minimum rating. <mark>Claude Haiku can raise the rating but never lower it</mark>, and a reviewer can override it with a reason.</li>
+            <li><b>Citations from a closed list:</b> every reason and control cites 1–2 of 8 criteria (<b>criteria-v1</b>) that I verified by hand, each linked to the official source.</li>
+            <li><b>Checked twice:</b> code rejects any citation outside the list, and the AI eval tests them.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Risk floor by data type"><li><span>Health or financial data</span><span>≥ High</span></li><li><span>Personal, confidential or source code</span><span>≥ Medium</span></li></ul>
@@ -136,60 +218,98 @@
         </div>
         <p class="decision"><span class="label">Product decision</span>A tag means "relevant framework criterion," not a legal verdict. GovForge's High is not the EU AI Act's "high-risk," and the app says "Not legal advice."</p>
       </div>
+
       <div class="grounded">
         <span class="label">5 · Prioritization and trade-offs</span>
         <div class="gtext">
-          <p class="lead">The AI can raise a rating, but never lower it.</p>
-          <p>While writing the tech spec, I identified a risk in my own first plan, which let the AI set the rating alone: a tool handling health data could come back Low, with nothing to explain why. That is the top risk in my PRD, "the AI rates a risky tool Low and people trust it." <mark>I compared three designs and replaced my plan with a hybrid</mark>: a floor in code sets the minimum from the data the tool handles, and the AI can raise the rating but never lower it. This kept the AI's judgment while guaranteeing a consistent safeguard, and because the floor reason is shown to the user, every rating can be explained to an auditor.</p><p>I then defined the edge cases the design had to pass: an AI that answers Low for health data, an AI that's slow or down, input too thin to judge, a double-click, and a reviewer override.</p>
-          <p>The trade-off is that some tools get rated higher than the AI alone would rate them. To keep that from diluting the signal, <mark>I kept two floor tiers instead of one</mark>, so High still means something and reviewers don't learn to ignore it. I also set the evidence that would change my mind: if almost every tool came back High, I'd loosen the Medium tier, and if reviewers wanted fully repeatable scores, the rules would decide and the AI would only explain.</p>
+          <p class="lead">Why an LLM alone shouldn't set a compliance rating.</p>
+          <ul class="pts">
+            <li><b>The risk in my own first plan:</b> it let the AI set the rating alone, so a tool handling health data could come back Low with nothing to explain why. That is the top risk in my PRD: "the AI rates a risky tool Low and people trust it."</li>
+            <li><b>The fix:</b> <mark>I compared three designs and chose a hybrid</mark>. A deterministic floor in code sets the minimum from the data the tool handles, and the AI can only raise it, so predefined sensitivity rules can't be overridden.</li>
+            <li><b>The cost:</b> some tools are rated higher than the AI alone would rate them. <mark>I kept two floor tiers instead of one</mark>, so High still means something and reviewers don't learn to ignore it.</li>
+            <li><b>What would change my mind:</b> if almost every tool came back High, I'd loosen the Medium tier. If reviewers wanted fully repeatable scores, rules would decide and the AI would only explain.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Options considered for the risk rating"><li><span>AI decides alone</span><span>Rejected: can under-rate</span></li><li><span>Rules decide, AI only explains</span><span>Rejected: misses edge cases</span></li><li><span>Rules floor, AI can raise it</span><span>Chosen</span></li></ul>
         </div>
-        <p class="decision"><span class="label">Deferred on purpose</span>I deferred vendor data terms, an approval workflow and assessment history so the core rating could be built and tested first. I recorded each one so it isn't lost: vendor data terms in the decision log, to be built once buyers ask for contract details, and the other two in the PRD's scope.</p>
+        <p class="decision"><span class="label">Deferred on purpose</span>I deferred vendor data terms, an approval workflow and assessment history so the core rating could be built and tested first. Vendor data terms are recorded in the decision log; the other two are in the PRD's scope.</p>
       </div>
+
       <div class="grounded">
         <span class="label">More trade-offs</span>
         <div class="gtext">
-          <p class="lead">Every decision names the risk, the options I turned down, the cost and what would change my mind.</p>
-          <p><strong>AI provider.</strong> GovForge promises privacy, and I found that a free AI tier may use what people type to improve the vendor's products. <mark>I chose the paid Claude API</mark>, at about $0.0005 per assessment, and kept the switch cheap: if the eval showed it under-rating risky tools, I'd move to a stronger model with a one-line change.</p>
-          <p><strong>A separate production database.</strong> I identified that tests were writing into the same register visitors see, and a test account's password had been exposed once. <mark>I gave production its own database</mark>, accepting two sets of keys and every database change run twice. Needing many short-lived test environments would change my mind.</p>
-          <p><strong>Citations from a closed list.</strong> I judged that one made-up citation would undermine the whole feature, so <mark>I limited the AI to 8 criteria I checked by hand</mark> and treated an unknown one as invalid output. That gives up the detail of NIST's 70+ subcategories, so I versioned the list: if users find it too broad, v2 can add more.</p>
-          <p><strong>Saved AI results are never rewritten.</strong> When I changed the result format, I identified that rewriting old results would break the audit trail, because they're evidence. <mark>I reshaped older results on screen and kept the database copy exactly as the AI wrote it</mark>, accepting a little more display code to protect the record.</p>
-          <p><strong>Database changes ship first.</strong> On Dec 3, code went live before its database change, and the register went blank for about 30 minutes. <mark>I changed the release order so every database change runs first and only adds things</mark>, with a required checkbox on each pull request. That still relies on a person, so a second incident would mean an automatic check.</p>
+          <p class="lead">Each decision names the risk, the choice, the cost and what would change my mind.</p>
+          <ul class="pts">
+            <li><b>AI provider:</b> a free AI tier may use what people type to improve the vendor's products, so <mark>I chose the paid Claude API</mark>, at about $0.0005 per assessment. A stronger model is a one-line change if the eval shows under-rating.</li>
+            <li><b>A separate production database:</b> tests were writing into the register visitors see, so <mark>I gave production its own database</mark>, accepting two sets of keys and every database change run twice.</li>
+            <li><b>Citations from a closed list:</b> one made-up citation would undermine the feature, so <mark>I limited the AI to 8 criteria I checked by hand</mark>, giving up NIST's 70+ subcategories. The list is versioned so v2 can add more.</li>
+            <li><b>Saved AI results are never rewritten:</b> they're audit evidence, so <mark>older results are reshaped on screen and the database copy stays exactly as the AI wrote it</mark>.</li>
+            <li><b>Database changes ship first:</b> on Dec 3, code went live before its database change and the register went blank for about 30 minutes. <mark>Every database change now runs first and only adds things</mark>, with a required checkbox on each pull request.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Each decision and what it was chosen over"><li><span>AI provider</span><span>Paid API over a free tier</span></li><li><span>Production data</span><span>Own database over shared</span></li><li><span>Citations</span><span>Closed list of 8</span></li><li><span>Old AI results</span><span>Kept as written</span></li><li><span>Database changes</span><span>Before the code</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
         <span class="label">6 · Execution and collaboration</span>
         <div class="gtext">
           <p class="lead">I worked as the product owner, with Claude Code as the engineering team.</p>
-          <p>I split the build into stage-gated tickets, from sign-in to the register to the AI assessment, and <mark>no ticket started until I had tested the last one against its acceptance criteria by hand</mark>. For each technical choice, Claude Code proposed options; I chose one and recorded why in a decision record, along with what would change my mind.</p>
-          <p>I required every change to go through a pull request with tests and a release checklist. For outside challenge, I asked a mentor to review the repo and an IS professor to review the product direction.</p>
+          <ul class="pts">
+            <li><b>Stage-gated tickets:</b> sign-in, then the register, then the AI assessment. <mark>No ticket started until I had tested the last one against its acceptance criteria by hand.</mark></li>
+            <li><b>Clear decision rights:</b> Claude Code proposed options; I chose one and recorded why in a decision record, with what would change my mind.</li>
+            <li><b>Release discipline:</b> every change goes through a pull request with tests and a release checklist.</li>
+            <li><b>Outside challenge:</b> a mentor reviewed the repo and an IS professor reviewed the direction. I turned his advice that controls lower risk rather than remove it into a prompt rule and an eval check (Decision 019, Dec 15).</li>
+          </ul>
         </div>
         <div class="gside">
-          <ul class="floorlist" aria-label="Delivery record"><li><span>Decision records</span><span>18</span></li><li><span>Merged pull requests</span><span>23</span></li><li><span>Production issues logged, each with a prevention step</span><span>6</span></li></ul>
+          <ul class="floorlist" aria-label="Delivery record"><li><span>Decision records</span><span>19</span></li><li><span>Merged pull requests</span><span>26</span></li><li><span>Production issues logged, each with a prevention step</span><span>6</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
         <span class="label">7 · Testing and validation</span>
         <div class="gtext">
           <p class="lead">I decided what "ready" meant before testing anything.</p>
-          <p>Before testing anything, I defined a five-part launch gate: unit tests, hand-run acceptance tests, an AI eval with an expected range for each case, checks that one company can't see another's data, and an AI timeout test. I set every expected range in advance, so no result could be judged after the fact. The gate passed on Nov 23 with 0 under-ratings.</p>
-          <p>The AI eval has 8 labeled cases. Seven run against the live AI. <mark>To prove the floor holds even when the AI is wrong, the eighth replaces the AI with a fixed "Low" answer for a tool handling health data</mark> and checks that the code raises it to High.</p>
+          <ul class="pts">
+            <li><b>Five-part launch gate:</b> unit tests, hand-run acceptance tests, an AI eval, checks that one company can't see another's data, and an AI timeout test. It passed on Nov 23 with 0 under-ratings.</li>
+            <li><b>Ranges set in advance:</b> every eval case had its expected range written before the run, so no result could be judged after the fact.</li>
+            <li><b>The eval's 8 labeled cases:</b> 6 call the live AI, 1 checks that thin input is caught before any call, and <mark>the eighth replaces the AI with a fixed "Low" for a tool handling health data</mark> to prove the floor raises it to High.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="What testing caught"><li><span>No spinner while an assessment ran</span><span>Fixed before launch</span></li><li><span>AI tagged "high-risk" to say it didn't apply</span><span>Prompt and eval fixed</span></li></ul>
         </div>
+        <div class="qa">
+          <table>
+            <caption><span class="label">Release gate · edge cases</span></caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>The AI answers Low for a tool handling health data</td><td>Final rating High, with the floor reason shown</td><td><span class="st pass">Pass · eval case E7</span></td></tr>
+              <tr><td>The AI takes over 60 seconds</td><td>Stops, shows "Try again"; the tool stays saved</td><td><span class="st pass">Pass after a fix</span></td></tr>
+              <tr><td>The AI is down</td><td>"Assessment unavailable, your tool is saved, try again"</td><td><span class="st pass">Pass</span></td></tr>
+              <tr><td>Too little detail to judge</td><td>"Not enough information" and what to add, no rating</td><td><span class="st pass">Pass · eval case E6</span></td></tr>
+              <tr><td>Double-click on Assess</td><td>Nothing extra runs</td><td><span class="st pass">Pass</span></td></tr>
+              <tr><td>A user in company B asks for company A's tools</td><td>Nothing returned; A's data unchanged</td><td><span class="st pass">Pass · 21 database, 6 API</span></td></tr>
+              <tr><td>The AI cites a criterion not on the verified list</td><td>Treated as invalid output and retried once</td><td><span class="st pass">Pass · unit tests</span></td></tr>
+              <tr><td>A recommended control claims to remove a risk</td><td>The eval fails the release</td><td><span class="st pass">Pass · 0 found, Dec 15</span></td></tr>
+            </tbody>
+          </table>
+          <p class="src">Source: <a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener">test-results.md ↗</a></p>
+        </div>
       </div>
+
       <div class="grounded">
         <span class="label">v2 · Grounded in research</span>
         <div class="gtext">
           <p class="lead">Each v2 feature traces back to a published information systems finding.</p>
-          <p>For v2, I set out to make shadow AI visible instead of hidden, and added three things. Each tool is marked Approved, In use but not approved, or Requested, with the need it meets in the user's own words. High-risk tools come due for review after 90 days, Medium after 180 and Low after a year. A register insights strip shows how many tools are in use without approval, whether reviewers raise or lower the AI's rating, and which teams need AI-literacy training first.</p>
-          <p>Before building v2, I read the research and kept only findings I could check against the paper itself. One finding shaped a metric: experts weigh AI advice differently depending on its direction, so <mark>GovForge counts whether reviewers override the AI up or down</mark>.</p>
+          <ul class="pts">
+            <li><b>Shadow AI made visible:</b> each tool is Approved, In use but not approved, or Requested, with the need it meets in the user's own words.</li>
+            <li><b>Review due by risk:</b> High after 90 days, Medium after 180, Low after a year.</li>
+            <li><b>Register insights:</b> tools in use without approval, and which teams need AI-literacy training first. Because experts weigh AI advice differently by direction, <mark>GovForge counts whether reviewers override the AI up or down</mark>.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Each feature and the research behind it"><li><span>Register of tools</span><span>JSIS 2025</span></li><li><span>Shadow-AI status and need</span><span>JAIS 2025 · ISR 2026</span></li><li><span>Override with a reason</span><span>ISJ 2026</span></li><li><span>Override direction</span><span>ISR 2026</span></li><li><span>Review due by risk</span><span>JSIS 2025 · NIST</span></li><li><span>"Not a penalty" wording</span><span>ISR 2026</span></li></ul>
@@ -197,173 +317,370 @@
         </div>
         <p class="decision"><span class="label">What's next</span>Before building more, I plan 20-minute walkthroughs with six information systems professors whose papers back GovForge, one feature per meeting. Their feedback decides what goes into v3.</p>
       </div>
-      <div class="results"><span class="label">8 · Results: measured</span><ul><li>Live app with a try-it-yourself demo</li><li>122 automated tests and 0 under-ratings in the AI evaluation</li><li>18 decisions documented, each with the options I turned down</li></ul></div>
+
+      <div class="results"><span class="label">8 · Results: delivered and measured</span><ul><li>Delivered: a live app with a try-it-yourself demo</li><li>Measured: 133 unit tests on every pull request and 21 isolation checks before release</li><li>Measured: 0 under-ratings in the AI eval, at launch and on the Dec 15 rerun</li></ul></div>
       <div class="results"><span class="label">Not measured yet</span><ul><li>Whether IT leads would use it: no customer interviews yet</li><li>Time to a first assessment: a target, not a result</li><li>Time saved for reviewers: not claimed</li></ul></div>
-      <p class="team"><span class="label">The value I bring</span>I notice where a product could break the trust of the people relying on it, turn that risk into requirements engineers can build and test, and set the checks that prove it holds. GovForge went from a problem I cared about to a live product, with guardrails that keep the AI inside the rules.</p><p class="team"><span class="label">What I learned</span>I built before I tested with users. For v3, the walkthroughs come before the code.</p>
-      <div class="build"><div class="bhead"><span class="label">Product artifacts</span><p>The documents behind GovForge, on GitHub. All describe what's built.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/PRD.md" target="_blank" rel="noopener"><b>PRD</b><span>Problem statement, users, goals, scope, requirements, assumptions and open questions</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/tickets.md" target="_blank" rel="noopener"><b>User stories</b><span>Acceptance criteria, failure cases and a definition of done</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/architecture.md" target="_blank" rel="noopener"><b>System diagram</b><span>Browser, server, database and AI, and how data moves</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Release gate</b><span>Test scenarios, results and the bar for ready</span><em>↗</em></a></div></div>
-      <div class="build engb"><div class="bhead"><span class="label">For engineers</span><p>How GovForge is built, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>Decisions</b><span>18 records, each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/tech-spec-ai-assessment.md" target="_blank" rel="noopener"><b>AI tech spec</b><span>How an assessment runs, with every failure case</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/operations.md" target="_blank" rel="noopener"><b>Operations</b><span>Release checklist and 6 production issues, each with a prevention step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener"><b>Full repo</b><span>Code, tests and docs</span><em>↗</em></a></div></div>
-      <button class="nextcase" data-open="hakeacare">Next case: HakeaCare <span>→</span></button>
+      <p class="team"><span class="label">The value I bring</span>I notice where a product could break the trust of the people relying on it, turn that risk into requirements engineers can test, and set the checks that prove it holds.</p><p class="team"><span class="label">What I learned</span>I built before I tested with users. For v3, the walkthroughs come before the code.</p>
+      <div class="build"><div class="bhead"><span class="label">Product artifacts</span><p>The documents behind GovForge, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/PRD.md" target="_blank" rel="noopener"><b>PRD</b><span>Problem statement, users, goals, scope, requirements, assumptions and open questions</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/tickets.md" target="_blank" rel="noopener"><b>User stories</b><span>Acceptance criteria, failure cases and a definition of done</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/architecture.md" target="_blank" rel="noopener"><b>System diagram</b><span>Browser, server, database and AI, and how data moves</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Release gate</b><span>Test scenarios, results and the bar for ready</span><em>↗</em></a></div></div>
+      <div class="build engb"><div class="bhead"><span class="label">For engineers</span><p>How GovForge is built, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/tree/main/docs/decisions" target="_blank" rel="noopener"><b>Decisions</b><span>19 records, each with the options I turned down</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/tech-spec-ai-assessment.md" target="_blank" rel="noopener"><b>AI tech spec</b><span>How an assessment runs, with every failure case</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/operations.md" target="_blank" rel="noopener"><b>Operations</b><span>Release checklist and 6 production issues, each with a prevention step</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener"><b>Full repo</b><span>Code, tests and docs</span><em>↗</em></a></div></div>
+      <nav class="casenav" aria-label="More case studies"><button data-open="evident"><span class="label">← Previous</span>Evident R&amp;D</button><button data-close><span class="label">↑</span>All work</button><button data-open="hakeacare"><span class="label">Next →</span>HakeaCare</button></nav>
     </div>
 
-    <div class="story" id="s-hakeacare">
-      <div class="top"><span class="label">Disability care · NDIS · A KOTAI product · Oct – Dec 2026</span><button class="close">Close ↑</button></div>
-      <h3>HakeaCare</h3>
-      
+<!-- ================================================================ HAKEACARE -->
+    <div class="story" id="s-hakeacare" data-p="hakeacare">
+      <div class="casebar"><button class="back" data-close>← Back to all work</button><span class="label cpos">Case 2 of 3</span><span class="pn"><button data-open="govforge" aria-label="Previous case: GovForge">←</button><button data-open="evident" aria-label="Next case: Evident R&amp;D">→</button></span></div>
+      <span class="label meta">Disability care · NDIS · A KOTAI product · Oct – Dec 2026</span>
+      <h3 tabindex="-1">HakeaCare</h3>
+
+      <div class="stats" aria-label="HakeaCare at a glance">
+        <div class="stat"><b>6</b><span>support coordinator interviews against 6 hypotheses</span><em>Measured</em></div>
+        <div class="stat"><b>14</b><span>prioritized requirements, each with a "done when" test</span><em>Delivered</em></div>
+        <div class="stat"><b>2</b><span>release blockers found testing the Dec 15 staging build</span><em>Measured</em></div>
+        <div class="stat"><b>~5 h</b><span>saved per report, from one coordinator's estimate</span><em class="proj">Projected</em></div>
+      </div>
+
       <div class="intro3">
-        <div><span class="label">1 · Product overview</span><p>Every month, NDIS support coordinators chase progress notes from therapists and support workers, then write the reports the NDIS requires. HakeaCare requests the missing notes and drafts each report for the coordinator to check and sign. It's one product sold two ways: inside partner care platforms, and as a standalone app.</p></div>
-        <div><span class="label">My role and status</span><ul class="owned"><li>Product management intern: discovery, requirements, prototype reviews and release advice</li><li>Worked with KOTAI's product lead and its engineering team in India, who build the product and own the release call</li><li>Status: prototype on a staging site, not yet launched to customers</li></ul></div>
+        <div><span class="label">1 · Product overview</span>
+          <p class="explain"><b>For US readers:</b> the NDIS (National Disability Insurance Scheme) is Australia's government program that funds support for people with disability. Support coordinators help each participant use their plan and report on progress.</p>
+          <p>Every month, coordinators chase progress notes from therapists and support workers, then write the reports the NDIS requires. HakeaCare requests the missing notes and drafts each report for the coordinator to check and sign.</p>
+          <p>It's one product sold two ways: inside partner care platforms, and as a standalone app.</p>
+        </div>
+        <div><span class="label">My role and status</span><span class="badge proto">Prototype on staging · not launched</span><ul class="owned"><li><b>Mine:</b> discovery, requirements, prototype reviews and release advice, as product management intern</li><li><b>Team:</b> KOTAI's product lead decides scope and pricing; its engineering team in India builds and owns the release call</li></ul></div>
       </div>
       <div class="viewer slim" data-v="hakeacare"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
-      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">Coordinators were signing reports they couldn't change.</p><p class="md">Reviewing the code alongside the demo, I found that coordinators couldn't edit AI-drafted reports before signing them, and that changes after sign-off weren't tracked or shared with the participant.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The person who signs a report should control it.</p><p class="md">I proposed editable drafts with AI-written and human-edited text marked. The report locks once signed, and any later change creates a new version the participant is told about.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Proposed the checks that protect money, privacy and compliance before launch.</p><p class="md">After the standalone app and the partner integration merged into one codebase, I picked the 5 checks to automate first. The engineering team owns the final call.</p></div></div>
+      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">Coordinators were signing reports they couldn't change.</p><p class="md">Reviewing the code alongside the demo, I found that coordinators couldn't edit AI-drafted reports before signing, and that changes after sign-off weren't tracked or shared with the participant.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">The person who signs a report should control it.</p><p class="md">I proposed editable drafts with AI-written and human-edited text marked. The report locks once signed, and any later change creates a new version the participant is told about.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Proposed the checks that protect money, privacy and compliance.</p><p class="md">After the standalone app and the partner integration merged into one codebase, I picked the 5 checks to automate first. The engineering team owns the final call.</p></div></div>
+
       <div class="grounded">
         <span class="label">2 · Problem discovery</span>
         <div class="gtext">
           <p class="lead">Coordinators lose hours chasing notes, then more hours turning them into reports.</p>
-          <p>To understand the workflow before writing requirements, I benchmarked 6 competitors, then interviewed 6 support coordinators, from independent businesses and large providers, against 6 pass/fail hypotheses. Four themes came through: chasing notes is a top weekly time sink, writing the report hurts more than collecting the notes, <mark>they'd trust an AI draft only if every claim traces to its source note</mark>, and about half of their providers won't join a new platform, so notes have to arrive without a login.</p>
-          <p>I recognized that not every interview carried the same weight, so <mark>I ranked sessions by evidence</mark>: specific numbers and real examples counted for more than general praise, and one session was left out because the participant didn't seem credible.</p>
+          <p>I benchmarked 6 competitors, then interviewed 6 support coordinators, from independent businesses and large providers, against 6 pass/fail hypotheses. Four themes came through:</p>
+          <ul class="pts">
+            <li><b>Chasing notes</b> is a top weekly time sink: each note is chased several times, with a manual weekly check for gaps.</li>
+            <li><b>Writing the report</b> hurts more than collecting the notes: a reassessment report takes most of a working day.</li>
+            <li><b>Trust:</b> <mark>they'd trust an AI draft only if every claim traces to its source note</mark>.</li>
+            <li><b>Adoption:</b> about half their providers won't join a new platform, so notes have to arrive without a login.</li>
+          </ul>
+          <p class="evq"><span class="label">Evidence quality</span><mark>I ranked sessions by evidence</mark>: specific numbers and real examples counted as strong, positive but general answers as moderate or light. One session was excluded because the participant didn't seem credible, and none of its answers are used.</p>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Hypotheses and their results"><li><span>Chasing notes is a top time sink</span><span>Confirmed</span></li><li><span>Reports hurt more than collecting notes</span><span>Confirmed</span></li><li><span>An AI draft people sign is trusted</span><span>Only if traceable</span></li><li><span>Notes reach the platform</span><span>Only without a login</span></li><li><span>Notes show a change without a phone call</span><span>Unclear</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
         <span class="label">3 · Goals and success measures</span>
         <div class="gtext">
           <p class="lead">Less time per report, without losing trust in what's signed.</p>
-          <p>I defined the outcome to improve as the time a coordinator spends getting from scattered notes to a signed report. One coordinator estimated a reassessment report would drop from about 9 hours to about 4 with organized notes; I label that a projection from one interview, not a measured result. <mark>I set trust as the guardrail</mark>, because a faster report nobody trusts saves nothing.</p>
+          <ul class="pts">
+            <li><b>Outcome:</b> the time a coordinator spends getting from scattered notes to a signed report.</li>
+            <li><b>Projected, not measured:</b> one coordinator estimated a reassessment report would drop from about 9 hours to about 4 with organized notes. The pilot has to confirm it.</li>
+            <li><b>Guardrail:</b> <mark>trust</mark>, because a faster report nobody trusts saves nothing.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Success measures and whether each was measured"><li><span>Time per report, about 5 hours saved</span><span>Projected</span></li><li><span>Every report sentence traced to a note</span><span>Requirement</span></li><li><span>Every missing note chased from one view</span><span>Requirement</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
         <span class="label">4 · Requirements and technical context</span>
         <div class="gtext">
           <p class="lead">Research became 14 requirements, each with a "done when" test.</p>
-          <p><b>Requirement:</b> every sentence in an AI report links to its source note, and a sentence with no source blocks sign-off until it's edited or removed. <b>Done when:</b> every sentence in a sample report opens at least one source note.</p>
-          <p>I wrote some requirements for safety, not speed: the AI may never relabel an incident as normal behavior, and <mark>those report sections always need a person's review before sign-off</mark>.</p>
+          <ul class="pts">
+            <li><b>Traceability (R1, P1):</b> every sentence in an AI report links to its source note, and a sentence with no source blocks sign-off. <b>Done when</b> every sentence in a sample report opens at least one note.</li>
+            <li><b>Safety over speed (R4, P1):</b> the AI may never relabel an incident as normal behavior, and <mark>those report sections always need a person's review before sign-off</mark>.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Requirements by priority"><li><span>P1: decide whether coordinators trust the report</span><span>6</span></li><li><span>P2: fill evidence gaps</span><span>4</span></li><li><span>P3: later versions</span><span>4</span></li></ul>
         </div>
-        <p class="decision"><span class="label">Technical context</span>The standalone app and the partner integration, which syncs through webhooks and shared sign-in, now share one codebase. I identified that some requirements change the data underneath while others only change a screen, so <mark>I ordered the work by what it changes underneath</mark>. Shared shifts, where workers from two providers cover one shift, change the data model, so they go first. The three report requirements change the same screen, so I grouped them to ship together.</p>
+        <figure class="flow">
+          <span class="label">Data flow, with where each piece stands on Dec 15</span>
+          <div class="scroll">
+            <svg viewBox="0 0 960 360" role="img" aria-labelledby="hc-t hc-d">
+              <title id="hc-t">HakeaCare data flow</title>
+              <desc id="hc-d">Outside providers submit notes through a no-login email link, built and working on staging. The coordinator reviews and approves each note, also working. Notes feed an AI report draft, which is generated but came out empty on Dec 15, a release blocker. Sentence-level sources are partly built. The coordinator signs off and the report follows the participant, provider, upload order. A partner care platform connects through webhooks and shared sign-in. Proposed and not built: incident detection at note review, and four charge-once billing tests.</desc>
+              <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahd"/></marker></defs>
+              <rect class="box" x="10" y="40" width="170" height="70" rx="4"/><text class="n" x="24" y="66">Outside providers</text><text class="s" x="24" y="86">no-login email link</text><text class="s" x="24" y="100">7-day secure link</text>
+              <rect class="box" x="230" y="40" width="190" height="70" rx="4"/><text class="n" x="244" y="66">Coordinator review</text><text class="s" x="244" y="86">edit text and date,</text><text class="s" x="244" y="100">then approve the note</text>
+              <rect class="box gap" x="470" y="40" width="200" height="70" rx="4"/><text class="n" x="484" y="66">AI report draft</text><text class="s" x="484" y="86">generates, but empty:</text><text class="s gs" x="484" y="100">release blocker</text>
+              <rect class="box" x="720" y="40" width="230" height="70" rx="4"/><text class="n" x="734" y="66">Sign-off and upload</text><text class="s" x="734" y="86">participant, provider,</text><text class="s" x="734" y="100">then upload</text>
+              <rect class="box prop" x="230" y="170" width="190" height="70" rx="4"/><text class="n" x="244" y="196">Incident check</text><text class="s" x="244" y="216">AI flags, coordinator</text><text class="s" x="244" y="230">decides · proposed</text>
+              <rect class="box gap" x="470" y="170" width="200" height="70" rx="4"/><text class="n" x="484" y="196">Sentence sources</text><text class="s" x="484" y="216">tags exist; accuracy</text><text class="s gs" x="484" y="230">untested · partly built</text>
+              <rect class="box" x="10" y="170" width="170" height="70" rx="4"/><text class="n" x="24" y="196">Partner platform</text><text class="s" x="24" y="216">webhooks and</text><text class="s" x="24" y="230">shared sign-in</text>
+              <rect class="box" x="720" y="170" width="230" height="70" rx="4"/><text class="n" x="734" y="196">Raw note export</text><text class="s" x="734" y="216">every note with ID,</text><text class="s" x="734" y="230">date and support · built</text>
+              <rect class="box prop" x="470" y="290" width="480" height="56" rx="4"/><text class="n" x="484" y="314">Billing with 4 charge-once tests on every billing pull request</text><text class="s" x="484" y="333">proposed release gate, waiting on the engineers</text>
+              <path class="ln" d="M180 75H226" marker-end="url(#ah2)"/><path class="ln" d="M420 75H466" marker-end="url(#ah2)"/><path class="ln" d="M670 75H716" marker-end="url(#ah2)"/>
+              <path class="ln" d="M95 170V114" marker-end="url(#ah2)"/><path class="ln prop" d="M325 110V166" marker-end="url(#ah2)"/><path class="ln" d="M570 110V166"/>
+              <text class="t" x="186" y="66">NOTES</text><text class="t" x="424" y="66">APPROVED</text><text class="t" x="676" y="66">DRAFT</text><text class="t" x="102" y="150">SYNC</text>
+            </svg>
+          </div>
+          <figcaption class="key"><span><i></i>Built, working on staging</span><span><i class="gap"></i>Partly built or blocked</span><span><i class="prop"></i>Proposed, not built</span><span>Source: <a class="ul" href="docs/HakeaCare-staging-review.pdf" target="_blank" rel="noopener">staging review ↗</a></span></figcaption>
+        </figure>
+        <p class="decision"><span class="label">Technical context</span>The standalone app and the partner integration share one codebase. Some requirements change the data underneath and others only change a screen, so <mark>I ordered the work by what it changes underneath</mark>: shared shifts (two providers on one shift) change the data model and go first, and the three report requirements ship together.</p>
       </div>
+
       <div class="grounded">
         <span class="label">5 · Prioritization and trade-offs</span>
+        <div class="funnel" aria-label="How ideas became requirements"><div><b>8</b><span>candidate features</span></div><div><b>2</b><span>focus areas leadership adopted</span></div><div><b>14</b><span>requirements after interviews</span></div><div><b>6</b><span>P1, before the pilot</span></div></div>
         <div class="gtext">
           <p class="lead">Trust before features.</p>
-          <p>Before the interviews, I narrowed 8 ideas to 2: a pre-shift briefing and incident follow-through. I kept the ideas that fixed a gap before or after the note, where the main competitor was weak, and that made the product better for current users. I then checked five competitors and found none took an incident from flag to a recorded decision with a deadline, so <mark>I led with incident follow-through</mark>. Leadership adopted both as the core features the next day.</p>
-          <p><mark>The coordinator interviews then changed the priorities.</mark> I moved chasing missing notes up to P1, using one coordinator's own tracking spreadsheet as the spec. Six requirements decide whether coordinators will trust the AI report, so I placed them before the pilot. I also protected four features coordinators praised without being asked from scope cuts: no-login note capture, one home for everything that needs attention, incidents sorted by severity, and the AI report with sign-off.</p>
-          <p>I deferred integrations with other case management systems and note capture from messaging apps to later versions, because only one or two coordinators raised them, in the sessions with the lightest evidence.</p>
+          <ul class="pts">
+            <li><b>8 ideas to 2:</b> I kept ideas that fixed a gap before or after the note, where the main competitor was weak, and that helped current users. That left a pre-shift briefing and incident follow-through.</li>
+            <li><b>Led with incidents:</b> none of five competitors I checked took an incident from flag to a recorded decision with a deadline, so <mark>I led with incident follow-through</mark>. Leadership adopted both the next day.</li>
+            <li><b>Interviews reset priorities:</b> <mark>chasing missing notes moved up to P1</mark>, using one coordinator's own tracking spreadsheet as the spec.</li>
+            <li><b>Protected from cuts:</b> no-login note capture, one home for what needs attention, incidents by severity, and the AI report with sign-off.</li>
+            <li><b>Deferred:</b> other case systems and messaging-app capture, raised only in the lightest-evidence sessions.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="What happened to each feature"><li><span>Incident follow-through</span><span>Adopted, led with</span></li><li><span>Pre-shift briefing</span><span>Adopted</span></li><li><span>Chasing missing notes</span><span>Moved up to P1</span></li><li><span>Other case systems, messaging apps</span><span>Deferred</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
         <span class="label">6 · Execution and collaboration</span>
         <div class="gtext">
           <p class="lead">I turned research and reviews into work the engineering team in India could pick up directly.</p>
-          <p>To make the handoff clean, I answered the engineers' 16-question gap analysis and wrote a 12-item build checklist. I then reviewed each build in rounds: <mark>I clicked through every flow as each role, then read the code to confirm what was really built.</mark> I sent every finding with a fix, a "done when" test, a priority and a status column for the engineers to update, plus the questions only they could answer.</p>
-          <p>I also ran release management in the team's development channel, where I posted the release gates. I kept decision rights clear: the product lead decided scope and pricing, and the engineers decided how to build.</p>
+          <ul class="pts">
+            <li><b>Clean handoff:</b> I answered the engineers' 16-question gap analysis and wrote a 12-item build checklist.</li>
+            <li><b>Review rounds:</b> <mark>I clicked through every flow as each role, then read the code to confirm what was really built.</mark></li>
+            <li><b>Actionable findings:</b> each one went out with a fix, a "done when" test, a priority, a status column and the questions only the engineers could answer.</li>
+            <li><b>Decision rights:</b> I ran release management in the team's development channel; the product lead decided scope and pricing, and the engineers decided how to build.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Review rounds"><li><span>Round 1 · partner integration</span><span>Nov 27</span></li><li><span>Round 2 · standalone app, who controls the data</span><span>Nov 30</span></li><li><span>Round 3 · release gates</span><span>Dec 7</span></li><li><span>Round 4 · staging build against the 14 requirements</span><span>Dec 15</span></li></ul>
         </div>
         <figure class="decision quote"><span class="label">From the lead developer</span><blockquote><p>&ldquo;You picked things up very quickly and understood the questions right away. You also helped us a lot in finding gaps and making the requirements more mature.&rdquo;</p></blockquote><figcaption>Parth Rupareliya, lead developer, HakeaCare · Dec 14, 2026</figcaption></figure>
       </div>
+
       <div class="grounded">
         <span class="label">7 · Testing and validation</span>
         <div class="gtext">
           <p class="lead">I test what was built against what coordinators asked for, before anyone calls it ready.</p>
-          <p>On Dec 15, I tested the staging build against all 14 requirements, as a coordinator and as two providers, in Chrome and Safari. The no-login note route worked end to end, and reports now generate. I identified two release blockers: coordinators couldn't add their own notes on new supports, and AI report drafts came out empty. <mark>Together they stop the core flow from note to signed report.</mark> I wrote each finding as a ticket with steps, expected and actual results and a "done when" test, plus seven yes/no questions the engineers could answer from the code.</p>
-          <p>I also wrote a test plan that checks the staging app against its own privacy, terms and security pages, so the app keeps the promises they make. On the research side, the team decided to redo the validation interviews with more credible participants before the pilot.</p>
+          <ul class="pts">
+            <li><b>Dec 15 staging test:</b> all 14 requirements, as a coordinator and as two providers, in Chrome and Safari.</li>
+            <li><b>Two release blockers:</b> coordinators couldn't add their own notes on new supports, and AI drafts came out empty. <mark>Together they stop the core flow from note to signed report.</mark></li>
+            <li><b>Handed over:</b> each finding as a ticket with steps, expected and actual results and a "done when" test, plus seven yes/no questions for the engineers.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Status of the 14 requirements in the Dec 15 staging build"><li><span>Built</span><span>1</span></li><li><span>Partly built</span><span>3</span></li><li><span>Not built yet</span><span>3</span></li><li><span>Blocked by the 2 release blockers</span><span>4</span></li><li><span>Not checked yet, planned for later</span><span>3</span></li></ul>
         </div>
-        <p class="decision"><span class="label">Incident detection</span>The test showed that the feature I led with wasn't working yet: a provider note describing an injury passed review and approval without becoming an incident. Coordinators called incidents the thing they can't afford to miss, and asked that the AI never decide on its own whether something is behavior or an incident. So <mark>I proposed that the AI suggests and the coordinator decides</mark>: the review flags a possible incident and highlights the sentence it found, and the note can't be approved until the coordinator classifies it as no harm, minor injury or serious injury. A minor or serious injury creates an incident record, already filled in with what happened and who was told.</p>
-        <p class="decision"><span class="label">Release gates</span>For launch, I proposed 5 checks to run on every pull request, chosen by one rule: automate anything with a right answer, starting with money, privacy and compliance, and leave wording and looks to a person. The five: the bill is right, a payment charges once, records survive an unpaid account, coordinators see only their own participants, and the partner integration still works. I held ten more checks for the next round. I then turned "a payment charges once" into four Given/When/Then tests, one for each way a double charge can happen: a double click, a retry after a timeout, an automatic retry plus a manual payment, and a duplicate payment message from Stripe. <mark>I proposed that all four must pass before any billing change merges</mark>, and asked the engineers which already exist.</p>
+        <div class="qa">
+          <table>
+            <caption><span class="label">Staging QA and release gates · Dec 15</span></caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>A provider sends a note through the no-login link</td><td>The coordinator can review, edit and approve it</td><td><span class="st pass">Pass</span></td></tr>
+              <tr><td>A coordinator adds their own note on a new support</td><td>The note saves</td><td><span class="st fail">Release blocker</span></td></tr>
+              <tr><td>Generate an AI report draft for a period with notes</td><td>A draft filled from that period's notes</td><td><span class="st fail">Release blocker: empty</span></td></tr>
+              <tr><td>A provider note describes an injury</td><td>It becomes an incident</td><td><span class="st fail">Fail · fix proposed</span></td></tr>
+              <tr><td>Two providers cover one shift</td><td>Notes linked, hours counted once, conflicts flagged</td><td><span class="st open">Not built yet</span></td></tr>
+              <tr><td>Export raw notes</td><td>Every note in the period with its ID, date and support</td><td><span class="st pass">Pass</span></td></tr>
+              <tr><td>The owner clicks Pay twice within 1 second</td><td>Exactly 1 charge and 1 invoice</td><td><span class="st open">Proposed test</span></td></tr>
+              <tr><td>The payment provider sends the same "succeeded" event twice</td><td>No second invoice; plan dates move once</td><td><span class="st open">Proposed test</span></td></tr>
+            </tbody>
+          </table>
+          <p class="src">Sources: <a class="ul" href="docs/HakeaCare-staging-review.pdf" target="_blank" rel="noopener">staging review ↗</a> · <a class="ul" href="docs/HakeaCare-charge-once-tests.pdf" target="_blank" rel="noopener">charge-once tests ↗</a></p>
+        </div>
+        <div class="gwt">
+          <div class="ghead"><span class="label">Proposed requirement · incident detection at note review</span><span class="badge prop">Proposed Dec 15</span></div>
+          <p class="sline">Coordinators called incidents "the stuff I can't afford to miss," and asked that the AI never decide on its own. So <mark>the AI suggests and the coordinator decides</mark>.</p>
+          <ol>
+            <li><span class="k">Given</span><span>a provider note says the participant hit her own arm twice and left a small red mark</span></li>
+            <li><span class="k">When</span><span>the coordinator opens the note for review</span></li>
+            <li><span class="k">Then</span><span>a "Possible incident" flag shows, highlighting the sentence it found</span></li>
+            <li><span class="k">And</span><span>"Approve and add note" stays disabled until the coordinator picks no harm, minor injury or serious injury</span></li>
+            <li><span class="k">And</span><span>a minor or serious injury creates an incident record, already filled in with what happened and who was told</span></li>
+          </ol>
+        </div>
+        <p class="decision"><span class="label">Release gates</span>I proposed 5 checks to run on every pull request, by one rule: <mark>automate anything with a right answer, starting with money, privacy and compliance</mark>, and leave wording and looks to a person. I then turned "a payment charges once" into four Given/When/Then tests, one for each way a double charge can happen.</p>
       </div>
-      <div class="results"><span class="label">8 · Results: where each piece stands</span><ul><li>Approved: leadership adopted 2 core features I chose from 8 ideas, and the split into a standalone app and a platform version</li><li>Recommended: 14 prioritized requirements and 5 release gates, now with the engineering team</li><li>Built: a prototype on a staging site, not yet launched to customers</li><li>Tested: the Dec 15 staging build against all 14 requirements, finding 2 release blockers and a gap in incident safety, now with the engineering team</li><li>Proposed: incident detection at note review, and 4 charge-once tests for every billing pull request (Dec 15, under review)</li></ul></div>
-      <div class="results"><span class="label">Not measured yet</span><ul><li>Time saved per report: about 5 hours, projected from one coordinator</li><li>Whether coordinators trust the AI drafts: needs the pilot</li></ul></div>
+
+      <div class="results"><span class="label">8 · Results: where each piece stands</span><ul><li>Approved: leadership adopted 2 core features I chose from 8 ideas, and the split into a standalone app and a platform version</li><li>Recommended: 14 prioritized requirements and 5 release gates, now with the engineering team</li><li>Built on staging: a prototype, not yet launched to customers</li><li>Tested: the Dec 15 staging build against all 14 requirements, finding 2 release blockers and a gap in incident safety</li><li>Proposed: incident detection at note review, and 4 charge-once tests for every billing pull request (under review)</li></ul></div>
+      <div class="results"><span class="label">Not measured yet</span><ul><li>Time saved per report: about 5 hours, projected from one coordinator's estimate, pending the pilot</li><li>Whether coordinators trust the AI drafts: needs the pilot</li></ul></div>
       <p class="team"><span class="label">The value I bring</span>I turn customer research and code reviews into specs an offshore engineering team can act on directly.</p><p class="team"><span class="label">What I learned</span>Strong-sounding interviews aren't all strong evidence. Ranking sessions by evidence changed which requirements came first.</p>
-      <div class="build"><div class="bhead"><span class="label">Documents I wrote for the team</span><p>Sanitized versions, shared with KOTAI's okay.</p></div><div class="cards c4"><a class="card" href="docs/HakeaCare-research-to-requirements.pdf" target="_blank" rel="noopener"><b>Research to requirements</b><span>Hypothesis results, 14 requirements and "done when" tests for engineering</span><em>↗</em></a><a class="card" href="docs/HakeaCare-release-gates.pdf" target="_blank" rel="noopener"><b>Release gates</b><span>The 5 checks to automate before production, and how I chose them</span><em>↗</em></a><a class="card" href="docs/HakeaCare-charge-once-tests.pdf" target="_blank" rel="noopener"><b>Charge-once tests</b><span>One release gate turned into 4 Given/When/Then tests, one for each way a double charge can happen</span><em>↗</em></a><a class="card" href="docs/HakeaCare-staging-review.pdf" target="_blank" rel="noopener"><b>Staging review</b><span>The Dec 15 build tested against all 14 requirements, plus my incident detection proposal</span><em>↗</em></a></div></div>
-      
-      <button class="nextcase" data-open="evident">Next case: Evident R&amp;D <span>→</span></button>
+      <div class="build"><div class="bhead"><span class="label">Documents I wrote for the team</span><p>Sanitized versions, shared with KOTAI's okay.</p></div><div class="cards c4"><a class="card" href="docs/HakeaCare-research-to-requirements.pdf" target="_blank" rel="noopener"><b>Research to requirements</b><span>Hypothesis results, 14 requirements and "done when" tests for engineering</span><em>↗</em></a><a class="card" href="docs/HakeaCare-release-gates.pdf" target="_blank" rel="noopener"><b>Release gates</b><span>The 5 checks to automate before production, and how I chose them</span><em>↗</em></a><a class="card" href="docs/HakeaCare-charge-once-tests.pdf" target="_blank" rel="noopener"><b>Charge-once tests</b><span>One release gate turned into 4 Given/When/Then tests</span><em>↗</em></a><a class="card" href="docs/HakeaCare-staging-review.pdf" target="_blank" rel="noopener"><b>Staging review</b><span>The Dec 15 build tested against all 14 requirements, plus my incident detection proposal</span><em>↗</em></a></div></div>
+      <nav class="casenav" aria-label="More case studies"><button data-open="govforge"><span class="label">← Previous</span>GovForge</button><button data-close><span class="label">↑</span>All work</button><button data-open="evident"><span class="label">Next →</span>Evident R&amp;D</button></nav>
     </div>
 
-    <div class="story" id="s-evident">
-      <div class="top"><span class="label">R&amp;D tax incentives · A KOTAI product · Nov – Dec 2026</span><button class="close">Close ↑</button></div>
-      <h3>Evident R&amp;D</h3>
-      
+<!-- ================================================================ EVIDENT -->
+    <div class="story" id="s-evident" data-p="evident">
+      <div class="casebar"><button class="back" data-close>← Back to all work</button><span class="label cpos">Case 3 of 3</span><span class="pn"><button data-open="hakeacare" aria-label="Previous case: HakeaCare">←</button><button data-open="govforge" aria-label="Next case: GovForge">→</button></span></div>
+      <span class="label meta">R&amp;D tax incentives · A KOTAI product · Nov – Dec 2026</span>
+      <h3 tabindex="-1">Evident R&amp;D</h3>
+
+      <div class="stats" aria-label="Evident R&amp;D at a glance">
+        <div class="stat"><b>8</b><span>product promises traced from the screen into the code</span><em>Measured</em></div>
+        <div class="stat"><b>5</b><span>needed a fix, 4 of them before the next prototype</span><em>Measured</em></div>
+        <div class="stat"><b>3</b><span>launch gates, each with a pass/fail test</span><em class="tgt">Target</em></div>
+        <div class="stat"><b>66</b><span>server-side permission checks in the role gate</span><em class="tgt">Target</em></div>
+      </div>
+
       <div class="intro3">
-        <div><span class="label">1 · Product overview</span><p>Australia's R&amp;D Tax Incentive refunds part of what companies spend on genuine experiments, but only with proof recorded at the time. Evident R&amp;D collects that evidence from Jira, GitHub and Slack while the work happens. It has two sides: the company that claims, and the tax agent who prepares the claim.</p></div>
-        <div><span class="label">My role and status</span><ul class="owned"><li>Product management intern: research for v2 with tax advisers, a review of the prototype against its code, and prioritized requirements</li><li>Built the landing page for the validation phase</li><li>KOTAI's engineers build the connectors and own the fixes</li><li>Status: clickable prototype in validation, not launched</li></ul></div>
+        <div><span class="label">1 · Product overview</span>
+          <p>Australia's R&amp;D Tax Incentive refunds part of what companies spend on genuine experiments, but only with proof recorded at the time.</p>
+          <p>Evident R&amp;D collects that evidence from Jira, GitHub and Slack while the work happens. It has two sides: the company that claims, and the tax agent who prepares the claim.</p>
+        </div>
+        <div><span class="label">My role and status</span><span class="badge proto">Clickable prototype · in validation</span><ul class="owned"><li><b>Mine:</b> research for v2 with tax advisers, a review of the prototype against its code, and prioritized requirements</li><li><b>Also mine:</b> the landing page for the validation phase</li><li><b>Engineering:</b> KOTAI's engineers build the connectors and own the fixes</li></ul></div>
       </div>
       <div class="viewer slim" data-v="evident"><div class="frame"></div><div class="ctl"><span class="ct"></span><span class="vd"></span></div></div>
-      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">The prototype was promising things its code didn't do.</p><p class="md">Reviewing the prototype against its code, I traced 8 promises. One said connected tools were read-only, but a feature wrote back. Another showed every company the same 43.5% tax offset, whatever its turnover.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">Every finding became a decision the team could make in one meeting.</p><p class="md">I turned each finding into a "must," a "done when" test and the one question only the team could answer.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Defined what must be true before real customer data goes in.</p><p class="md">3 launch gates: every role permission checked on the server (66 checks), support access that expires after 24 hours and is logged, and card details entered only in Stripe's own form.</p></div></div>
+      <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">The prototype promised things its code didn't do.</p><p class="md">I traced 8 promises. One said connected tools were read-only, but a feature wrote back. Another showed every company the same 43.5% tax offset, whatever its turnover.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">Every finding became a decision the team could make in one meeting.</p><p class="md">I turned each finding into a "must," a "done when" test and the one question only the team could answer.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Defined what must be true before real customer data goes in.</p><p class="md">3 launch gates: every role permission checked on the server, support access that expires and is logged, and card details entered only in the payment provider's form.</p></div></div>
+
       <div class="grounded">
         <span class="label">2 · Problem discovery</span>
         <div class="gtext">
           <p class="lead">The first adviser interview changed the question.</p>
-          <p>The product's bet is that evidence is easier to defend when it's collected as the work happens, not rebuilt at claim time. The prototype answered "where's the evidence?" The first tax adviser interview reframed the problem as "which sources count as evidence?", because an adviser has to defend every claim.</p>
-          <p>Before more interviews, I set a rule to keep v2 from growing on anecdotes: <mark>a feature ships only if 3 or more advisers ask for it, or if it prevents a compliance error.</mark></p>
+          <ul class="pts">
+            <li><b>The product's bet:</b> evidence is easier to defend when it's collected as the work happens, not rebuilt at claim time.</li>
+            <li><b>The reframe:</b> the prototype answered "where's the evidence?" The first tax adviser asked "which sources count as evidence?", because an adviser has to defend every claim.</li>
+            <li><b>A rule against anecdotes:</b> <mark>a v2 feature ships only if 3 or more advisers ask for it, or if it prevents a compliance error.</mark></li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Who the product serves"><li><span>Company: records the work</span><span>Claims</span></li><li><span>Tax agent: checks the evidence</span><span>Prepares the claim</span></li></ul>
         </div>
       </div>
+
       <div class="grounded">
-        <span class="label">3 · Requirements and technical context</span>
+        <span class="label">3 · Goals and success measures</span>
+        <div class="gtext">
+          <p class="lead">Claims that hold up, without losing the customer's trust along the way.</p>
+          <ul class="pts">
+            <li><b>Goal, lower claim-defense risk:</b> every piece of evidence is dated at the time of the work, so a claim can be defended if it's reviewed.</li>
+            <li><b>Guardrail, no compliance errors:</b> figures the customer sees follow their own data, so a large company is never shown a refundable offset it can't get.</li>
+            <li><b>Guardrail, trust:</b> the app writes only what customers allowed.</li>
+          </ul>
+        </div>
+        <div class="gside">
+          <ul class="floorlist" aria-label="Goals and their status"><li><span>No back-dated or back-filled evidence</span><span>Works in prototype</span></li><li><span>Offset estimate follows turnover</span><span>Target</span></li><li><span>Writes match the permissions asked for</span><span>Target</span></li><li><span>Advisers save time</span><span>In validation</span></li></ul>
+        </div>
+      </div>
+
+      <div class="grounded">
+        <span class="label">4 · Requirements and technical context</span>
         <div class="gtext">
           <p class="lead">It connects to the tools where the work already happens.</p>
-          <p>Evident reads from Jira, GitHub, Slack and Confluence because the incentive expects records made at the time of the work, not rebuilt at claim time. In my review, I confirmed the prototype already rejects a hypothesis dated after the work started and won't let missing evidence be back-filled with today's date.</p>
-          <p>I identified that connecting means customers grant access through each tool's permission screen, which makes the permissions part of the product's promise. I wrote the requirement to match. <b>Requirement:</b> the app's writes match the permissions it asks for. <b>Done when:</b> given any connector, when its permission popup shows, then it lists every write the app makes, or the app makes none.</p>
+          <ul class="pts">
+            <li><b>Why connectors:</b> the incentive expects records made at the time of the work, so Evident reads from Jira, GitHub, Slack and Confluence.</li>
+            <li><b>Already right:</b> the prototype rejects a hypothesis dated after the work started and won't back-fill missing evidence with today's date.</li>
+            <li><b>Permissions are a promise:</b> customers grant access through each tool's permission screen, so what that screen says is part of the product.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Rules the evidence must follow"><li><span>A record dated after the work started</span><span>Rejected</span></li><li><span>Missing evidence back-filled with today's date</span><span>Blocked</span></li><li><span>The app writes only what customers allowed</span><span>Requirement</span></li></ul>
         </div>
+        <figure class="flow">
+          <span class="label">Integration and permission data flow</span>
+          <div class="scroll">
+            <svg viewBox="0 0 960 380" role="img" aria-labelledby="ev-t ev-d">
+              <title id="ev-t">Evident R&amp;D integration and permission diagram</title>
+              <desc id="ev-d">Jira, GitHub, Slack and Confluence connect through each tool's permission screen, which promises no write access of any kind. Evidence flows into Evident R&amp;D's dated evidence store, which feeds the company view and the tax agent view, and a claim report that locks once submitted. The gap: saving New knowledge writes back to Confluence, which the permission screen doesn't mention. Three launch gates are proposed and not built: role permissions checked on the server, support access that expires after 24 hours and is logged, and card details only in the payment provider's hosted form.</desc>
+              <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahd"/></marker><marker id="ah3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahg"/></marker></defs>
+              <rect class="box" x="10" y="20" width="130" height="40" rx="4"/><text class="n" x="24" y="45">Jira</text>
+              <rect class="box" x="10" y="70" width="130" height="40" rx="4"/><text class="n" x="24" y="95">GitHub</text>
+              <rect class="box" x="10" y="120" width="130" height="40" rx="4"/><text class="n" x="24" y="145">Slack</text>
+              <rect class="box gap" x="10" y="170" width="130" height="40" rx="4"/><text class="n" x="24" y="195">Confluence</text>
+              <rect class="box" x="190" y="60" width="180" height="110" rx="4"/><text class="n" x="204" y="88">Permission screen</text><text class="s" x="204" y="110">customers grant access</text><text class="s" x="204" y="126">promise: "no write</text><text class="s" x="204" y="142">access of any kind"</text>
+              <rect class="box core" x="420" y="60" width="190" height="110" rx="4"/><text class="n" x="434" y="88">Evident R&amp;D</text><text class="s" x="434" y="110">evidence dated at the</text><text class="s" x="434" y="126">time of the work;</text><text class="s" x="434" y="142">no back-fill</text>
+              <rect class="box" x="660" y="20" width="290" height="56" rx="4"/><text class="n" x="674" y="44">Company view</text><text class="s" x="674" y="63">claim readiness, offset estimate</text>
+              <rect class="box" x="660" y="90" width="290" height="56" rx="4"/><text class="n" x="674" y="114">Tax agent view</text><text class="s" x="674" y="133">client portfolio, checks the evidence</text>
+              <rect class="box" x="660" y="160" width="290" height="56" rx="4"/><text class="n" x="674" y="184">Claim report</text><text class="s" x="674" y="203">pre-lodgement checks; locks on submit</text>
+              <rect class="box prop" x="10" y="300" width="300" height="56" rx="4"/><text class="n" x="24" y="324">Roles checked on the server</text><text class="s" x="24" y="343">11 permissions × 6 roles = 66 tests</text>
+              <rect class="box prop" x="330" y="300" width="300" height="56" rx="4"/><text class="n" x="344" y="324">Support access</text><text class="s" x="344" y="343">expires after 24 hours, every view logged</text>
+              <rect class="box prop" x="650" y="300" width="300" height="56" rx="4"/><text class="n" x="664" y="324">Card details</text><text class="s" x="664" y="343">hosted fields only, never on Evident's servers</text>
+              <path class="ln" d="M140 40H165V100H186" marker-end="url(#ah3)"/><path class="ln" d="M140 90H165"/><path class="ln" d="M140 140H165V110"/><path class="ln" d="M140 180H165V140"/>
+              <path class="ln" d="M370 115H416" marker-end="url(#ah3)"/>
+              <path class="ln" d="M610 90H635V48H656" marker-end="url(#ah3)"/><path class="ln" d="M635 90V118H656" marker-end="url(#ah3)"/><path class="ln" d="M635 118V188H656" marker-end="url(#ah3)"/>
+              <path class="ln gap" d="M515 170V250H75V214" marker-end="url(#ah3g)"/>
+              <text class="t gt" x="186" y="244">GAP: "SAVE NEW KNOWLEDGE" POSTS TO CONFLUENCE · NOT ON THE PERMISSION SCREEN</text>
+              <text class="t" x="10" y="290">LAUNCH GATES · PROPOSED, NOT BUILT</text>
+            </svg>
+          </div>
+          <figcaption class="key"><span><i></i>In the clickable prototype</span><span><i class="gap"></i>Gap I found in the code</span><span><i class="prop"></i>Launch gate, not built</span><span>Source: <a class="ul" href="docs/Evident-RD-prototype-review.pdf" target="_blank" rel="noopener">prototype review ↗</a></span></figcaption>
+        </figure>
+        <div class="gwt">
+          <div class="ghead"><span class="label">Requirements I wrote · P0</span><span class="badge prop">With the engineering team</span></div>
+          <p class="sline"><b>Must:</b> the app's writes match the permissions it asks for.</p>
+          <ol>
+            <li><span class="k">Given</span><span>any connector</span></li>
+            <li><span class="k">When</span><span>its permission popup shows</span></li>
+            <li><span class="k">Then</span><span>it lists every write the app makes, or the app makes none</span></li>
+          </ol>
+          <p class="sline"><b>Must:</b> the offset estimate and type follow the company's turnover.</p>
+          <ol>
+            <li><span class="k">Given</span><span>turnover of $20m or more</span></li>
+            <li><span class="k">When</span><span>Overview or the report loads</span></li>
+            <li><span class="k">Then</span><span>no 43.5% figure shows, and the text says the tax agent confirms the rate</span></li>
+          </ol>
+        </div>
       </div>
+
       <div class="grounded">
-        <span class="label">4 · Prioritization and trade-offs</span>
+        <span class="label">5 · Prioritization and trade-offs</span>
         <div class="gtext">
           <p class="lead">Fix now what affects money, privacy or what customers are told.</p>
-          <p>I sorted the 8 promises by what a miss would cost: <mark>4 had to be fixed before the next prototype</mark>, 1 could wait, and 3 were fine for a demo but had to be built before real customers. Splitting them that way kept the next prototype honest without loading launch work onto it.</p>
+          <ul class="pts">
+            <li><b>Sorted by the cost of a miss:</b> <mark>4 had to be fixed before the next prototype</mark>, 1 could wait, and 3 were fine for a demo but must be built before real customers.</li>
+            <li><b>Why split it:</b> the next prototype stays honest without carrying launch work.</li>
+          </ul>
         </div>
         <div class="gside">
           <ul class="floorlist" aria-label="Findings by priority"><li><span>Before the next prototype</span><span>4</span></li><li><span>When convenient</span><span>1</span></li><li><span>Before real customers</span><span>3 gates</span></li></ul>
         </div>
-        <p class="decision"><span class="label">Decision I left to the team</span>For each urgent finding, I named the one decision only the team could make, instead of making it for them. For the write access: <mark>keep the Confluence write and ask customers for write permission openly, or drop it.</mark> Either is fine. A write the customer never agreed to isn't.</p>
       </div>
+
       <div class="grounded">
-        <span class="label">5 · Execution and collaboration</span>
+        <span class="label">6 · Execution and collaboration</span>
         <div class="gtext">
           <p class="lead">How I found the read-only gap, and what I did with it.</p>
-          <p>I read the connect screen's promise, "no write access of any kind," then followed each save action into the code and found that saving a new piece of knowledge posted it to Confluence. That mattered because customers grant access based on that promise, and a tax product that writes without asking loses the trust it sells.</p>
-          <p>I wrote it up with the evidence, the "must," a testable "done when" and the open decision, phrased as a question in case it was already planned, and sent the review to the engineering team ahead of their meeting. <mark>The investigation and the requirements were mine; the decision and the build belong to the engineers.</mark></p>
         </div>
-        <div class="gside">
-          <ul class="floorlist" aria-label="Each finding as sent to engineering"><li><span>Finding and evidence</span><span>What I saw</span></li><li><span>Must</span><span>The requirement</span></li><li><span>Done when</span><span>A Given/When/Then test</span></li><li><span>Decision needed</span><span>The team's call</span></li></ul>
-        </div>
+        <ol class="trace" aria-label="From promise to decision">
+          <li><span class="label">The promise</span><p>The connect screen said "no write access of any kind."</p></li>
+          <li><span class="label">The code</span><p>I followed each save action into the code: saving New knowledge posted it to Confluence.</p></li>
+          <li><span class="label">Why it matters</span><p>Customers grant access on that promise. <mark>A tax product that writes without asking loses the trust it sells.</mark></p></li>
+          <li><span class="label">The requirement</span><p>A "must" and a Given/When/Then test (above), phrased as a question in case it was already planned.</p></li>
+          <li><span class="label">The open decision</span><p>Keep the write and ask for write permission openly, or drop it. Sent to engineering before their meeting.</p></li>
+        </ol>
+        <p class="decision"><span class="label">Decision boundaries</span>For each urgent finding, I named the one decision only the team could make, instead of making it for them. <mark>The investigation and the requirements were mine; the decision and the build belong to the engineers.</mark></p>
       </div>
+
       <div class="grounded">
-        <span class="label">6 · Testing and validation</span>
+        <span class="label">7 · Testing and validation</span>
         <div class="gtext">
           <p class="lead">Three gates must pass before real customer data goes in.</p>
-          <p>I defined three gates for real customer data. Every cell of the access grid, 11 permissions by 6 roles, becomes a server-side test: 66 checks. Support access is denied 24 hours after approval, and every staff view is in the audit log. Card numbers go into Stripe's hosted fields and never reach Evident's servers.</p>
-          <p>I also recorded what already works, so nobody rebuilds it: business numbers checked with the real checksum and a report that locks once the claim is submitted.</p>
+          <p>I also recorded what already works, so nobody rebuilds it.</p>
         </div>
         <div class="gside">
-          <ul class="floorlist" aria-label="Launch gates"><li><span>Role permissions on the server</span><span>66 checks</span></li><li><span>Support access expires and is logged</span><span>24 hours</span></li><li><span>Card details only in Stripe's form</span><span>Hosted fields</span></li></ul>
+          <ul class="floorlist" aria-label="Launch gates"><li><span>Role permissions on the server</span><span>66 checks</span></li><li><span>Support access expires and is logged</span><span>24 hours</span></li><li><span>Card details only in the provider's form</span><span>Hosted fields</span></li></ul>
+        </div>
+        <div class="qa">
+          <table>
+            <caption><span class="label">Prototype review · edge cases and launch gates</span></caption>
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Expected behavior</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>A hypothesis dated after the work started</td><td>Rejected</td><td><span class="st pass">Works</span></td></tr>
+              <tr><td>Missing evidence back-filled with today's date</td><td>Blocked</td><td><span class="st pass">Works</span></td></tr>
+              <tr><td>A business number (ABN) is entered</td><td>Checked with the real checksum</td><td><span class="st pass">Works</span></td></tr>
+              <tr><td>The claim is submitted</td><td>The report locks</td><td><span class="st pass">Works</span></td></tr>
+              <tr><td>A connector's permission popup shows</td><td>It lists every write the app makes</td><td><span class="st fail">Gap · decision open</span></td></tr>
+              <tr><td>Company turnover is $20m or more</td><td>No 43.5% refundable figure</td><td><span class="st fail">Gap · P0</span></td></tr>
+              <tr><td>Any of 11 permissions for any of 6 roles</td><td>Enforced on the server, not by hiding pages</td><td><span class="st open">Launch gate</span></td></tr>
+              <tr><td>Support access, 24 hours after approval</td><td>Denied, and every staff view logged</td><td><span class="st open">Launch gate</span></td></tr>
+            </tbody>
+          </table>
+          <p class="src">Source: <a class="ul" href="docs/Evident-RD-prototype-review.pdf" target="_blank" rel="noopener">prototype review ↗</a></p>
         </div>
       </div>
-      <div class="results"><span class="label">7 · Results: where each piece stands</span><ul><li>Measured: 8 promises checked, 5 needed fixing</li><li>Recommended: 4 urgent fixes and 3 launch gates, each with a test, now with the engineering team</li><li>Set: the v2 feature rule, before the next adviser interviews</li></ul></div>
+
+      <div class="results"><span class="label">8 · Results: where each piece stands</span><ul><li>Measured: 8 promises checked, 5 needed fixing</li><li>Recommended: 4 urgent fixes and 3 launch gates, each with a test, now with the engineering team</li><li>Set: the v2 feature rule, before the next adviser interviews</li></ul></div>
       <div class="results"><span class="label">Not measured yet</span><ul><li>Whether advisers save time: needs the validation interviews</li></ul></div>
       <p class="team"><span class="label">The value I bring</span>I find where the product and the code disagree before a customer does.</p>
       <div class="build"><div class="bhead"><span class="label">Document I wrote for the team</span><p>Sanitized version, shared with KOTAI's okay.</p></div><div class="cards c4"><a class="card" href="docs/Evident-RD-prototype-review.pdf" target="_blank" rel="noopener"><b>Prototype review</b><span>8 promises traced to code, with "done when" tests and the decision each needs</span><em>↗</em></a></div></div>
-      
-      <button class="nextcase" data-close="1">Back to all work <span>↑</span></button>
+      <nav class="casenav" aria-label="More case studies"><button data-open="hakeacare"><span class="label">← Previous</span>HakeaCare</button><button data-close><span class="label">↑</span>All work</button><button data-open="govforge"><span class="label">Next →</span>GovForge</button></nav>
     </div>
 
   </div></div>
@@ -372,15 +689,17 @@
 <section class="block contact" id="contact"><div class="wrap rv">
   <span class="label">Contact</span>
   <h2>Let's build something true.</h2>
-  <p class="opento">Open to technical product roles. Based in Los Angeles, open to remote.</p>
+  <p class="opento"><b>Angela Du</b> · Information Systems &amp; Business Analytics, Loyola Marymount University, class of 2028 · Product Management Intern at KOTAI</p>
+  <p class="opento">Seeking Spring and Summer 2027 internships and roles in technical PM, AI PM, associate PM, product operations and product analysis. Based in Los Angeles, open to remote.</p>
   <div class="mailrow"><button class="mail ul" type="button" data-copy="angeladu0102@gmail.com" aria-describedby="mailnote">angeladu0102@gmail.com</button><span class="mailnote" id="mailnote" role="status" aria-live="polite">Click to copy</span></div>
-  <div class="row"><a class="ul" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=angeladu0102@gmail.com&amp;su=Hi%20Angela%20%E2%80%94%20from%20your%20portfolio" target="_blank" rel="noopener">Email me in Gmail ↗</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a><a class="ul" href="https://www.linkedin.com/in/du-angela/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="ul" href="/about">About me →</a></div>
+  <div class="row"><a class="ul" href="https://www.linkedin.com/in/du-angela/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="ul" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=angeladu0102@gmail.com&amp;su=Hi%20Angela%20%E2%80%94%20from%20your%20portfolio" target="_blank" rel="noopener">Email me in Gmail ↗</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a><a class="ul" href="/about">About me →</a></div>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Angela Du</span><span>Find the gap · Write the fix · Gate the release</span></div></footer>
 
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BEH=RM?'auto':'smooth';
 const SH={hakeacare:['For Support Coordinators · website','Coordinator dashboard · prototype','For Platforms · website'],
 evident:['Company app · claim readiness','Tax agent app · client portfolio','Claim report · pre-lodgement checks'],
 govforge:['Risk assessment']};
@@ -396,32 +715,44 @@ document.querySelectorAll('.viewer').forEach(v=>{
   const vd=v.querySelector('.vd'); vd.innerHTML=SH[p].map((t,k)=>`<button aria-label="Screenshot ${k+1}: ${t}"></button>`).join(''); [...vd.children].forEach((b,k)=>b.onclick=()=>show(k)); show(0);
 });
 
-// learn more panel
+// case studies: open in place, jump straight to the case, sticky back bar, deep links (#govforge etc.)
+const CASES=['govforge','hakeacare','evident'];
 const panel=document.getElementById('panel'); let cur=null;
-function open(p){
-  const same=cur===p && panel.classList.contains('open');
-  document.querySelectorAll('.more').forEach(b=>b.setAttribute('aria-expanded',!same && b.dataset.open===p));
-  if(same){panel.classList.remove('open');cur=null;return;}
-  document.querySelectorAll('.story').forEach(s=>s.classList.toggle('on',s.id==='s-'+p));
-  panel.classList.add('open'); cur=p;
-  document.querySelectorAll('.story').forEach(x=>x.classList.remove('play')); const st=document.getElementById('s-'+p); setTimeout(()=>st.classList.add('play'),450);
-  setTimeout(()=>document.getElementById('s-'+p).scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}),120);
+panel.addEventListener('transitionend',e=>{if(e.target===panel&&panel.classList.contains('open'))panel.classList.add('settled');});
+function open(p,opts={}){
+  if(!CASES.includes(p))return;
+  const st=document.getElementById('s-'+p);
+  document.querySelectorAll('.more').forEach(b=>b.setAttribute('aria-expanded',b.dataset.open===p));
+  document.querySelectorAll('.piece').forEach(el=>el.classList.toggle('cur',el.dataset.p===p));
+  document.querySelectorAll('.story').forEach(s=>{s.classList.toggle('on',s===st);s.classList.remove('play');});
+  const wasOpen=panel.classList.contains('open');
+  panel.classList.add('open'); if(wasOpen||RM)panel.classList.add('settled'); else setTimeout(()=>{if(panel.classList.contains('open'))panel.classList.add('settled');},500);
+  cur=p;
+  if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);
+  requestAnimationFrame(()=>{st.scrollIntoView({behavior:opts.instant?'auto':BEH,block:'start'});
+    const h=st.querySelector('h3');if(h)h.focus({preventScroll:true});});
+  setTimeout(()=>st.classList.add('play'),450);
 }
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
-document.querySelectorAll('.close').forEach(b=>b.onclick=()=>{panel.classList.remove('open');document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));cur=null;document.getElementById('work').scrollIntoView({behavior:'smooth'});});
+function close(){
+  const back=cur;panel.classList.remove('open','settled');cur=null;
+  document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));
+  document.querySelectorAll('.piece').forEach(el=>el.classList.remove('cur'));
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  const card=back&&document.querySelector(`.piece[data-p="${back}"]`);
+  (card||document.getElementById('work')).scrollIntoView({behavior:BEH,block:'center'});
+  if(card)card.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();open(b.dataset.open);}));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+document.querySelectorAll('.piece').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target.closest('a,button,[data-open]'))return;open(el.dataset.p);});
+  el.addEventListener('keydown',e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.p);}});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close();});
+const fromHash=instant=>{const h=location.hash.slice(1);if(CASES.includes(h)&&h!==cur)open(h,{instant});};
+addEventListener('hashchange',()=>fromHash(false));
+fromHash(true);
 
-
-// project tabs
-document.querySelectorAll('.story').forEach(st=>st.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
-  st.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
-  st.querySelectorAll('.tp').forEach(x=>x.classList.toggle('on',x.dataset.t===t.dataset.t));
-})));
-// whole tile opens the case
-document.querySelectorAll('.piece').forEach(el=>el.addEventListener('click',e=>{if(e.target.closest('a,button,[data-open]'))return;open(el.dataset.p);}));
-document.querySelectorAll('.nextcase[data-close]').forEach(b=>b.onclick=()=>{panel.classList.remove('open');cur=null;document.querySelectorAll('.more').forEach(x=>x.setAttribute('aria-expanded',false));document.getElementById('work').scrollIntoView({behavior:'smooth'});});
-document.querySelectorAll('.piece').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.p);}}));
-// phones: deep case sections collapse
-if(matchMedia('(max-width:700px)').matches){document.querySelectorAll('.story .depth').forEach(d=>{d.classList.add('col','closed');const l=d.querySelector(':scope > .label');l.setAttribute('role','button');l.tabIndex=0;const t=()=>d.classList.toggle('closed');l.addEventListener('click',t);l.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});});}
 // gentle reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(!RM){const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*80+'ms';}el.classList.add('in');io.unobserve(el);}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
