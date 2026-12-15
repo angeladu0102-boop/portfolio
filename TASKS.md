@@ -53,3 +53,9 @@ Each agent works only on its own branch and doesn't edit files the other agent o
 1. Codex branches from `main` or from `recruiter-upgrade`, not both; say which here.
 2. Whoever merges second rebases on `main` and re-checks the case pages at 375 / 768 / 1280 px.
 3. Release acceptance (Codex) should include: every number on the site matches the source list in the PR description; a case opens to its own top with the back bar visible; deep links work on a fresh load.
+
+## Codex UI/UX review
+
+- [x] Created codex/ui-ux-redesign from claude/content-engineering at a4cd183ef44503edfd33ba20471520c67db58f40 per Angela's updated branch instruction.
+- [x] CSS, visual audit, design system and local Chrome checks completed. See DESIGN_SYSTEM.md and QA_CHECKLIST.md.
+- [ ] Coordinate proposed semantics and motion controls with Claude before editing HTML. Independent preview review pending.

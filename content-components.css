@@ -1,26 +1,12 @@
-/* ==========================================================================
-   content-components.css · owned by the content agent (branch recruiter-upgrade)
-   Case-study components only: stat cards, story cards (Given/When/Then), QA
-   tables, data-flow diagrams, funnel, trace stepper, case bar, about pillars.
-   Loads AFTER site.css and reuses its tokens. The three status colors below are
-   PROVISIONAL until the design agent's shared spec lands; swap them there.
-   ========================================================================== */
-:root{
-  --ok:#1E6B3A;--ok-tint:rgba(30,107,58,.08);
-  --flag:#B5361A;--flag-tint:rgba(181,54,26,.07);
-  --hold:#7A5A00;--hold-tint:rgba(122,90,0,.08);
-}
-/* hero: .avail row was removed from the markup, so drop its grid row */
-.hero .wrap{grid-template-areas:"t t t t t t t g g g g g";align-items:center}
-@media(max-width:899px){.hero .wrap{grid-template-areas:"t t t t t t t t t t t t" "g g g g g g g g g g g g"}}
+/* Evidence and product components. Shared tokens live in site.css. */
 /* case panel: let the sticky case bar work once the open animation ends */
 .panel.open.settled>div{overflow:visible}
 
 /* hero: headline, differentiator, facts */
-.hero p.hl{max-width:24ch}
+.hero p.hl{max-width:36ch;text-wrap:balance;margin-top:var(--sp-4)}
 .hero p.hdiff{display:flex;flex-direction:column;gap:var(--sp-1);font-size:var(--fs-md);max-width:46ch;margin-top:var(--sp-5);padding-left:var(--sp-4);border-left:2px solid var(--accent)}
 .hero p.hdiff .label{color:var(--accent)}
-.hfacts{list-style:none;margin-top:var(--sp-6);border-top:var(--border);max-width:62ch}
+.hfacts{list-style:none;margin-top:var(--sp-5);border-top:var(--border);max-width:62ch}
 .hfacts li{display:grid;grid-template-columns:10ch 1fr;gap:var(--sp-4);padding:var(--sp-2) 0;border-bottom:var(--border);line-height:var(--lh-snug)}
 .hfacts .label{padding-top:2px}
 @media(max-width:479px){.hfacts li{grid-template-columns:1fr;gap:var(--sp-1)}}
@@ -42,10 +28,10 @@
 .casebar .back:hover{color:var(--accent)}
 .casebar .cpos{flex:1;text-align:center}
 .casebar .pn{display:flex;gap:var(--sp-1)}
-.casebar .pn button{width:36px;height:36px;border:var(--border);border-radius:var(--radius);transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+.casebar .pn button{width:var(--control-h);height:var(--control-h);border:var(--border);border-radius:var(--radius);transition:border-color var(--dur) var(--ease),color var(--dur) var(--ease)}
 .casebar .pn button:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:479px){.casebar .cpos{display:none}}
-.story h3:focus{outline:none}
+.story h3:focus-visible{outline:var(--focus)}
 .story .meta{display:block}
 .story .meta+h3{margin-top:var(--sp-2)}
 
@@ -80,7 +66,7 @@
 .intro3 p.why b,.intro3 p.explain b{color:var(--ink)}
 
 /* user story card with Given / When / Then */
-.gwt{grid-column:1 / -1;border:var(--border-strong);border-radius:var(--radius);padding:var(--sp-5);max-width:880px;background:var(--bg)}
+.gwt{grid-column:1 / -1;border-top:var(--border);padding-block:var(--sp-5);max-width:var(--reading-panel);background:var(--bg)}
 .gwt .ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-2) var(--sp-4);padding-bottom:var(--sp-3);border-bottom:var(--border)}
 .gwt .sline{margin-top:var(--sp-4);font-size:var(--fs-md);line-height:var(--lh-snug);letter-spacing:var(--track-snug);max-width:60ch}
 .gwt ol{list-style:none;margin-top:var(--sp-4);border-left:2px solid var(--accent);padding-left:var(--sp-4)}
@@ -105,7 +91,7 @@
 .flow{grid-column:1 / -1;margin:0}
 .flow>.label{display:block;margin-bottom:var(--sp-3)}
 .flow .scroll{overflow-x:auto;border:var(--border);border-radius:var(--radius);padding:var(--sp-4);background:var(--bg)}
-.flow svg{display:block;width:100%;min-width:720px;height:auto;font-family:var(--font-sans)}
+.flow svg{display:block;width:100%;min-width:var(--diagram);height:auto;font-family:var(--font-sans)}
 .flow .box{fill:var(--bg);stroke:var(--ink);stroke-width:1}
 .flow .box.core{fill:var(--accent-tint);stroke:var(--accent);stroke-width:1.5}
 .flow .box.prop{fill:none;stroke:var(--muted);stroke-dasharray:5 4}
@@ -159,3 +145,28 @@
 .sk .lvl li.fam::after{content:" · familiar";font:var(--fs-xs) var(--font-mono);color:var(--muted)}
 .skkey{margin-top:var(--sp-4);font:var(--fs-xs)/var(--lh-snug) var(--font-mono);color:var(--muted)}
 @media(min-width:1024px){.sk.sk5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* Keep scrolling local to two-dimensional evidence. */
+.flow,.qa,.gwt,.grounded>*,.intro3>*{min-width:0}
+.flow .scroll,.qa{overscroll-behavior-inline:contain;scrollbar-color:var(--muted) var(--surface)}
+.qa caption,.qa .src{position:sticky;left:0}
+.qa tr:hover td{background:var(--surface)}
+.stats{row-gap:0;font-variant-numeric:tabular-nums}
+.stat b{font-family:var(--font-display);font-weight:var(--w-regular)}
+.stat em{line-height:var(--lh-snug)}
+.casebar{margin-inline:0;padding-inline:0}
+.casenav button{min-height:var(--control-h)}
+.sk .lvl li,.gwt ol li{line-height:var(--lh-body)}
+@media(max-width:639px){
+  .casenav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .casenav button:nth-child(2){grid-area:2 / 1 / 3 / -1;justify-content:center;border-top:var(--border)}
+  .casenav button{font-size:var(--fs-base)}
+  .gwt ol{padding-left:var(--sp-2)}
+  .gwt ol li{grid-template-columns:1fr;gap:var(--sp-1)}
+  .hero p.hdiff{font-size:var(--fs-base);margin-top:var(--sp-4)}
+  .hfacts{margin-top:var(--sp-4)}
+  .stat{padding-right:var(--sp-2)}
+  .stat+.stat{padding-left:var(--sp-2)}
+  .stat:nth-child(3){padding-left:0}
+  .flow .scroll{padding:var(--sp-2)}
+}
