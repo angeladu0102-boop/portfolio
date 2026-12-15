@@ -785,7 +785,17 @@ function sync(){
 }
 addEventListener('popstate',sync);
 addEventListener('hashchange',sync);                                    // older browsers; sync is idempotent
-addEventListener('pagehide',()=>{if(!cur)history.replaceState({...hs(),view:'overview',scrollY:window.scrollY},'');});
+// Chrome can snapshot the reload entry before pagehide. Save once scrolling settles.
+function saveOverview(){
+  if(!cur && hs().scrollY!==window.scrollY)
+    history.replaceState({...hs(),view:'overview',scrollY:window.scrollY},'');
+}
+let saveTimer;
+addEventListener('scroll',()=>{
+  clearTimeout(saveTimer);
+  if(!cur)saveTimer=setTimeout(saveOverview,120);
+},{passive:true});
+addEventListener('pagehide',saveOverview);
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();open(b.dataset.open);}));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
 document.querySelectorAll('.piece').forEach(el=>{

@@ -79,7 +79,7 @@ Only the inline script block that starts `// case studies: open in place` in `in
 - [x] Browser history for case studies, with 69 jsdom tests passing
 - [x] METRICS.md: verified counts with evidence and method
 - [x] GovForge README count fixed on its own branch (waiting for Angela to merge)
-- [ ] Resume PDF: Angela updates the three numbers in her current resume file and exports the PDF (Claude's Word copy is an older version)
+- [x] Angela supplied the updated one-page résumé. Integration uses the exact PDF bytes.
 - [ ] Click-through test in a real browser (no browser in Claude's environment; Angela or Codex on the Vercel preview)
 - [ ] Open PR from `claude/content-engineering` for Angela's review (draft, waiting on her go-ahead)
 
@@ -94,4 +94,4 @@ Only the inline script block that starts `// case studies: open in place` in `in
 
 - [x] Created codex/ui-ux-redesign from claude/content-engineering at a4cd183ef44503edfd33ba20471520c67db58f40 per Angela's updated branch instruction.
 - [x] CSS, visual audit, design system and local Chrome checks completed. See DESIGN_SYSTEM.md and QA_CHECKLIST.md.
-- [ ] Coordinate proposed semantics and motion controls with Claude before editing HTML. Independent preview review pending.
+- [x] Integration assignment authorized accessibility updates. See QA_CHECKLIST.md for results and pending review.

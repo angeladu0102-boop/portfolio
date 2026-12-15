@@ -62,4 +62,4 @@ GOVFORGE_DIR=../GovForge-Official- node scripts/check-site.mjs
 |---|---|
 | Portfolio `index.html` and `about.html` | Match (26 PRs, 19 decisions, 133 tests, 21 checks) |
 | GovForge `README.md` | Said "Decision log (17 decisions)". Fixed to 19 on branch `claude/readme-metrics` in the GovForge repo, not merged |
-| Resume (Word source and site PDF) | Said 25 PRs, 18 decision records, 122 tests. See TASKS.md for the updated copy and what is left for Angela |
+| Site résumé PDF | Angela’s replacement matches 133 automated tests, 21 separate isolation checks, 19 decisions and 26 merged PRs. The older Word copy was not used. |

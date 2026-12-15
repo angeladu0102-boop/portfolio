@@ -123,7 +123,9 @@ Run in Chrome and Safari, at 375, 768 and 1280 px wide. Mark each pass or fail.
 | Evident: 8 promises, 4 before next prototype + 1 later, 3 gates, 11 × 6 = 66 checks, 24 hours, $20m / 43.5% | `docs/Evident-RD-prototype-review.pdf` | Confirmed |
 | "Seven yes/no questions", 16-question gap analysis, 12-item checklist, review rounds Nov 27 / Nov 30 | Existing site copy on `main`, not in the sanitized PDFs | Carried over; Angela to confirm |
 
-## Known behavior and open issues
+## Engineering snapshot before integration
+
+See QA_CHECKLIST.md for current results. Integration resolves items 5, 7 and 9 below and adds browser coverage for 6, 10 and 11.
 
 | # | Finding | Severity | Owner |
 |---|---|---|---|
@@ -139,7 +141,7 @@ Run in Chrome and Safari, at 375, 768 and 1280 px wide. Mark each pass or fail.
 | 11 | Back from `/about` to an open case relies on the browser keeping the page or reloading on `/#case`; both reopen the case, but check step 29 in Safari, which may show the cached view briefly. | Low | Codex, step 29 |
 | 10 | Live links to LinkedIn, the GovForge app, EUR-Lex and NIST couldn't be checked from Claude's network; GitHub doc paths were checked against a local clone instead. Check them in steps 12–13. | Coverage gap | Angela / Codex |
 
-## Integration
+## Original integration notes (superseded)
 
 1. Codex's branch starts from `a4cd183` (or `9c7e059`).
 2. This QA branch changes only `QA.md` and `scripts/`, so it merges cleanly in either order.
