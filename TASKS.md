@@ -4,6 +4,12 @@ Two agents work on this repo in parallel: Claude (content and engineering) and C
 Neither merges to `main` or deploys to production; Angela merges every PR herself.
 Each agent works only on its own branch and doesn't edit files the other agent owns without agreeing it here first.
 
+## Handoff to Codex (Dec 16, 10:23 AM Sydney)
+
+- **Handoff commit:** `a4cd183ef44503edfd33ba20471520c67db58f40` (short `a4cd183`) on `claude/content-engineering`. Codex starts the UI/UX redesign from here.
+- The commit that adds this section is documentation only. Everything after it from Claude is QA and engineering only, on a separate branch `claude/qa-engineering`, and doesn't touch `site.css`, `content-components.css` or page markup.
+- To see exactly what Codex changed since the handoff: `git diff a4cd183 -- .`
+
 ## Owners
 
 | Area | Owner | Branch |
