@@ -215,6 +215,16 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
   w.close();
 }
 {
+  // the header "Work" link while a case is open closes the case; Back reopens it
+  const { w, d, errors } = load('index.html'); await tick();
+  click(w, d.querySelector('.piece[data-p="hakeacare"]')); await tick();
+  d.querySelector('nav a[href="#work"]').click(); await tick(50);
+  t('header "Work" link while a case is open closes the case and shows the cards', !state(d).open && w.location.hash === '#work');
+  w.history.back(); await tick(60);
+  t('Back from "Work" reopens the case', state(d).on.join() === 's-hakeacare' && errors.length === 0, errors.join(' | '));
+  w.close();
+}
+{
   // case-to-case via the hash (e.g. a link elsewhere on the page) then Back
   const { w, d, errors } = load('index.html'); await tick();
   click(w, d.querySelector('.piece[data-p="govforge"]')); await tick();

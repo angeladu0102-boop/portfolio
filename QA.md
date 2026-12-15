@@ -1,7 +1,7 @@
 # Portfolio QA
 
-Owner: Claude (engineering QA). Branch: `claude/qa-engineering`, based on handoff commit `a4cd183` plus the TASKS.md note (`9c7e059`).
-This branch adds only `QA.md` and `scripts/`. It doesn't touch `site.css`, `content-components.css` or page markup.
+Owner: Claude (engineering QA). Branch: `claude/content-engineering` (the QA work started on `claude/qa-engineering` and was fast-forwarded in).
+None of this touches `site.css` or `content-components.css`. The only page change after the Codex handoff is the case-navigation script in `index.html` (browser history); no markup, class, id or hook changed.
 
 ## Run before every PR
 
@@ -18,12 +18,29 @@ GOVFORGE_DIR=../GovForge-Official- node scripts/check-site.mjs
 
 No `package.json` is added on purpose: Vercel would treat the site as a Node project and try to build it.
 
-| Script | What it checks | Result at `a4cd183` |
+| Script | What it checks | Result on Dec 16 |
 |---|---|---|
 | `check-site.mjs` | Unique ids; every `#anchor`, `data-open` and cross-page link has a target; every local PDF, image and CSS file exists; images have alt text; new-tab links have `rel=noopener`; JS hooks below are present; required counts appear and stale ones (122, 18, 23, 25, 17) don't | All pass |
-| `behavior-test.mjs` (jsdom) | 44 tests: open, re-click, next/previous wraparound, back bar, Escape, Enter, focus, `aria-expanded`, hash updates, fresh-load deep links, unknown hashes, reduced motion, screenshot viewers, copy email, About deep links, no script errors | 44 / 44 pass |
+| `behavior-test.mjs` (jsdom) | 69 tests: open, re-click, next/previous wraparound, back bar, Escape, Enter, focus, `aria-expanded`, hash updates, fresh-load deep links, capitalized deep links, unknown hashes, reduced motion, screenshot viewers, copy email, About deep links, no script errors, and browser history: one entry per case opened, no entries for re-clicks or previous / next, Back closes and restores scroll, Forward reopens, the back bar and Escape go back through history, a double Escape goes back once, direct entry keeps normal Back, refresh on a case or the overview, the header "Work" link and other page links while a case is open | 69 / 69 pass |
 
-Both scripts were checked against a broken copy (renamed `#panel`, a stale `122`, a mistyped deep link) and caught all three.
+Both scripts were checked against a broken copy (renamed `#panel`, a stale `122`, a mistyped deep link) and caught all three. Swapping the history `pushState` for `replaceState` fails 17 of the history tests.
+
+jsdom has no layout, so scroll positions are checked through a stub of `window.scrollTo` and `scrollIntoView`. Real scrolling, the sticky bar and the smooth-scroll setting in `site.css` still need the browser steps below.
+
+## How case navigation uses browser history
+
+| Visitor does | History | URL |
+|---|---|---|
+| Opens a case from the overview | The overview entry saves its scroll position, then one entry is added | `/#govforge` |
+| Clicks the same card again | Nothing added | unchanged |
+| Previous / Next, or a link to another case | The case entry is replaced | `/#hakeacare` |
+| Back (browser), "Back to all work", Escape | Goes back one entry; the overview returns at its saved scroll position, focus on the card | `/` |
+| Forward | Reopens the case | `/#hakeacare` |
+| Arrives directly on `/#evident` | Nothing added; "Back to all work" closes the case in place, so browser Back still leaves the site as usual | `/` |
+| Refreshes on a case | Same case reopens | unchanged |
+| Refreshes on the overview | Scroll position is restored from the saved history state | unchanged |
+| Clicks "Work" or "Contact" in the header while a case is open | Browser adds the entry; the case closes and the page goes to that section; Back reopens the case | `/#work` |
+| Types `/#GovForge` | Opens GovForge and lowercases the URL | `/#govforge` |
 
 ## JS hooks the redesign must keep
 
@@ -52,9 +69,21 @@ Run in Chrome and Safari, at 375, 768 and 1280 px wide. Mark each pass or fail.
 3. Scroll down inside GovForge. The back bar stays stuck under the header the whole way.
 4. Click → in the bar, then → again. HakeaCare, then Evident R&D, opens at its own top. Click → once more: GovForge.
 5. Click ← from GovForge: Evident R&D.
-6. Click "Back to all work". The case closes, the page returns to the Evident card, and `#evident` is gone from the URL.
+6. Click "Back to all work". The case closes, the page returns to where you were before you opened a case, and `#evident` is gone from the URL.
 7. Press Tab to a card, then Enter. It opens. Press Escape. It closes.
 8. At the bottom of each case, Previous / All work / Next do the same as the bar.
+
+**Browser history (Back, Forward, refresh)**
+20. Scroll halfway down the overview, open HakeaCare, scroll inside it, then press the browser Back button. The case closes and the page is exactly where you left it.
+21. Press Forward. HakeaCare reopens at its top.
+22. Open GovForge, click → twice, then press Back once. You land on the overview, not on an earlier case.
+23. Open a case and click the same card's "View case" again, then press Back once. You land on the overview.
+24. Open a case, press Escape twice quickly. You stay on the site, on the overview.
+25. In a fresh tab open `/#evident`, click "Back to all work", then press the browser Back button. The browser leaves the site (or goes to the previous site), as with any page.
+26. Open `/#hakeacare` and refresh. HakeaCare is still open. Close it, scroll down, refresh. The page reloads at the same scroll position.
+27. Open a case and click "Work" in the header. The case closes and the cards show. Press Back. The case reopens.
+28. On iPhone Safari, swipe from the left edge to go back from an open case. Same result as step 20.
+29. Go from an open case to `/about` and press Back. The case is open again (or the overview, if you closed it first), with no flash of the wrong view.
 
 **Deep links (fresh tab each)**
 9. `/#govforge`, `/#hakeacare`, `/#evident` each open that case at its top, with no blank flash.
@@ -98,15 +127,16 @@ Run in Chrome and Safari, at 375, 768 and 1280 px wide. Mark each pass or fail.
 
 | # | Finding | Severity | Owner |
 |---|---|---|---|
-| 1 | Opening a case replaces the URL instead of adding a history entry, so the browser Back button leaves the page rather than closing the case. | Product decision | Angela |
-| 2 | Deep links are lowercase only: `/#GovForge` opens nothing. | Low | Claude, after the redesign merges |
-| 3 | Clicking the header "Work" link while a case is open changes the URL to `#work` but leaves the case open; a reload then shows no case. | Low | Claude, after the redesign merges |
+| 1 | Fixed Dec 16 (`c9a0e61`): opening a case adds one history entry; Back closes it and restores scroll. | Fixed | Claude |
+| 2 | Fixed Dec 16 (`c9a0e61`): `/#GovForge` opens GovForge. | Fixed | Claude |
+| 3 | Fixed Dec 16 (`c9a0e61`): "Work" while a case is open closes the case. | Fixed | Claude |
 | 4 | Case content is hidden until JavaScript runs; with JS off, recruiters see the cards only. | Low | Codex / Angela |
 | 5 | Each work card is focusable and also contains a "View case" button, so keyboard users meet two stops per card. Pre-existing. | Accessibility | Codex |
 | 6 | The back bar sticks at `top: var(--header-h)`. If the header height changes in the redesign, check step 3 at every width. | Integration | Codex |
 | 7 | Status colors (`--ok`, `--flag`, `--hold`) are provisional; check contrast on tinted badges and table cells. | Accessibility | Codex |
-| 8 | The GovForge repo README still says "Decision log (17 decisions)"; the repo has 19. | Content, other repo | Angela |
-| 9 | `Angela_Du_Resume.pdf` still says 122 tests, 18 decision records and 25 pull requests. | Content | Angela |
+| 8 | GovForge README said "Decision log (17 decisions)". Fixed to 19 on GovForge branch `claude/readme-metrics` (`1c0ccfd`), waiting for Angela to merge. | Content, other repo | Angela |
+| 9 | `Angela_Du_Resume.pdf` still says 122 tests, 18 decision records and 25 pull requests. The Word file Claude can reach is an older version than this PDF, so the PDF was not regenerated. See METRICS.md and TASKS.md for the replacement text. | Content | Angela |
+| 11 | Back from `/about` to an open case relies on the browser keeping the page or reloading on `/#case`; both reopen the case, but check step 29 in Safari, which may show the cached view briefly. | Low | Codex, step 29 |
 | 10 | Live links to LinkedIn, the GovForge app, EUR-Lex and NIST couldn't be checked from Claude's network; GitHub doc paths were checked against a local clone instead. Check them in steps 12–13. | Coverage gap | Angela / Codex |
 
 ## Integration
