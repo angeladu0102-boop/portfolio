@@ -27,22 +27,29 @@
 </div></header>
 <main id="main" tabindex="-1">
 
-<section class="hero" id="top"><div class="wrap">
-  <div class="htext">
-    <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
-    <p class="rv hl">I build AI and B2B products where <b>user needs meet technical execution</b>.</p>
+<section class="hero intro" id="top"><canvas aria-hidden="true" id="converge"></canvas>
+<button type="button" class="motion" aria-controls="converge">Pause animation</button>
+<div class="wrap"><div class="htext">
+  <div class="label">Technical product management · AI &amp; B2B</div>
+  <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
+    <p class="rv hl hook">I build AI and B2B products where <b>user needs meet technical execution</b>.</p>
     <p class="rv hdiff"><span class="label">My edge</span>Technical PM who makes sure software keeps its promises.</p>
-    <ul class="rv hfacts" aria-label="At a glance">
-      <li><span class="label">Studying</span>Information Systems &amp; Business Analytics, Loyola Marymount University, class of 2028</li>
-      <li><span class="label">Now</span>Product Management Intern at KOTAI, on two AI products</li>
-      <li><span class="label">Seeking</span>Spring and Summer 2027 internships and roles in technical PM, AI PM, associate PM, product operations and product analysis</li>
-    </ul>
     <div class="cta rv"><a class="btn" href="#work">Explore my product case studies <span aria-hidden="true">↓</span></a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a><a class="ul" href="#contact">Contact →</a></div>
-  </div>
-  <figure class="hgfx"><canvas aria-hidden="true" id="converge"></canvas><figcaption>inputs → requirements → plan → shipped</figcaption><button type="button" class="motion" aria-controls="converge">Pause animation</button></figure>
+</div>
+<button class="spot play-demo" aria-haspopup="dialog">
+  <span class="spot-head"><b>GovForge</b><small>Product demo</small></span>
+  <span class="spot-middle"><span>Microsoft 365 Copilot</span>
+    <span class="rating"><span><small>AI draft</small>Medium</span><i aria-hidden="true">→</i><span><small>Reviewer</small>High</span></span>
+  </span>
+  <span class="spot-foot"><span aria-hidden="true">▶</span> See it at work <small>28 sec</small></span>
+</button>
 </div></section>
-
-<section class="proof verbs"><div class="wrap">
+<div class="facts"><div class="wrap">
+  <div><span class="label">Now</span>Product Management Intern at KOTAI, on two AI products</div>
+  <div><span class="label">Studying</span>Information Systems &amp; Business Analytics, Loyola Marymount University, class of 2028</div>
+  <div><span class="label">Seeking</span>Spring and Summer 2027 internships and roles in technical PM, AI PM, associate PM, product operations and product analysis</div>
+</div></div>
+<section class="proof verbs"><p class="wrap process-caption label">inputs → requirements → plan → shipped</p><div class="wrap">
   <div><b>Find the gap</b><span>Discover the user and business problems worth solving, and the system constraints behind them, through interviews, workflow observation and reading the code.</span></div>
   <div><b>Write the fix</b><span>Turn each gap into prioritized requirements with testable acceptance criteria, and make the trade-offs and deferrals explicit.</span></div>
   <div><b>Gate the release</b><span>Partner with engineering to validate the build and set what must pass before launch: automated checks, hand tests and release criteria.</span></div>
@@ -89,7 +96,7 @@
       <div class="casebar"><button class="back" data-close>← Back to all work</button><span class="label cpos">Case 1 of 3</span><span class="pn"><button data-open="evident" aria-label="Previous case: Evident R&amp;D">←</button><button data-open="hakeacare" aria-label="Next case: HakeaCare">→</button></span></div>
       <span class="label meta">AI risk governance · My own product · Nov 2026 – present · Metrics verified December 16, 2026</span>
       <h3 tabindex="-1">GovForge</h3>
-      <div class="acts"><button class="btn" id="walk-start">Explore the walkthrough ↓</button><a class="btn ghost" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
+      <div class="acts"><button class="btn play-demo" aria-haspopup="dialog">▶ See it at work</button><button class="btn ghost" id="walk-start">Explore the walkthrough ↓</button><a class="btn ghost" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
 
       <div class="stats" aria-label="GovForge at a glance">
         <div class="stat"><b>133</b><span>unit tests run on every pull request</span><em>Measured</em></div>
@@ -107,7 +114,7 @@
         <div><span class="label">My role and status</span><span class="badge live">Live in production · v0.1</span><ul class="owned"><li><b>Mine:</b> the problem, PRD, user stories, 19 decision records, every acceptance test and every release</li><li><b>Engineering:</b> I directed Claude Code as my engineering team; it proposed options, I chose</li><li><b>Status:</b> live with a public demo, no outside users yet</li></ul></div>
       </div>
 <section class="walk" aria-labelledby="walk-title">
-<div class="walk-top"><span class="mono blue">GovForge / Product walkthrough</span><span class="mono">Demo</span></div>
+<div class="walk-top"><span class="mono blue">GovForge / Product walkthrough · Demo</span><button class="read-mode" aria-pressed="false">Scroll through ↓</button></div>
 <h4 id="walk-title">Who decides the risk rating?</h4>
 <nav aria-label="Walkthrough steps"></nav>
 <article><div><button class="mat" aria-label="Enlarge screenshot"><span class="screen"><img id="shot" loading="lazy" alt=""></span></button><div class="bar"><span id="caption"></span><button id="expand">Full image ↗</button></div></div>
@@ -783,6 +790,7 @@ function close(){
 }
 // Back, Forward, or a link to another part of the page
 function sync(){
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
   clearTimeout(leaving);leaving=0;
   const p=caseFromHash();
   if(p){
@@ -817,7 +825,7 @@ document.querySelectorAll('.piece').forEach(el=>{
   el.addEventListener('click',e=>{if(e.target.closest('a,button,[data-open]'))return;open(el.dataset.p);});
   el.addEventListener('keydown',e=>{if(e.target!==el)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.p);}});
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!document.querySelector('dialog[open]'))close();});
 // first load: a case link (direct entry or refresh) opens that case; the overview restores its scroll on refresh
 {const p0=caseFromHash();
  if(p0){history.replaceState({...hs(),view:'case',case:p0},'','#'+p0);show(p0,true);}
@@ -827,6 +835,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close();});
 (()=>{
 const root=document.querySelector('.walk');
 document.getElementById('walk-start').onclick=()=>{
+  if(root.classList.contains('reading')) setReading(false);
   root.scrollIntoView({block:'start'});
   root.querySelector('[aria-current]').focus({preventScroll:true});
 };
@@ -839,7 +848,7 @@ const data=[
 ['Follow-up','updated','The decision reaches the register','Copilot now appears as High risk. The register keeps the original Medium rating visible and shows the next review date, so the team can follow up.','AI tool register · After review',129,-2,0]
 ];
 const $=s=>root.querySelector(s),num=i=>String(i+1).padStart(2,'0');let i=0;
-data.forEach(([name],k)=>{let b=document.createElement('button');b.innerHTML='<small>'+num(k)+'</small><span>'+name+'</span>';b.setAttribute('aria-label',num(k)+' '+name);b.onclick=()=>show(k);$('nav').append(b)});
+data.forEach(([name],k)=>{let b=document.createElement('button');b.innerHTML='<small>'+num(k)+'</small> <span>'+name+'</span>';b.setAttribute('aria-label',num(k)+' '+name);b.onclick=()=>{if(root.classList.contains('reading')) setReading(false);show(k)};$('nav').append(b)});
 function show(k){i=k;let [name,file,title,desc,cap,w,x,y,extra,txt]=data[k];root.querySelectorAll('nav button').forEach((b,j)=>{if(j===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});let screen=$('.screen');delete screen.dataset.row;if(k===0||k===5)screen.dataset.row=k?'after':'before';$('#shot').src=`gf-${file}.png`;$('#shot').alt=cap;$('#shot').style.cssText='width:'+w+'%;left:'+x+'%;top:'+y+'%';$('#caption').textContent=cap;$('#step').textContent=num(k)+' / '+name;$('h5').textContent=title;$('#description').textContent=desc;$('#count').textContent=num(k)+' / 06';$('#prev').disabled=!k;$('#next').textContent=k===5?'Start again ↺':data[k+1][0]+' →';$('#ref').hidden=!extra;$('#ref').textContent=txt+' ↗';$('#ref').onclick=()=>openShot(extra,txt)}
 function openShot(f,t){$('#full').src=`gf-${f}.png`;$('#full').alt=t;$('#label').textContent=t;$('#full').className='';$('#full').style.width='';$('#zoom').textContent='Zoom in';$('dialog').showModal();$('#canvas').scrollTo(0,0)}
 $('#zoom').onclick=$('#full').onclick=()=>{
@@ -847,7 +856,40 @@ $('#zoom').onclick=$('#full').onclick=()=>{
   image.style.width=big?Math.max(image.naturalWidth, $('#canvas').clientWidth*1.65)+'px':'';
   $('#zoom').textContent=big?'Fit image':'Zoom in';
 };
-$('#close').onclick=()=>$('dialog').close();$('.mat').onclick=$('#expand').onclick=()=>openShot(data[i][1],data[i][4]);$('#prev').onclick=()=>show(Math.max(0,i-1));$('#next').onclick=()=>show((i+1)%data.length);root.onkeydown=e=>{if($('dialog').open){e.stopPropagation();return;}if(e.key==='ArrowRight'&&i<5)show(i+1);if(e.key==='ArrowLeft'&&i)show(i-1)};show(0);
+$('#close').onclick=()=>$('dialog').close();$('.mat').onclick=$('#expand').onclick=()=>openShot(data[i][1],data[i][4]);$('#prev').onclick=()=>show(Math.max(0,i-1));$('#next').onclick=()=>show((i+1)%data.length);root.onkeydown=e=>{if($('dialog').open){e.stopPropagation();return;}if(root.classList.contains('reading'))return;if(e.key==='ArrowRight'&&i<5)show(i+1);if(e.key==='ArrowLeft'&&i)show(i-1)};show(0);
+
+// Keep the image beside the active passage without intercepting page scroll.
+const passages=document.createElement('div');
+passages.className='passages';
+$('article').append(passages);
+data.forEach(([name,file,title,body,cap,w,x,y,extra,txt],k)=>{
+  const block=document.createElement('div');
+  block.innerHTML='<div class="mono blue">'+num(k)+' / '+name+'</div><h5>'+title+'</h5><p>'+body+'</p>';
+  if(extra){
+    const link=document.createElement('button');
+    link.className='ref';
+    link.textContent=txt+' ↗';
+    link.onclick=()=>openShot(extra,txt);
+    block.append(link);
+  }
+  passages.append(block);
+});
+function syncReading(){
+  if(!root.classList.contains('reading')||!root.offsetWidth)return;
+  const line=innerHeight*.55;
+  const current=[...passages.children].findIndex(el=>el.getBoundingClientRect().bottom>line);
+  const k=current<0?data.length-1:current;
+  if(k!==i)show(k);
+}
+function setReading(enabled){
+  root.classList.toggle('reading',enabled);
+  $('.read-mode').setAttribute('aria-pressed',String(enabled));
+  $('.read-mode').textContent=enabled?'Use steps ↑':'Scroll through ↓';
+  if(enabled)syncReading();
+}
+$('.read-mode').onclick=()=>setReading(!root.classList.contains('reading'));
+window.addEventListener('scroll',syncReading,{passive:true});
+window.addEventListener('resize',()=>{if(innerWidth<900||innerHeight<680)setReading(false)});
 })();
 
 // gentle reveal
@@ -856,52 +898,21 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // case studies: blue highlight draws under each key decision as it scrolls in
 const hm=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');hm.unobserve(e.target);}}),{threshold:1});
 document.querySelectorAll('.story mark').forEach(m=>hm.observe(m));
-// hero: scattered inputs -> columns -> roadmap -> shipped (original canvas, no libraries)
-(()=>{const cv=document.getElementById('converge');if(!cv)return;const x=cv.getContext('2d');
-const N=46,T=18,TAIL=22,P=[];let W=0,H=0,raf=0,vis=false,t0=performance.now();
-for(let i=0;i<N;i++)P.push({a:Math.random()*6.28,b:Math.random()*6.28,s:.06+Math.random()*.08,r:.18+Math.random()*.26,c:i%3,k:Math.random(),u:Math.random(),h:[]});
-const ss=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)},L=(a,b,t)=>a+(b-a)*t;
-const C=[[29,59,209],[47,123,255],[120,165,250]];
-const col=k=>{const i=k<.5?0:1,f=k<.5?k*2:(k-.5)*2;return C[i].map((v,j)=>Math.round(L(v,C[i+1][j],f)))};
-function draw(t){const ph=t%T,cw=ss(5,8.5,ph)*(1-ss(10,12.5,ph)),lw=ss(10,12.5,ph)*(1-ss(16.2,18,ph));
-x.clearRect(0,0,W,H);
-const ly=H*.54,x0=W*.1,x1=W*.84;
-if(lw>.02){x.strokeStyle=`rgba(14,14,14,${.22*lw})`;x.lineWidth=1;x.beginPath();x.moveTo(x0,ly);x.lineTo(x1,ly);x.stroke();}
-for(const p of P){
- const dx=W*(.47+p.r*Math.cos(p.a+t*p.s)+.05*Math.sin(t*.35+p.b)),dy=H*(.5+p.r*1.05*Math.sin(p.b+t*p.s*.8)+.04*Math.cos(t*.3+p.a));
- const cx=W*(.22+p.c*.25)+Math.sin(t*.9+p.a)*2,cy=H*(.18+p.u*.62);
- const lx=L(x0,x1,(p.c+p.k)/3),lyy=ly+Math.sin(t*1.5+p.a)*1.5*(1-lw);
- const px=L(L(dx,cx,cw),lx,lw),py=L(L(dy,cy,cw),lyy,lw);
- p.h.push([px,py]);if(p.h.length>TAIL)p.h.shift();
- x.strokeStyle=`rgba(${col(p.k*.55+p.c*.15)},.5)`;x.lineWidth=1.2;x.beginPath();p.h.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke();
- x.fillStyle=`rgba(${col(p.k*.55+p.c*.15)},.7)`;x.beginPath();x.arc(px,py,1.3,0,6.28);x.fill();}
-if(lw>.3){const pp=ss(12.8,15.2,ph);for(let i=0;i<3;i++){const mx=L(x0,x1,(i+1)/3),on=i===2&&pp>=1;
- x.globalAlpha=Math.min(1,(lw-.3)/.4);x.fillStyle=on?'#E8492A':'#FAFAF8';x.strokeStyle=on?'#E8492A':'#1D3BD1';x.lineWidth=1.5;x.beginPath();x.arc(mx,ly,on?5.5:4,0,6.28);x.fill();x.stroke();x.globalAlpha=1;}
- if(pp>0&&pp<1){x.fillStyle='#E8492A';x.beginPath();x.arc(L(x0,x1,pp),ly,3,0,6.28);x.fill();}}}
-function still(){P.forEach(p=>p.h=[]);for(let k=0;k<TAIL;k++)draw(15.6+k*.03);}
-function fit(){const d=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);P.forEach(p=>p.h=[]);if(RM||!vis||paused)still();}
-const motion=document.querySelector('.motion');
-let paused=false, stoppedAt=0;
-motion.hidden=RM;
-function schedule(){
-  cancelAnimationFrame(raf);
-  if(vis&&!RM&&!paused)raf=requestAnimationFrame(loop);
-}
-motion.addEventListener('click',()=>{
-  paused=!paused;
-  if(paused)stoppedAt=performance.now();
-  else t0+=performance.now()-stoppedAt;
-  motion.textContent=paused?'Resume animation':'Pause animation';
-  schedule();
-});
-const loop=n=>{draw((n-t0)/1000);raf=requestAnimationFrame(loop)};
-new ResizeObserver(fit).observe(cv);
-new IntersectionObserver(es=>{vis=es[0].isIntersecting;schedule();}).observe(cv);
-})();
 // contact: click the address to copy it; falls back to mailto if copying is blocked
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy,n=document.getElementById('mailnote');
 let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(e){const t=document.createElement('textarea');t.value=v;t.style.position='absolute';t.style.left='-9999px';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy');}catch(_){}t.remove();}
 if(!ok){location.href='mailto:'+v;return;}n.textContent='Copied to clipboard ✓';n.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>{n.textContent='Click to copy';n.classList.remove('on');},2200);}));
 </script>
+<dialog id="reel" aria-label="GovForge product demo">
+  <div class="reel-top"><strong>GovForge</strong><span>Product tour · 28 sec</span><button aria-label="Close product tour" data-exit>×</button></div>
+  <div class="reel-stage">
+    <div><div class="reel-kicker"></div><h2></h2><p></p></div>
+    <div class="reel-frame"><div class="reel-view"><img alt=""></div></div>
+  </div>
+  <div class="reel-controls"><button data-play>Pause</button><div class="reel-track"></div><button data-back aria-label="Previous scene">←</button><button data-forward aria-label="Next scene">→</button></div>
+</dialog>
+<script src="demo.js"></script>
+<script src="neat.js"></script>
+<script src="ribbon.js"></script>
 </body>
 </html>
