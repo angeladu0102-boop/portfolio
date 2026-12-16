@@ -121,7 +121,7 @@ Run in Chrome and Safari, at 375, 768 and 1280 px wide. Mark each pass or fail.
 | HakeaCare: 1 built, 3 partly, 3 not yet, 4 blocked, 3 not checked; 2 release blockers; Chrome and Safari | `docs/HakeaCare-staging-review.pdf` | Confirmed |
 | HakeaCare: 5 release gates, 4 charge-once scenarios | `docs/HakeaCare-release-gates.pdf`, `docs/HakeaCare-charge-once-tests.pdf` | Confirmed |
 | Evident: 8 promises, 4 before next prototype + 1 later, 3 gates, 11 × 6 = 66 checks, 24 hours, $20m / 43.5% | `docs/Evident-RD-prototype-review.pdf` | Confirmed |
-| "Seven yes/no questions", 16-question gap analysis, 12-item checklist, review rounds Nov 27 / Nov 30 | Existing site copy on `main`, not in the sanitized PDFs | Carried over; Angela to confirm |
+| 16-question gap analysis, 12-item checklist, review rounds Nov 27 / Nov 30 | Existing site copy on `main`, not in the sanitized PDFs | Carried over; Angela to confirm |
 
 ## Engineering snapshot before integration
 
@@ -137,7 +137,7 @@ See QA_CHECKLIST.md for current results. Integration resolves items 5, 7 and 9 b
 | 6 | The back bar sticks at `top: var(--header-h)`. If the header height changes in the redesign, check step 3 at every width. | Integration | Codex |
 | 7 | Status colors (`--ok`, `--flag`, `--hold`) are provisional; check contrast on tinted badges and table cells. | Accessibility | Codex |
 | 8 | GovForge README said "Decision log (17 decisions)". Fixed to 19 on GovForge branch `claude/readme-metrics` (`1c0ccfd`), waiting for Angela to merge. | Content, other repo | Angela |
-| 9 | `Angela_Du_Resume.pdf` still says 122 tests, 18 decision records and 25 pull requests. The Word file Claude can reach is an older version than this PDF, so the PDF was not regenerated. See METRICS.md and TASKS.md for the replacement text. | Content | Angela |
+| 9 | Angela’s supplied one-page PDF matches METRICS.md and retains the KOTAI staging bullet. Next export should say “Led release reviews” in the KOTAI bullet. | Wording only | Angela |
 | 11 | Back from `/about` to an open case relies on the browser keeping the page or reloading on `/#case`; both reopen the case, but check step 29 in Safari, which may show the cached view briefly. | Low | Codex, step 29 |
 | 10 | Live links to LinkedIn, the GovForge app, EUR-Lex and NIST couldn't be checked from Claude's network; GitHub doc paths were checked against a local clone instead. Check them in steps 12–13. | Coverage gap | Angela / Codex |
 
@@ -147,3 +147,11 @@ See QA_CHECKLIST.md for current results. Integration resolves items 5, 7 and 9 b
 2. This QA branch changes only `QA.md` and `scripts/`, so it merges cleanly in either order.
 3. After Codex's work is ready, run both scripts on Codex's branch. A failure names the hook or count that changed.
 4. Fixes for issues 2 and 3 change the inline script in `index.html`; Claude makes them only after the redesign merges, to avoid conflicts.
+
+## PR 18 release cleanup
+
+Run the two scripts above. The behavioral suite now has 74 checks including in-page case-hash normalization, case switching and Back/Forward. Recheck mixed-case hashes on the current page as well as on first load.
+
+Vercel publishes only the dist directory populated by the build command in vercel.json. In a clean checkout, run that command and compare the five docs PDFs and the résumé with their originals. On an authenticated preview, expect 404 for TASKS.md, QA.md, QA_CHECKLIST.md, METRICS.md, DESIGN_SYSTEM.md and both files under scripts/. A login page is inconclusive. Deployment filtering does not change repository visibility.
+
+Angela confirmed authorization for the sanitized KOTAI project materials with attribution. Confirm separate permission for the named HakeaCare testimonial before release.

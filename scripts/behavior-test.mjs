@@ -225,6 +225,22 @@ const click = (w, el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: t
   w.close();
 }
 {
+  // In-page hash changes create a browser entry. Canonicalization must replace it.
+  const { w, d, errors } = load('index.html'); await tick();
+  const start = w.history.length;
+  w.location.hash = '#GovForge'; await tick(60);
+  t('mixed-case hash from overview opens a canonical case', w.location.hash === '#govforge' && state(d).on.join() === 's-govforge');
+  w.location.hash = '#GOVFORGE'; await tick(60);
+  t('same case normalizes without a second navigation', w.location.hash === '#govforge' && w.history.length === start + 2);
+  w.location.hash = '#HakeaCare'; await tick(60);
+  t('mixed-case switch normalizes and opens the new case', w.location.hash === '#hakeacare' && state(d).on.join() === 's-hakeacare' && w.history.length === start + 3);
+  w.history.back(); await tick(60);
+  t('Back after normalization restores the preceding case', w.location.hash === '#govforge' && state(d).on.join() === 's-govforge');
+  w.history.forward(); await tick(60);
+  t('Forward restores the normalized case', w.location.hash === '#hakeacare' && state(d).on.join() === 's-hakeacare' && !errors.length);
+  w.close();
+}
+{
   // case-to-case via the hash (e.g. a link elsewhere on the page) then Back
   const { w, d, errors } = load('index.html'); await tick();
   click(w, d.querySelector('.piece[data-p="govforge"]')); await tick();

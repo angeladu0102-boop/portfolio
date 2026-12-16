@@ -1,6 +1,6 @@
 # GovForge metrics: authoritative values
 
-Verified on **Dec 16, 2026** (Sydney) against the public GovForge repo, `angeladu0102-boop/GovForge-Official-`, `main` at commit `6d3c18a` (merge of PR #27). Every number on the portfolio, the resume and the GovForge README should match this table. If the repo changes, re-run the commands below and update this file first.
+Verified on **December 16, 2026** (Sydney) against the public GovForge repo, `angeladu0102-boop/GovForge-Official-`, `main` at commit `6d3c18a` (merge of PR #27). Every number on the portfolio, the resume and the GovForge README should match this table. If the repo changes, re-run the commands below and update this file first.
 
 | Metric | Value | Included in the automated test total? |
 |---|---|---|
@@ -11,7 +11,7 @@ Verified on **Dec 16, 2026** (Sydney) against the public GovForge repo, `angelad
 | Merged pull requests | **26** (#1 to #14, #16 to #27) | n/a |
 | AI eval labeled cases | **8** (E1 to E8) | 1 of 8 (E7) is inside the 133 |
 
-Wording that is accurate: "133 automated tests run on every pull request, plus 21 tenant-isolation checks." Do not add them together (154): they are different suites run in different ways.
+Wording that is accurate: "133 automated tests run on every pull request, plus 21 tenant-isolation checks when database, authentication or API changes require validation." Do not add them together (154): they are different suites run in different ways.
 
 ## Evidence and counting method
 

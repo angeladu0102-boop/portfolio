@@ -87,7 +87,7 @@
 <!-- ================================================================ GOVFORGE -->
     <div class="story" id="s-govforge" data-p="govforge">
       <div class="casebar"><button class="back" data-close>← Back to all work</button><span class="label cpos">Case 1 of 3</span><span class="pn"><button data-open="evident" aria-label="Previous case: Evident R&amp;D">←</button><button data-open="hakeacare" aria-label="Next case: HakeaCare">→</button></span></div>
-      <span class="label meta">AI risk governance · My own product · Nov 2026 – present</span>
+      <span class="label meta">AI risk governance · My own product · Nov 2026 – present · Metrics verified December 16, 2026</span>
       <h3 tabindex="-1">GovForge</h3>
       <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
 
@@ -320,7 +320,7 @@
         <p class="decision"><span class="label">What's next</span>Before building more, I plan 20-minute walkthroughs with six information systems professors whose papers back GovForge, one feature per meeting. Their feedback decides what goes into v3.</p>
       </div>
 
-      <div class="results"><h4 class="label">8 · Results: delivered and measured</h4><ul><li>Delivered: a live app with a try-it-yourself demo</li><li>Measured: 133 unit tests on every pull request and 21 isolation checks before release</li><li>Measured: 0 under-ratings in the AI eval, at launch and on the Dec 15 rerun</li></ul></div>
+      <div class="results"><h4 class="label">8 · Results: delivered and measured</h4><ul><li>Delivered: a live app with a try-it-yourself demo</li><li>Measured: 133 unit tests on every pull request and 21 tenant-isolation checks when database, authentication or API changes require validation</li><li>Measured: 0 under-ratings in the AI eval, at launch and on the Dec 15 rerun</li></ul></div>
       <div class="results"><span class="label">Not measured yet</span><ul><li>Whether IT leads would use it: no customer interviews yet</li><li>Time to a first assessment: a target, not a result</li><li>Time saved for reviewers: not claimed</li></ul></div>
       <p class="team"><span class="label">The value I bring</span>I notice where a product could break the trust of the people relying on it, turn that risk into requirements engineers can test, and set the checks that prove it holds.</p><p class="team"><span class="label">What I learned</span>I built before I tested with users. For v3, the walkthroughs come before the code.</p>
       <div class="build"><div class="bhead"><span class="label">Product artifacts</span><p>The documents behind GovForge, on GitHub.</p></div><div class="cards c4"><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/PRD.md" target="_blank" rel="noopener"><b>PRD</b><span>Problem statement, users, goals, scope, requirements, assumptions and open questions</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/tickets.md" target="_blank" rel="noopener"><b>User stories</b><span>Acceptance criteria, failure cases and a definition of done</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/architecture.md" target="_blank" rel="noopener"><b>System diagram</b><span>Browser, server, database and AI, and how data moves</span><em>↗</em></a><a class="card" href="https://github.com/angeladu0102-boop/GovForge-Official-/blob/main/docs/test-results.md" target="_blank" rel="noopener"><b>Release gate</b><span>Test scenarios, results and the bar for ready</span><em>↗</em></a></div></div>
@@ -449,7 +449,7 @@
             <li><b>Clean handoff:</b> I answered the engineers' 16-question gap analysis and wrote a 12-item build checklist.</li>
             <li><b>Review rounds:</b> <mark>I clicked through every flow as each role, then read the code to confirm what was really built.</mark></li>
             <li><b>Actionable findings:</b> each one went out with a fix, a "done when" test, a priority, a status column and the questions only the engineers could answer.</li>
-            <li><b>Decision rights:</b> I ran release management in the team's development channel; the product lead decided scope and pricing, and the engineers decided how to build.</li>
+            <li><b>Decision rights:</b> I led release reviews in the team's development channel. The product lead decided scope and pricing. KOTAI’s engineers decided how to build and whether to release.</li>
           </ul>
         </div>
         <div class="gside">
@@ -465,7 +465,7 @@
           <ul class="pts">
             <li><b>Dec 15 staging test:</b> all 14 requirements, as a coordinator and as two providers, in Chrome and Safari.</li>
             <li><b>Two release blockers:</b> coordinators couldn't add their own notes on new supports, and AI drafts came out empty. <mark>Together they stop the core flow from note to signed report.</mark></li>
-            <li><b>Handed over:</b> each finding as a ticket with steps, expected and actual results and a "done when" test, plus seven yes/no questions for the engineers.</li>
+            <li><b>Handed over:</b> each finding as a ticket with steps, expected and actual results and a "done when" test, plus targeted yes/no questions for the engineers.</li>
           </ul>
         </div>
         <div class="gside">
@@ -505,7 +505,7 @@
       <div class="results"><h4 class="label">8 · Results: where each piece stands</h4><ul><li>Approved: leadership adopted 2 core features I chose from 8 ideas, and the split into a standalone app and a platform version</li><li>Recommended: 14 prioritized requirements and 5 release gates, now with the engineering team</li><li>Built on staging: a prototype, not yet launched to customers</li><li>Tested: the Dec 15 staging build against all 14 requirements, finding 2 release blockers and a gap in incident safety</li><li>Proposed: incident detection at note review, and 4 charge-once tests for every billing pull request (under review)</li></ul></div>
       <div class="results"><span class="label">Not measured yet</span><ul><li>Time saved per report: about 5 hours, projected from one coordinator's estimate, pending the pilot</li><li>Whether coordinators trust the AI drafts: needs the pilot</li></ul></div>
       <p class="team"><span class="label">The value I bring</span>I turn customer research and code reviews into specs an offshore engineering team can act on directly.</p><p class="team"><span class="label">What I learned</span>Strong-sounding interviews aren't all strong evidence. Ranking sessions by evidence changed which requirements came first.</p>
-      <div class="build"><div class="bhead"><span class="label">Documents I wrote for the team</span><p>Sanitized versions, shared with KOTAI's okay.</p></div><div class="cards c4"><a class="card" href="docs/HakeaCare-research-to-requirements.pdf" target="_blank" rel="noopener"><b>Research to requirements</b><span>Hypothesis results, 14 requirements and "done when" tests for engineering</span><em>↗</em></a><a class="card" href="docs/HakeaCare-release-gates.pdf" target="_blank" rel="noopener"><b>Release gates</b><span>The 5 checks to automate before production, and how I chose them</span><em>↗</em></a><a class="card" href="docs/HakeaCare-charge-once-tests.pdf" target="_blank" rel="noopener"><b>Charge-once tests</b><span>One release gate turned into 4 Given/When/Then tests</span><em>↗</em></a><a class="card" href="docs/HakeaCare-staging-review.pdf" target="_blank" rel="noopener"><b>Staging review</b><span>The Dec 15 build tested against all 14 requirements, plus my incident detection proposal</span><em>↗</em></a></div></div>
+      <div class="build"><div class="bhead"><span class="label">Documents I wrote for the team</span><p>Sanitized HakeaCare samples shared with KOTAI’s permission.</p></div><div class="cards c4"><a class="card" href="docs/HakeaCare-research-to-requirements.pdf" target="_blank" rel="noopener"><b>Research to requirements</b><span>Hypothesis results, 14 requirements and "done when" tests for engineering</span><em>↗</em></a><a class="card" href="docs/HakeaCare-release-gates.pdf" target="_blank" rel="noopener"><b>Release gates</b><span>The 5 checks to automate before production, and how I chose them</span><em>↗</em></a><a class="card" href="docs/HakeaCare-charge-once-tests.pdf" target="_blank" rel="noopener"><b>Charge-once tests</b><span>One release gate turned into 4 Given/When/Then tests</span><em>↗</em></a><a class="card" href="docs/HakeaCare-staging-review.pdf" target="_blank" rel="noopener"><b>Staging review</b><span>The Dec 15 build tested against all 14 requirements, plus my incident detection proposal</span><em>↗</em></a></div></div>
       <nav class="casenav" aria-label="More case studies"><button data-open="govforge"><span class="label">← Previous</span>GovForge</button><button data-close><span class="label">↑</span>All work</button><button data-open="evident"><span class="label">Next →</span>Evident R&amp;D</button></nav>
     </div>
 
@@ -681,7 +681,7 @@
       <div class="results"><h4 class="label">8 · Results: where each piece stands</h4><ul><li>Measured: 8 promises checked, 5 needed fixing</li><li>Recommended: 4 urgent fixes and 3 launch gates, each with a test, now with the engineering team</li><li>Set: the v2 feature rule, before the next adviser interviews</li></ul></div>
       <div class="results"><span class="label">Not measured yet</span><ul><li>Whether advisers save time: needs the validation interviews</li></ul></div>
       <p class="team"><span class="label">The value I bring</span>I find where the product and the code disagree before a customer does.</p>
-      <div class="build"><div class="bhead"><span class="label">Document I wrote for the team</span><p>Sanitized version, shared with KOTAI's okay.</p></div><div class="cards c4"><a class="card" href="docs/Evident-RD-prototype-review.pdf" target="_blank" rel="noopener"><b>Prototype review</b><span>8 promises traced to code, with "done when" tests and the decision each needs</span><em>↗</em></a></div></div>
+      <div class="build"><div class="bhead"><span class="label">Document I wrote for the team</span><p>Sanitized Evident R&amp;D sample shared with KOTAI’s permission.</p></div><div class="cards c4"><a class="card" href="docs/Evident-RD-prototype-review.pdf" target="_blank" rel="noopener"><b>Prototype review</b><span>8 promises traced to code, with "done when" tests and the decision each needs</span><em>↗</em></a></div></div>
       <nav class="casenav" aria-label="More case studies"><button data-open="hakeacare"><span class="label">← Previous</span>HakeaCare</button><button data-close><span class="label">↑</span>All work</button><button data-open="govforge"><span class="label">Next →</span>GovForge</button></nav>
     </div>
 
@@ -775,7 +775,12 @@ function close(){
 function sync(){
   clearTimeout(leaving);leaving=0;
   const p=caseFromHash();
-  if(p){if(p!==cur)show(p,true);return;}
+  if(p){
+    // Canonicalize the current entry without adding a second history step.
+    if(location.hash!=='#'+p)history.replaceState(history.state,'','#'+p);
+    if(p!==cur)show(p,true);
+    return;
+  }
   if(!cur)return;
   const card=hide(), s=hs(), target=location.hash&&document.getElementById(location.hash.slice(1));
   if(typeof s.scrollY==='number')jumpTo(s.scrollY);

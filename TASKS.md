@@ -58,9 +58,7 @@ All on `claude/content-engineering`, after handoff commit `a4cd183`. None of the
 
 Outside this repo:
 - **GovForge repo:** branch `claude/readme-metrics`, commit `1c0ccfd`, changes the README's "Decision log (17 decisions)" to 19. Not merged; no PR opened.
-- **Resume:** the editable Word file Claude can reach (`portfolio-drafts/Angela_Du_Resume.docx`, saved Dec 14) is older than the site's `Angela_Du_Resume.pdf` (Dec 15, which adds the staging-testing bullet). A copy with only the three numbers changed is saved as `portfolio-drafts/Angela_Du_Resume_metrics-Dec16.docx`; the original is untouched. The site PDF was not regenerated, because doing it from the older Word file would drop the Dec 15 bullet. Replacement text for the current resume:
-  - "merged 25 pull requests and documented 18 decision records" → "merged 26 pull requests and documented 19 decision records"
-  - "release gates of 122 automated tests run on every pull request plus 21 tenant-isolation checks" → "release gates of 133 automated tests run on every pull request plus 21 tenant-isolation checks"
+- **Résumé:** Angela supplied the current one-page PDF. It retains the staging review and matches the verified GovForge counts. For the next export, change “Ran release management” to “Led release reviews” in the KOTAI bullet. The PDF stays unchanged until Angela supplies a replacement.
 
 ### What changed in the case-navigation script (for Codex)
 
