@@ -89,7 +89,7 @@
       <div class="casebar"><button class="back" data-close>← Back to all work</button><span class="label cpos">Case 1 of 3</span><span class="pn"><button data-open="evident" aria-label="Previous case: Evident R&amp;D">←</button><button data-open="hakeacare" aria-label="Next case: HakeaCare">→</button></span></div>
       <span class="label meta">AI risk governance · My own product · Nov 2026 – present · Metrics verified December 16, 2026</span>
       <h3 tabindex="-1">GovForge</h3>
-      <div class="acts"><a class="btn" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
+      <div class="acts"><button class="btn" id="walk-start">Explore the walkthrough ↓</button><a class="btn ghost" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Try the live app <span aria-hidden="true">↗</span></a><span class="actnote">No sign-up: choose "Try the demo" to get your own sandbox</span></div>
 
       <div class="stats" aria-label="GovForge at a glance">
         <div class="stat"><b>133</b><span>unit tests run on every pull request</span><em>Measured</em></div>
@@ -106,7 +106,18 @@
         </div>
         <div><span class="label">My role and status</span><span class="badge live">Live in production · v0.1</span><ul class="owned"><li><b>Mine:</b> the problem, PRD, user stories, 19 decision records, every acceptance test and every release</li><li><b>Engineering:</b> I directed Claude Code as my engineering team; it proposed options, I chose</li><li><b>Status:</b> live with a public demo, no outside users yet</li></ul></div>
       </div>
+<section class="walk" aria-labelledby="walk-title">
+<div class="walk-top"><span class="mono blue">GovForge / Product walkthrough</span><span class="mono">Demo</span></div>
+<h4 id="walk-title">Who decides the risk rating?</h4>
+<nav aria-label="Walkthrough steps"></nav>
+<article><div><button class="mat" aria-label="Enlarge screenshot"><span class="screen"><img id="shot" loading="lazy" alt=""></span></button><div class="bar"><span id="caption"></span><button id="expand">Full image ↗</button></div></div>
+<section class="copy" aria-live="polite"><div id="step" class="mono blue"></div><h5></h5><p id="description"></p><button class="ref" id="ref"></button></section></article>
+<div class="walk-foot"><button id="prev">← Previous</button><small id="count"></small><button id="next"></button></div>
+<dialog aria-labelledby="label"><div class="line"><b id="label"></b><button id="zoom">Zoom in</button><button id="close">Close ×</button></div><div id="canvas" tabindex="0" role="region" aria-label="Enlarged screenshot"><img id="full" alt=""></div></dialog>
+</section>
+<details class="prior-shot"><summary>Another assessment example · ChatGPT</summary>
       <figure class="gshot"><div class="frame"><a href="govforge-criteria.png" target="_blank" rel="noopener" title="Open full screenshot"><img src="govforge-criteria.png" alt="GovForge risk assessment: rating, reasons and controls, each citing framework criteria" onerror="this.onerror=null;this.src='govforge-1.jpg';this.parentNode.href='govforge-1-full.png'"></a></div><figcaption class="ctl"><span>Risk assessment · click to open full size</span><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">See it live ↗</a></figcaption></figure>
+</details>
       <div class="moves"><div><span class="mnum">01</span><b>Find the gap</b><p class="mh">An AI-only rating isn't safe enough for a compliance tool.</p><p class="md">A rating set by the AI alone can't be traced to a rule, so a tool handling health or financial data could come back rated too low.</p></div><div><span class="mnum">02</span><b>Write the fix</b><p class="mh">Sensitive data sets a minimum the AI can't go below.</p><p class="md">Final risk is the higher of a deterministic rules floor and the AI's answer, every AI answer passes a format check, and a reviewer can override with a reason.</p></div><div><span class="mnum">03</span><b>Gate the release</b><p class="mh">Every change is checked before it reaches a user.</p><p class="md">133 tests run on every pull request, and I don't merge until they pass. I broke the risk rule on purpose and 4 tests caught it (<a class="ul" href="gf-regression.png" target="_blank" rel="noopener">see it ↗</a>).</p></div></div>
 
       <div class="grounded">
@@ -708,7 +719,7 @@ govforge:['Risk assessment']};
 function slides(p,link){return SH[p].map((t,i)=>{const img=`<img src="${p}-${i+1}.jpg" alt="${t}">`;return `<div class="slide${i?'':' on'}">${link?`<a href="${p}-${i+1}-full.png" target="_blank" rel="noopener" title="Open full screenshot">${img}</a>`:img}</div>`}).join('')}
 // gallery tiles: one still lead image each
 const LEAD={govforge:'GovForge risk assessment: rating, reasons and controls',hakeacare:'Coordinator dashboard: report waiting for sign-off',evident:'Company overview: connected tools'};
-document.querySelectorAll('.piece').forEach(el=>{const p=el.dataset.p;el.querySelector('.frame').innerHTML=p==='govforge'?`<div class="slide on"><img src="govforge-criteria.png" alt="${LEAD[p]}" onerror="this.onerror=null;this.src='govforge-lead.jpg'"></div>`:`<div class="slide on"><img src="${p}-lead.jpg" alt="${LEAD[p]}"></div>`;});
+document.querySelectorAll('.piece').forEach(el=>{const p=el.dataset.p;el.querySelector('.frame').innerHTML=p==='govforge'?`<div class="slide on"><img src="gf-register.png" alt="GovForge register with tools, risk levels and review dates" onerror="this.onerror=null;this.src='govforge-lead.jpg'"></div>`:`<div class="slide on"><img src="${p}-lead.jpg" alt="${LEAD[p]}"></div>`;});
 
 // story viewers: click-through screenshots
 document.querySelectorAll('.viewer').forEach(v=>{
@@ -811,6 +822,33 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)close();});
 {const p0=caseFromHash();
  if(p0){history.replaceState({...hs(),view:'case',case:p0},'','#'+p0);show(p0,true);}
  else if(typeof hs().scrollY==='number')jumpTo(hs().scrollY);}
+
+// Local screenshot walkthrough. Steps never change the case URL or browser history.
+(()=>{
+const root=document.querySelector('.walk');
+document.getElementById('walk-start').onclick=()=>{
+  root.scrollIntoView({block:'start'});
+  root.querySelector('[aria-current]').focus({preventScroll:true});
+};
+const data=[
+['Register','register','Find Copilot in the register','Microsoft 365 Copilot is approved for company-wide use. Approval and risk are tracked separately. The register shows a Medium rating for this use.','AI tool register',145,-7,-72,'login','See the demo entry page'],
+['Context','details','What goes into a recap?','Staff use Copilot to summarize email and meetings. The tool record identifies two kinds of data involved here — internal business information and employee personal data.','Copilot · Tool details',116,-4,-46,'add','See the blank registration form'],
+['Assessment','01-medium-assessment','Why Medium?','Copilot can surface files a person already has permission to open. That makes overshared documents easier to find. The first reason links directly to the Map section of NIST’s AI Risk Management Framework.','Copilot · AI draft',151,-10,-26,'nist-map','View NIST AI RMF §5.2 · Map'],
+['Review','02-reviewer-reason','What if someone speaks up?','A reviewer considers an employee raising a sensitive concern in a meeting. Who might receive the recap? The reviewer selects High and asks for access checks, exclusions for sensitive meetings and a way to correct recaps.','Copilot · Reviewer input',115,-9,-1],
+['Decision','03-saved-override','A reviewer raises the risk to High','GovForge keeps the original Medium rating beside the reviewer’s High rating. Anyone reviewing the decision can see the reason, who made the change and when.','Copilot · Saved override',125,-7,-7],
+['Follow-up','updated','The decision reaches the register','Copilot now appears as High risk. The register keeps the original Medium rating visible and shows the next review date, so the team can follow up.','AI tool register · After review',129,-2,0]
+];
+const $=s=>root.querySelector(s),num=i=>String(i+1).padStart(2,'0');let i=0;
+data.forEach(([name],k)=>{let b=document.createElement('button');b.innerHTML='<small>'+num(k)+'</small><span>'+name+'</span>';b.setAttribute('aria-label',num(k)+' '+name);b.onclick=()=>show(k);$('nav').append(b)});
+function show(k){i=k;let [name,file,title,desc,cap,w,x,y,extra,txt]=data[k];root.querySelectorAll('nav button').forEach((b,j)=>{if(j===k)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});let screen=$('.screen');delete screen.dataset.row;if(k===0||k===5)screen.dataset.row=k?'after':'before';$('#shot').src=`gf-${file}.png`;$('#shot').alt=cap;$('#shot').style.cssText='width:'+w+'%;left:'+x+'%;top:'+y+'%';$('#caption').textContent=cap;$('#step').textContent=num(k)+' / '+name;$('h5').textContent=title;$('#description').textContent=desc;$('#count').textContent=num(k)+' / 06';$('#prev').disabled=!k;$('#next').textContent=k===5?'Start again ↺':data[k+1][0]+' →';$('#ref').hidden=!extra;$('#ref').textContent=txt+' ↗';$('#ref').onclick=()=>openShot(extra,txt)}
+function openShot(f,t){$('#full').src=`gf-${f}.png`;$('#full').alt=t;$('#label').textContent=t;$('#full').className='';$('#full').style.width='';$('#zoom').textContent='Zoom in';$('dialog').showModal();$('#canvas').scrollTo(0,0)}
+$('#zoom').onclick=$('#full').onclick=()=>{
+  const image=$('#full'), big=image.classList.toggle('big');
+  image.style.width=big?Math.max(image.naturalWidth, $('#canvas').clientWidth*1.65)+'px':'';
+  $('#zoom').textContent=big?'Fit image':'Zoom in';
+};
+$('#close').onclick=()=>$('dialog').close();$('.mat').onclick=$('#expand').onclick=()=>openShot(data[i][1],data[i][4]);$('#prev').onclick=()=>show(Math.max(0,i-1));$('#next').onclick=()=>show((i+1)%data.length);root.onkeydown=e=>{if($('dialog').open){e.stopPropagation();return;}if(e.key==='ArrowRight'&&i<5)show(i+1);if(e.key==='ArrowLeft'&&i)show(i-1)};show(0);
+})();
 
 // gentle reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;if(!RM){const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*80+'ms';}el.classList.add('in');io.unobserve(el);}),{threshold:.15});
