@@ -27,7 +27,7 @@
 </div></header>
 <main id="main" tabindex="-1">
 
-<section class="hero" id="top"><div class="wrap">
+<section class="hero" id="top"><div class="hero-atmos" aria-hidden="true"><canvas></canvas></div><div class="wrap">
   <div class="htext">
     <h1 class="reveal"><span><i>Angela</i></span><span><i>Du</i></span></h1>
     <p class="rv hl">I build AI and B2B products where <b>user needs meet technical execution</b>.</p>
@@ -864,6 +864,56 @@ new IntersectionObserver(es=>{vis=es[0].isIntersecting;schedule();}).observe(cv)
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const v=b.dataset.copy,n=document.getElementById('mailnote');
 let ok=false;try{await navigator.clipboard.writeText(v);ok=true;}catch(e){const t=document.createElement('textarea');t.value=v;t.style.position='absolute';t.style.left='-9999px';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy');}catch(_){}t.remove();}
 if(!ok){location.href='mailto:'+v;return;}n.textContent='Copied to clipboard ✓';n.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>{n.textContent='Click to copy';n.classList.remove('on');},2200);}));
+</script>
+<!-- Hero atmosphere: decorative NeatGradient (@firecms/neat 1.1.2), isolated from the page scripts above.
+     Loads only with motion allowed and WebGL available; otherwise the static CSS gradient in site.css shows. -->
+<script type="importmap">{"imports":{"@firecms/neat":"https://cdn.jsdelivr.net/npm/@firecms/neat@1.1.2/dist/index.es.js"},"integrity":{"https://cdn.jsdelivr.net/npm/@firecms/neat@1.1.2/dist/index.es.js":"sha384-kiskk7auUDr+d4dRvVp4a/drivY+57qJ1iO8++vOrAp2L2x00Iq0jgDtPSGMiC0x"}}</script>
+<script type="module">
+const NEAT_LICENSE_KEY = ''; // Neat shows a small watermark until a domain license key is added here.
+const box = document.querySelector('.hero-atmos');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const hasGL = () => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; } };
+const SPEED = 1.1;
+if (box && !still.matches && hasGL()) {
+  try {
+    const { NeatGradient } = await import('@firecms/neat');
+    const g = new NeatGradient({
+      ref: box.querySelector('canvas'),
+      colors: [
+        { color: '#FAFAF8', enabled: true },  // page off-white
+        { color: '#F4EFE4', enabled: true },  // ivory
+        { color: '#BAC4F3', enabled: true },  // periwinkle
+        { color: '#D4C9F0', enabled: true },  // lavender
+        { color: '#C3D8EC', enabled: true },  // mist blue
+        { color: '#FAFAF8', enabled: true },  // page off-white
+      ],
+      speed: SPEED, horizontalPressure: 4, verticalPressure: 5,
+      waveFrequencyX: 2, waveFrequencyY: 3, waveAmplitude: 4,
+      shadows: 2, highlights: 1, colorBrightness: 1, colorSaturation: 0, colorBlending: 8,
+      backgroundColor: '#FAFAF8', backgroundAlpha: 1,
+      grainScale: 2, grainIntensity: 0.05, grainSparsity: 0, grainSpeed: 0.1,
+      resolution: 0.4, renderScale: 0.6,
+      yOffset: 17977, yOffsetWaveMultiplier: 1, yOffsetColorMultiplier: 4.8, yOffsetFlowMultiplier: 5.3,
+      flowEnabled: true, flowDistortionA: 3.7, flowDistortionB: 0.8, flowScale: 1.6, flowEase: 0.32,
+      domainWarpEnabled: true, domainWarpIntensity: 0.1, domainWarpScale: 2.4,
+      vignetteIntensity: 0, vignetteRadius: 0.55,
+      bloomIntensity: 0.35, bloomThreshold: 0.75, chromaticAberration: 1.5,
+      shapeType: 'plane', shapeRotationX: 0, shapeRotationY: 0, shapeRotationZ: 0,
+      planeBend: 2.3, planeTwist: -2.9, silhouetteFade: 0.83, ribbonFade: 0.5,
+      cameraRotationX: -0.007, cameraRotationY: -0.238, cameraZoom: 1,
+      licenseKey: NEAT_LICENSE_KEY || undefined,
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('live')));
+    // The bottom fade (site.css .licensed) switches on only after Neat itself has verified the key,
+    // so an invalid or missing key never hides the watermark.
+    if (NEAT_LICENSE_KEY) { let n = 0; const t = setInterval(() => { if (g._licensed === true) { box.classList.add('licensed'); clearInterval(t); } else if (++n > 20) clearInterval(t); }, 250); }
+    // One control for all hero motion: the existing "Pause animation" button also holds the gradient still.
+    const motion = document.querySelector('.motion');
+    const sync = () => { g.speed = still.matches || (motion && /^resume/i.test(motion.textContent.trim())) ? 0 : SPEED; };
+    if (motion) motion.addEventListener('click', () => setTimeout(sync, 0));
+    still.addEventListener('change', sync);
+  } catch (_) { /* keep the static fallback */ }
+}
 </script>
 </body>
 </html>

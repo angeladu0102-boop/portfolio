@@ -449,3 +449,36 @@ header nav a:is(:focus-visible,[aria-current]),.more:focus-visible{
 .motion:hover,.motion:focus-visible{color:var(--accent)}
 .story [role="region"]{scroll-margin-top:var(--sp-9)}
 @media(prefers-reduced-motion:reduce){.motion{display:none}}
+
+
+/* Hero atmosphere (decorative). A static CSS gradient is the fallback for reduced motion, no WebGL,
+   or before the NeatGradient canvas fades in. Nothing here changes content, order or interaction. */
+.hero{position:relative;isolation:isolate}
+.hero>.wrap{position:relative;z-index:1}
+.hero-atmos{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(42% 60% at 76% 40%,rgba(186,196,243,.5),rgba(186,196,243,0) 70%),
+    radial-gradient(34% 48% at 92% 78%,rgba(212,201,240,.5),rgba(212,201,240,0) 70%),
+    radial-gradient(30% 40% at 60% 6%,rgba(195,216,236,.45),rgba(195,216,236,0) 70%),
+    var(--bg)}
+.hero-atmos canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.6s var(--ease);
+  -webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.55) 30%,#000 60%);mask-image:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.55) 30%,#000 60%)}
+.hero-atmos.live canvas{opacity:1}
+@media(max-width:899px){.hero-atmos canvas{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.28) 70%,#000 92%);mask-image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.28) 70%,#000 92%)}}
+/* With a verified Neat license (no watermark), the gradient also fades out before the hero's bottom edge. */
+.hero-atmos.licensed canvas{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.55) 30%,#000 60%),linear-gradient(180deg,#000 55%,transparent 96%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,.55) 30%,#000 60%),linear-gradient(180deg,#000 55%,transparent 96%);mask-composite:intersect}
+@media(max-width:899px){.hero-atmos.licensed canvas{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.28) 60%,rgba(0,0,0,.6) 80%,transparent 98%);mask-image:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.28) 60%,rgba(0,0,0,.6) 80%,transparent 98%)}}
+@media(prefers-reduced-motion:reduce){.hero-atmos canvas{display:none}}
+/* Small mono text over the gradient keeps AA contrast on every frame: a soft backing, drawn with a shadow so layout doesn't move. */
+.hero .hgfx figcaption,.hero .motion{background:rgba(250,250,248,.88);box-shadow:0 0 0 4px rgba(250,250,248,.88);border-radius:2px}
+
+/* About: a still, localized halo in the same palette around the portrait. The photo itself is untouched. */
+.aphoto{position:relative;isolation:isolate}
+.aphoto::before{content:"";position:absolute;inset:-12% -14%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 32% 26%,rgba(186,196,243,.7),rgba(186,196,243,0)),
+    radial-gradient(closest-side at 72% 62%,rgba(212,201,240,.65),rgba(212,201,240,0)),
+    radial-gradient(closest-side at 40% 84%,rgba(195,216,236,.6),rgba(195,216,236,0))}
+@media(max-width:899px){.aphoto::before{inset:-8% -12px}}
+@media(max-width:479px){.aphoto::before{inset:-6% 0}}
