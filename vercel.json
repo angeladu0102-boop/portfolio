@@ -1,3 +1,5 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "buildCommand": "mkdir -p dist/docs && cp index.html about.html site.css content-components.css Angela_Du_Resume.pdf *.jpg *.png *.svg dist/ && cp docs/*.pdf dist/docs/",
+  "outputDirectory": "dist"
 }

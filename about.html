@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>About · Angela Du — Aspiring Technical Product Manager</title>
-<meta name="description" content="About Angela Du: an Information Systems student at Loyola Marymount University and aspiring technical PM, raised between Beijing and Los Angeles. Product approach, experience, skills and education.">
-<meta property="og:title" content="About · Angela Du — Aspiring Technical Product Manager">
+<title>About · Angela Du — Technical Product Manager</title>
+<meta name="description" content="About Angela Du: Information Systems & Business Analytics at Loyola Marymount University and Product Management Intern at KOTAI, raised between Beijing and Los Angeles. Product approach, experience, skills and education.">
+<meta property="og:title" content="About · Angela Du — Technical Product Manager">
 <meta property="og:description" content="A technical PM who makes sure software keeps its promises, in industries where getting the details wrong affects real people.">
 <meta property="og:image" content="https://angelad-portfolio.vercel.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -15,18 +15,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="content-components.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <header><div class="wrap">
   <a class="me" href="/">Angela Du</a>
   <nav><a class="ul" href="/#work">Work</a><a class="ul nx" href="#experience">Experience</a><a class="ul nx" href="#skills">Skills</a><a class="ul" href="/about" aria-current="page">About</a><a class="ul" href="Angela_Du_Resume.pdf" target="_blank" rel="noopener">Resume</a><a class="ul" href="#contact">Contact</a></nav>
 </div></header>
+<main id="main" tabindex="-1">
 
 <section class="ahero"><div class="wrap">
   <span class="label">About</span>
   <h1 class="reveal"><span><i>Two languages,</i></span><span><i>two worlds.</i></span></h1>
-  <p class="lede rv">I'm an aspiring technical product manager, raised between Beijing and Los Angeles and studying Information Systems &amp; Business Analytics at Loyola Marymount University. I make sure software keeps its promises, in industries where getting the details wrong affects real people.</p>
+  <p class="lede rv">I'm a technical product manager in training, raised between Beijing and Los Angeles and studying Information Systems &amp; Business Analytics at Loyola Marymount University. I build AI and B2B products where user needs meet technical execution, and I make sure software keeps its promises.</p>
 </div></section>
 
 <section class="block flush"><div class="wrap astory">
@@ -45,33 +48,35 @@
 
 <section class="block" id="approach"><div class="wrap">
   <div class="head rv"><span class="label">How I approach product management</span><h2>Four habits, in every project.</h2></div>
-  <div class="sk rv">
-    <div><span class="label">Start with the user</span><p>I talk to the people with the problem before writing requirements. At KOTAI, support coordinator interviews set what HakeaCare's prototype needed to do first.</p></div>
-    <div><span class="label">Define the problem</span><p>I turn needs into requirements with a "done when" test an engineer can check, and every PRD names its assumptions and open questions.</p></div>
-    <div><span class="label">Bridge business and engineering</span><p>I read the code against what the product promises, then bring engineers each gap as a decision they can make in one meeting.</p></div>
-    <div><span class="label">Measure what matters</span><p>I set the bar for "ready" before testing, and label every result as measured, projected or still a target.</p></div>
-  </div>
+  <ol class="pillars rv">
+    <li><b>Start with the user</b><p>I talk to the people with the problem before writing requirements. At KOTAI, support coordinator interviews set what HakeaCare needed to do first.</p></li>
+    <li><b>Define the problem</b><p>I frame problems as hypotheses to test, then turn what holds up into requirements with a "done when" test an engineer can check.</p></li>
+    <li><b>Bridge business and engineering</b><p>I read the code against what the product promises, then bring engineers each gap as a decision they can make in one meeting.</p></li>
+    <li><b>Measure and gate quality</b><p>I set the bar for "ready" before testing, gate releases on it, and label every result as measured, projected or a target.</p></li>
+  </ol>
 </div></section>
 
 <section class="block" id="experience"><div class="wrap">
   <div class="head rv"><span class="label">Experience and education</span><h2>Where I've done the work.</h2></div>
   <ol class="xp">
-    <li class="rv"><span class="when">Oct 2026 – Present<br>Sydney, Australia</span><div><h3>Product Management &amp; User Research Intern</h3><div class="org">KOTAI · technology product consultancy</div><ul>
-      <li>Led discovery for HakeaCare, an AI product for disability-care workers: benchmarked 6 competitors and narrowed 8 ideas to the 2 core features leadership adopted.</li>
-      <li>Ran 6 support coordinator interviews against 6 pass/fail hypotheses, projecting about 5 hours saved per report, then wrote 14 prioritized requirements with acceptance criteria and 5 pre-pilot trust features.</li>
-      <li>Iterated a web and mobile prototype through 5 versions in one week into 3 role-based interfaces in the client's live platform, handing scope to engineers in India through a 16-question gap analysis.</li>
-      <li>Designed and validated Evident R&amp;D, a two-sided evidence tool for Australia's R&amp;D Tax Incentive, through usability interviews with founders and tax advisers.</li>
-      <li>Reviewed two prototypes end to end against every promise they make to users, before the next build. HakeaCare: 6 gaps, each turned into a platform requirement. Evident R&amp;D: 8 promises checked and 5 needing a fix (4 before the next prototype, 1 later), plus 3 launch gates with pass/fail tests for engineering.</li></ul></div></li>
+    <li class="rv"><span class="when">Oct 2026 – Present<br>Sydney, Australia</span><div><h3>Product Management &amp; User Research Intern</h3><div class="org">KOTAI · AI engineering firm</div><ul>
+      <li>Led discovery for HakeaCare, an AI product for disability support coordinators: benchmarked 6 competitors and narrowed 8 ideas to the 2 core features leadership adopted.</li>
+      <li>Interviewed 6 support coordinators against 6 pass/fail hypotheses; the findings moved missing-note tracking to top priority and became 14 prioritized requirements, 6 of them needed before the pilot, each with a "done when" test.</li>
+      <li>Led release reviews with the engineering team in India: reviewed each build as every user role and in the code, and proposed 5 automated release gates plus Given/When/Then tests that a payment charges only once.</li>
+      <li>Tested the staging build against all 14 requirements, traced errors to failed API calls, found 2 release blockers and handed engineers a prioritized fix list, plus a proposal for AI-flagged incident review.</li>
+      <li>Reviewed the Evident R&amp;D tax-incentive prototype by tracing 8 product promises into the code: 5 needed a fix (4 before the next prototype), plus 3 launch gates with pass/fail tests.</li></ul>
+      <p class="tlinks"><a class="ul" href="/#hakeacare">HakeaCare case study →</a><a class="ul" href="/#evident">Evident R&amp;D case study →</a></p></div></li>
     <li class="rv"><span class="when">Nov 2026 – Present<br>Independent</span><div><h3>Product Lead, GovForge</h3><div class="org">AI risk assessment platform · Next.js, PostgreSQL, Claude API</div><ul>
-      <li>Took it from PRD to production: 23 merged PRs and 18 decision records, each with the options I turned down.</li>
-      <li>Set release criteria before testing an LLM evaluation suite; at launch, 7/7 cases landed in range with zero under-ratings, backed by a rules-based risk floor.</li>
-      <li>Owned QA and release: 122 automated tests run on every pull request, and checks that one company can't see another's data run before each release. Hand testing caught bugs the written criteria missed, like a missing loading spinner.</li></ul>
-      <p class="tlinks"><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener">GitHub ↗</a><a class="ul" href="/#work">Case study →</a></p></div></li>
+      <li>Took it from PRD to production: 26 merged pull requests and 19 decision records, each with the options I turned down.</li>
+      <li>Set release criteria before running an LLM evaluation suite of 8 labeled cases: zero under-ratings at launch and on every rerun since, backed by a deterministic risk floor the AI can raise but never lower.</li>
+      <li>Owned QA and release: 133 unit tests run on every pull request, and I run 21 automated checks for tenant isolation when database, authentication or API changes require validation. Hand testing caught bugs the written criteria missed, like a missing loading spinner.</li></ul>
+      <p class="tlinks"><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener">GitHub ↗</a><a class="ul" href="/#govforge">Case study →</a></p></div></li>
     <li class="rv"><span class="when">Jan 2026 – Mar 2026<br>Los Angeles, CA</span><div><h3>Campus Growth Lead</h3><div class="org">World (Tools for Humanity)</div><ul>
       <li>Diagnosed data privacy as the main adoption barrier from student feedback, and refocused the pitch on users' concerns.</li>
       <li>Ran 12+ campus activations and 10+ events with 3 to 5 partner organizations each, onboarding 300+ students against regional KPIs.</li></ul></div></li>
     <li class="rv"><span class="when">Aug 2025 – Nov 2025<br>Los Angeles, CA</span><div><h3>Growth Intern</h3><div class="org">Winford Wealth · Y Combinator-backed fintech</div><ul>
       <li>Validated demand through 13 customer interviews before any build, finding two unmet needs: repayment follow-ups on shared expenses and USD-only transfers for students abroad.</li>
+      <li>Turned those findings into Split and Settle, a cost-splitting concept that won a prize in a CEO-judged pitch competition.</li>
       <li>Analyzed product usage across 500+ user records and built KPI dashboards in Google Sheets for onboarding, retention and conversion.</li></ul></div></li>
     <li class="rv"><span class="when">Expected May 2028<br>Los Angeles, CA</span><div><h3>BBA, Information Systems &amp; Business Analytics</h3><div class="org">Loyola Marymount University</div><ul>
       <li>GPA 3.7 · Dean's List 2025, 2026</li>
@@ -80,24 +85,27 @@
 </div></section>
 
 <section class="block" id="skills"><div class="wrap">
-  <div class="head rv"><span class="label">Skills</span><h2>By category, all used hands-on.</h2></div>
-  <div class="sk sk3 rv">
-    <div><span class="label">Product management</span><p>Customer discovery and interviews, PRDs, user stories and acceptance criteria, prioritization, competitive research, prototyping, usability testing</p></div>
-    <div><span class="label">Technical</span><p>Next.js, PostgreSQL on Supabase (row-level security), REST API routes, SQL, Claude API, GitHub</p></div>
-    <div><span class="label">Data and analytics</span><p>Success metrics and KPIs, KPI dashboards in Google Sheets, product usage analysis, Tableau</p></div>
-    <div><span class="label">Delivery and QA</span><p>Release gates and release management, acceptance testing, automated tests in CI (Vitest, GitHub Actions), incident logs</p></div>
-    <div><span class="label">AI</span><p>LLM evaluation, prompt engineering, validating structured AI output, Claude Code</p></div>
-    <div><span class="label">Languages</span><p>English and Mandarin (bilingual)</p></div>
+  <div class="head rv"><span class="label">Skills</span><h2>By category, and how I've used each.</h2></div>
+  <div class="sk sk5 rv">
+    <div><span class="label">Product management</span><ul class="lvl"><li>Customer discovery and interviews</li><li>PRDs and user stories</li><li>Acceptance criteria (Given/When/Then)</li><li>Prioritization (MoSCoW, P1–P3)</li><li>Competitive research</li><li>Prototype reviews</li></ul></div>
+    <div><span class="label">Technical</span><ul class="lvl"><li>Next.js</li><li>PostgreSQL on Supabase, row-level security</li><li>REST API routes</li><li>SQL</li><li>GitHub and pull requests</li></ul></div>
+    <div><span class="label">Data and analytics</span><ul class="lvl"><li>Success metrics and KPIs</li><li>KPI dashboards in Google Sheets</li><li>Product usage analysis</li><li class="fam">Tableau</li></ul></div>
+    <div><span class="label">Execution and QA</span><ul class="lvl"><li>Release gates and release management</li><li>Acceptance and staging testing</li><li>Automated tests in CI (Vitest, GitHub Actions)</li><li>Incident logs</li></ul></div>
+    <div><span class="label">AI</span><ul class="lvl"><li>LLM evaluation suites</li><li>Prompt engineering</li><li>Validating structured AI output</li><li>Claude API and Claude Code</li></ul></div>
   </div>
+  <p class="skkey rv">All used hands-on in the work above, unless marked familiar. Languages: English and Mandarin, bilingual.</p>
 </div></section>
 
 <section class="block contact" id="contact"><div class="wrap rv">
   <span class="label">Contact</span>
   <h2>Let's build something true.</h2>
+  <p class="opento"><b>Angela Du</b> · Information Systems &amp; Business Analytics, Loyola Marymount University, class of 2028 · Product Management Intern at KOTAI</p>
+  <p class="opento">Seeking Spring and Summer 2027 internships and roles in technical PM, AI PM, associate PM, product operations and product analysis. Based in Los Angeles, open to remote.</p>
   <div class="mailrow"><button class="mail ul" type="button" data-copy="angeladu0102@gmail.com" aria-describedby="mailnote">angeladu0102@gmail.com</button><span class="mailnote" id="mailnote" role="status" aria-live="polite">Click to copy</span></div>
   <div class="row"><a class="ul" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=angeladu0102@gmail.com&amp;su=Hi%20Angela%20%E2%80%94%20from%20your%20portfolio" target="_blank" rel="noopener">Email me in Gmail ↗</a><a class="ul" href="Angela_Du_Resume.pdf" download="Angela_Du_Resume.pdf">Download resume ↓</a><a class="ul" href="https://www.linkedin.com/in/du-angela/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </div></section>
 
+</main>
 <footer><div class="wrap"><span>© 2026 Angela Du</span><span>Find the gap · Write the fix · Gate the release</span></div></footer>
 
 <script>
