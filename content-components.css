@@ -193,9 +193,6 @@
 .walk .mono,.walk small{font-family:var(--font-mono)}
 .walk .walk-foot button,.walk nav button{min-height:var(--control-h)}
 .walk .walk-foot,.walk nav,.walk article{position:static}
-.prior-shot{margin-top:var(--sp-5)}
-.prior-shot summary{cursor:pointer;color:var(--accent);padding-block:var(--sp-3)}
-.prior-shot .gshot{margin-top:var(--sp-3)}
 .piece[data-p="govforge"] .frame{background:#ecebe6;padding:4% 8%}
 .piece[data-p="govforge"] .slide{inset:7% 8%;border:var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 3px 10px #0001}
 .walk button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
