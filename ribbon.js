@@ -31,8 +31,37 @@
   try{
     gradient=new window.neat.NeatGradient({...config,ref,speed:reduce.matches?0:config.speed});
   }catch{if(!shared)control.hidden=true;ref.hidden=true;return}
+  // Keep a stable render cadence. Only About responds to scroll velocity.
+  let running=false,frame=0,boost=0,target=0,previousY=scrollY,lastScroll=0,lastFrame=0;
+  function easeSpeed(now){
+    const dt=Math.max(0,Math.min(64,now-lastFrame));
+    lastFrame=now;
+    if(now-lastScroll>85)target=0;
+    const duration=target>boost?90:340;
+    boost+=(target-boost)*(1-Math.exp(-dt/duration));
+    if(!target&&boost<0.01)boost=0;
+    gradient.speed=config.speed+boost;
+    frame=target||boost?requestAnimationFrame(easeSpeed):0;
+  }
+  if(about)window.addEventListener('scroll',()=>{
+    const now=performance.now(),distance=Math.abs(scrollY-previousY);
+    previousY=scrollY;
+    if(!running||!distance)return;
+    const elapsed=Math.max(8,Math.min(50,now-lastScroll));
+    lastScroll=now;
+    target=Math.min(1.5,distance/elapsed*1.2);
+    if(!frame){
+      lastFrame=now;
+      frame=requestAnimationFrame(easeSpeed);
+    }
+  },{passive:true});
   function sync(){
-    gradient.speed=paused||!visible||reduce.matches||document.hidden||document.querySelector('dialog[open]')?0:config.speed;
+    running=visible&&!paused&&!reduce.matches&&!document.hidden&&!document.querySelector('dialog[open]');
+    if(!running){
+      cancelAnimationFrame(frame);
+      frame=boost=target=0;
+    }
+    gradient.speed=running?config.speed+boost:0;
     if(shared)return;
     control.hidden=reduce.matches;
     control.textContent=paused?'Resume animation':'Pause animation';

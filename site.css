@@ -451,10 +451,9 @@ header nav a:is(:focus-visible,[aria-current]),.more:focus-visible{
 @media(prefers-reduced-motion:reduce){.motion{display:none}}
 
 /* Decorative layer only. Keep the original hero grid and animation. */
-.hero,.ahero{position:relative;isolation:isolate;background:linear-gradient(120deg,#F5F2EC,#CEC4DF,#A7B5D8,#B8CCE3)}
-.ahero{background:linear-gradient(120deg,#F7F5F2,#E8D7BF,#E5C9D1,#C8BEDB)}
+.hero{position:relative;isolation:isolate;background:linear-gradient(120deg,#F5F2EC,#CEC4DF,#A7B5D8,#B8CCE3)}
 #ribbon,.hero::before,.ahero::before{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
-.hero::before,.ahero::before{content:"";z-index:-1;background:linear-gradient(90deg,#fafaf8 0%,#fafaf8f7 48%,transparent 83%)}
+.hero::before{content:"";z-index:-1;background:linear-gradient(90deg,#fafaf8 0%,#fafaf8f7 48%,transparent 83%)}
 .hgfx :is(figcaption,.motion),.ahero .motion{background:#fafaf8f7;box-shadow:0 0 0 4px #fafaf8f7;border-radius:3px}
 .ahero .motion{top:8px;right:var(--gutter)}
 @media(max-width:899px){
@@ -462,6 +461,23 @@ header nav a:is(:focus-visible,[aria-current]),.more:focus-visible{
  .hgfx canvas,.hgfx figcaption{display:none}
  .hgfx .motion,.ahero .motion{top:1px;right:var(--gutter);min-height:30px;box-shadow:none}
  .hero::before{background:linear-gradient(#fafaf8 0%,#fafaf8f7 60%,transparent 94%)}
- .ahero::before{background:linear-gradient(120deg,#fafaf8fa 25%,#fafaf8ec 80%,transparent)}
 }
 .stats + .decision{margin-top:var(--sp-5)}
+
+/* Let About's single ribbon sit behind the whole page, including the story column. */
+.ahero{z-index:auto}
+.ahero #ribbon,.ahero::before{position:fixed;top:var(--header-h);height:calc(100% - var(--header-h))}
+main:has(> .ahero),.ahero #ribbon{background:linear-gradient(120deg,#F7F5F2,#E8D7BF,#E5C9D1,#C8BEDB)}
+.ahero::before{
+  content:"";z-index:-1;
+  background:
+    radial-gradient(ellipse 62% 65% at 14% 5%,var(--bg) 12%,#fafaf8e6 53%,transparent 100%),
+    radial-gradient(ellipse 68% 75% at 78% 74%,#fafaf8fa 20%,#fafaf8de 51%,transparent 100%),
+    #fafaf83d;
+  /* Leave the NEAT credit outside the reading wash. */
+  mask-image:radial-gradient(ellipse 230px 150px at right bottom,transparent 30%,black);
+}
+.ahero ~ .block{--muted:#383835;--accent:#152da9}
+@media(max-width:899px){
+  .ahero::before{background:linear-gradient(120deg,#fafaf8f7 5%,#fafaf8d9 70%,#fafaf8ad)}
+}
