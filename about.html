@@ -26,21 +26,18 @@
 </div></header>
 <main id="main" tabindex="-1">
 
-<section class="ahero intro"><canvas aria-hidden="true" id="converge"></canvas>
-<button type="button" class="motion" aria-controls="converge">Pause animation</button>
-<div class="wrap"><div>
-<span class="label">About Angela · Beijing &amp; Los Angeles</span>
-<h1 class="reveal"><span><i>Two languages,</i></span><span><i>two worlds.</i></span></h1>
+<section class="ahero"><canvas aria-hidden="true" id="ribbon"></canvas><button type="button" class="motion" aria-controls="ribbon">Pause animation</button><div class="wrap">
+  <span class="label">About</span>
+  <h1 class="reveal"><span><i>Two languages,</i></span><span><i>two worlds.</i></span></h1>
   <p class="lede rv">I'm a technical product manager in training, raised between Beijing and Los Angeles and studying Information Systems &amp; Business Analytics at Loyola Marymount University. I build AI and B2B products where user needs meet technical execution, and I make sure software keeps its promises.</p>
-<a class="talk" href="#experience">My experience ↓</a>
-</div><figure class="aphoto"><img src="angela.jpg" alt="Portrait of Angela Du" width="720" height="1002"></figure></div></section>
+</div></section>
+
 <section class="block flush"><div class="wrap astory">
-  <div class="story-intro"><span class="label">How I work</span><h2>What does “ready” mean?</h2></div>
   <div>
     <div class="bridge rv" aria-hidden="true"><span>Engineering</span><div class="track"><em class="d"></em><i class="l"></i><b></b><i class="r"></i><em class="d"></em></div><span>Business</span></div>
     <div class="about3 rv">
       <p>I grew up between Beijing and Los Angeles. From an early age, I learned that people can use <mark>the same words and mean different things</mark>, and that someone has to notice. That's what drew me to technical product management: engineers and the business usually agree on the words and disagree on the meaning.</p>
-      <p>Right now I'm a product intern at KOTAI, an AI engineering firm, working on two products with its engineering team in India: HakeaCare in disability care and Evident R&amp;D in tax compliance. On my own, I built and shipped GovForge, an AI risk governance tool, to understand the engineering side firsthand.</p>
+      <p>Right now I'm a product intern at KOTAI, an AI engineering firm, working on two products with its engineering team in India: HakeaCare in disability care and Evident R&amp;D in tax compliance. I took GovForge, an AI risk assessment tool, from a product brief to a live demo. I made the product and release decisions and directed Claude Code to implement them.</p>
       <p>I want to build products in <mark>regulated industries</mark>, where getting the details wrong affects real people. I study Information Systems &amp; Business Analytics at Loyola Marymount University, graduating in 2028.</p>
       <p>What I bring is simple: I read the code, test the assumption and write requirements an engineer can <mark>build without guessing</mark>.</p>
       <a class="talk" href="/#work">See the work <span>→</span></a>
@@ -54,7 +51,7 @@
     <li><b>Start with the user</b><p>I talk to the people with the problem before writing requirements. At KOTAI, support coordinator interviews set what HakeaCare needed to do first.</p></li>
     <li><b>Define the problem</b><p>I frame problems as hypotheses to test, then turn what holds up into requirements with a "done when" test an engineer can check.</p></li>
     <li><b>Bridge business and engineering</b><p>I read the code against what the product promises, then bring engineers each gap as a decision they can make in one meeting.</p></li>
-    <li><b>Measure and gate quality</b><p>I set the bar for "ready" before testing, gate releases on it, and label every result as measured, projected or a target.</p></li>
+    <li><b>Measure and gate quality</b><p>I propose checks before release and distinguish measured results from projections and targets.</p></li>
   </ol>
 </div></section>
 
@@ -62,15 +59,15 @@
   <div class="head rv"><span class="label">Experience and education</span><h2>Where I've done the work.</h2></div>
   <ol class="xp">
     <li class="rv"><span class="when">Oct 2026 – Present<br>Sydney, Australia</span><div><h3>Product Management &amp; User Research Intern</h3><div class="org">KOTAI · AI engineering firm</div><ul>
-      <li>Led discovery for HakeaCare, an AI product for disability support coordinators: benchmarked 6 competitors and narrowed 8 ideas to the 2 core features leadership adopted.</li>
+      <li>Compared 6 competing products for HakeaCare and proposed two features for the product lead’s review: pre-shift briefings and incident follow-through.</li>
       <li>Interviewed 6 support coordinators against 6 pass/fail hypotheses; the findings moved missing-note tracking to top priority and became 14 prioritized requirements, 6 of them needed before the pilot, each with a "done when" test.</li>
-      <li>Led release reviews with the engineering team in India: reviewed each build as every user role and in the code, and proposed 5 automated release gates plus Given/When/Then tests that a payment charges only once.</li>
-      <li>Tested the staging build against all 14 requirements, traced errors to failed API calls, found 2 release blockers and handed engineers a prioritized fix list, plus a proposal for AI-flagged incident review.</li>
-      <li>Reviewed the Evident R&amp;D tax-incentive prototype by tracing 8 product promises into the code: 5 needed a fix (4 before the next prototype), plus 3 launch gates with pass/fail tests.</li></ul>
+      <li>Prepared release reviews with engineering in India, read the clickable prototype’s code and proposed 5 automated checks. I wrote 4 scenarios to test for duplicate charges.</li>
+      <li>Checked 11 of 14 requirements on staging without access to the staging code, traced errors to failed API calls, found 2 release blockers and handed engineers a prioritized fix list, plus a proposal for AI-flagged incident review.</li>
+      <li>Reviewed the Evident R&amp;D tax-incentive prototype by tracing 8 promises into the code with AI assistance. I identified 5 discrepancies, prioritized 4 for the next prototype and proposed 3 launch checks.</li></ul>
       <p class="tlinks"><a class="ul" href="/#hakeacare">HakeaCare case study →</a><a class="ul" href="/#evident">Evident R&amp;D case study →</a></p></div></li>
     <li class="rv"><span class="when">Nov 2026 – Present<br>Independent</span><div><h3>Product Lead, GovForge</h3><div class="org">AI risk assessment platform · Next.js, PostgreSQL, Claude API</div><ul>
-      <li>Took it from PRD to production: 26 merged pull requests and 19 decision records, each with the options I turned down.</li>
-      <li>Set release criteria before running an LLM evaluation suite of 8 labeled cases: zero under-ratings at launch and on every rerun since, backed by a deterministic risk floor the AI can raise but never lower.</li>
+      <li>Directed the product from requirements to release. At the December 16, 2026 review of PR #27: 26 merged pull requests and 19 decision records, each with the options I turned down.</li>
+      <li>Defined 8 labeled risk scenarios and release criteria. No rating fell below the expected level at launch or in the December 15 evaluation. Six cases used live AI, one checked for missing information and one used a simulated response.</li>
       <li>Owned QA and release: 133 unit tests run on every pull request, and I run 21 automated checks for tenant isolation when database, authentication or API changes require validation. Hand testing caught bugs the written criteria missed, like a missing loading spinner.</li></ul>
       <p class="tlinks"><a class="ul" href="https://govforge-app.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="ul" href="https://github.com/angeladu0102-boop/GovForge-Official-" target="_blank" rel="noopener">GitHub ↗</a><a class="ul" href="/#govforge">Case study →</a></p></div></li>
     <li class="rv"><span class="when">Jan 2026 – Mar 2026<br>Los Angeles, CA</span><div><h3>Campus Growth Lead</h3><div class="org">World (Tools for Humanity)</div><ul>
@@ -108,7 +105,7 @@
 </div></section>
 
 </main>
-<footer><div class="wrap"><span>© 2026 Angela Du</span><span>Find the gap · Write the fix · Gate the release</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Angela Du</span><span>Understand the problem · Prioritize what to build · Evaluate and iterate</span></div></footer>
 
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
