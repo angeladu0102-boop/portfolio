@@ -58,7 +58,7 @@ All on `claude/content-engineering`, after handoff commit `a4cd183`. None of the
 
 Outside this repo:
 - **GovForge repo:** branch `claude/readme-metrics`, commit `1c0ccfd`, changes the README's "Decision log (17 decisions)" to 19. Not merged; no PR opened.
-- **Résumé:** Angela supplied the current one-page PDF. It retains the staging review and matches the verified GovForge counts. For the next export, change “Ran release management” to “Led release reviews” in the KOTAI bullet. The PDF stays unchanged until Angela supplies a replacement.
+- **Résumé:** Angela supplied the current one-page PDF. It retains the staging review and matches the verified GovForge counts. For the next export, change “Ran release management” to “Led release reviews” in the KOTAI bullet, and change the KOTAI dates from “Oct 2026 - Present” to “Oct 2026 - Dec 2026” (the internship ended Dec 18, 2026). The PDF stays unchanged until Angela supplies a replacement.
 
 ### What changed in the case-navigation script (for Codex)
 
